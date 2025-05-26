@@ -1,0 +1,67 @@
+﻿using UnityEngine;
+
+public class Player_Move : MonoBehaviour
+{
+    public float moveSpeed = 5f;             // ความเร็วในการเคลื่อนที่
+    public float mouseSensitivity = 2f;      // ความไวของเมาส์
+    public float gravity = -9.81f;           // แรงโน้มถ่วง
+    public float jumpHeight = 1.5f;          // ความสูงของการกระโดด
+
+    private CharacterController controller;
+    private Transform playerCamera;
+    private float cameraPitch = 0f;
+    private Vector3 velocity;
+    private bool isGrounded;
+
+    void Start()
+    {
+        controller = GetComponent<CharacterController>();
+        playerCamera = Camera.main.transform;
+        Cursor.lockState = CursorLockMode.Locked; // ล็อกเมาส์ไว้ตรงกลางหน้าจอ
+    }
+
+    void Update()
+    {
+        Move();
+        LookAround();
+    }
+
+    void Move()
+    {
+        // เช็คว่าตัวละครอยู่บนพื้นไหม
+        isGrounded = controller.isGrounded;
+        if (isGrounded && velocity.y < 0)
+        {
+            velocity.y = -2f;
+        }
+
+        // รับค่าการกดปุ่ม W A S D
+        float x = Input.GetAxis("Horizontal");
+        float z = Input.GetAxis("Vertical");
+
+        Vector3 move = transform.right * x + transform.forward * z;
+        controller.Move(move * moveSpeed * Time.deltaTime);
+
+        // กระโดด
+        if (Input.GetButtonDown("Jump") && isGrounded)
+        {
+            velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+        }
+
+        // แรงโน้มถ่วง
+        velocity.y += gravity * Time.deltaTime;
+        controller.Move(velocity * Time.deltaTime);
+    }
+
+    void LookAround()
+    {
+        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
+        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
+
+        cameraPitch -= mouseY;
+        cameraPitch = Mathf.Clamp(cameraPitch, -90f, 90f); // จำกัดมุมกล้อง
+
+        playerCamera.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
+        transform.Rotate(Vector3.up * mouseX);
+    }
+}
