@@ -1,34 +1,34 @@
 using UnityEngine;
 using TMPro;
 using FishNet.Managing;
-using FishNet.Transporting.Tugboat;
-
-
 
 public class LobbyManager : MonoBehaviour
 {
-    public NetworkManager networkManager;
-    public TMP_InputField ipInput;
+    public TextMeshProUGUI ipText;
 
-    public void HostGame()
+    void Start()
     {
-        var transport = (Tugboat)networkManager.TransportManager.Transport;
-        transport.SetClientAddress("127.0.0.1");
-
-        networkManager.ServerManager.StartConnection();
-        networkManager.ClientManager.StartConnection();
-
-        Debug.Log("Hosting Game...");
+        string localIP = GetLocalIPAddress();
+        ipText.text = "Lobby IP: " + localIP;
     }
 
-    public void JoinGame()
+    string GetLocalIPAddress()
     {
-        var ip = ipInput.text;
-        var transport = (Tugboat)networkManager.TransportManager.Transport;
-        transport.SetClientAddress(ip);
+        string localIP = "Not found";
+        try
+        {
+            var host = System.Net.Dns.GetHostEntry(System.Net.Dns.GetHostName());
+            foreach (var ip in host.AddressList)
+            {
+                if (ip.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)
+                {
+                    localIP = ip.ToString();
+                    break;
+                }
+            }
+        }
+        catch { }
 
-        networkManager.ClientManager.StartConnection();
-
-        Debug.Log($"Joining game at {ip}");
+        return localIP;
     }
 }

@@ -1,0 +1,11 @@
+27/05/2025
+- Make UI canvas Host & Join 
+- Can join with IP 127.0.0.1
+
+Next to 
+	- Build wait lobby (show name, host,ping) list name
+	- edit name
+Future 
+	- Into the game 
+	- show another player
+	- Make Shoot System
