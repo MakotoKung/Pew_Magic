@@ -24,6 +24,7 @@ public class MainMenuManager : MonoBehaviour
 
     public void HostGame()
     {
+        
         var transport = (Tugboat)networkManager.TransportManager.Transport;
         transport.SetClientAddress("127.0.0.1");
 
@@ -31,11 +32,12 @@ public class MainMenuManager : MonoBehaviour
         networkManager.ClientManager.StartConnection();
 
         Debug.Log("Hosting Game...");
-        SceneManager.LoadScene("Host_Lobby");
+        SceneManager.LoadScene("Lobby");
     }
 
     public void JoinGame()
     {
+        
         var ip = ipInput.text;
         var transport = (Tugboat)networkManager.TransportManager.Transport;
         transport.SetClientAddress(ip);
@@ -43,6 +45,7 @@ public class MainMenuManager : MonoBehaviour
         networkManager.ClientManager.StartConnection();
 
         Debug.Log($"Joining game at {ip}");
-        SceneManager.LoadScene("Host_Lobby");
+
+        SceneManager.LoadScene("Lobby");
     }
 }
