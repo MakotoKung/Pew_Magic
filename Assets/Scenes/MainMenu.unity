@@ -401,6 +401,7 @@ GameObject:
   m_Component:
   - component: {fileID: 653921421}
   - component: {fileID: 653921422}
+  - component: {fileID: 653921424}
   - component: {fileID: 653921423}
   m_Layer: 0
   m_Name: MainMenuManagerGO
@@ -431,18 +432,16 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 653921419}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 312b42846336f844c828735acbcf6abf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 255
-  _addedNetworkObject: {fileID: 653921423}
-  _networkObjectCache: {fileID: 0}
   networkManager: {fileID: 1697810913}
   ipInput: {fileID: 925458068}
   NameInput: {fileID: 722797038}
   nameText: {fileID: 146355801}
+  sceneName: Lobby
 --- !u!114 &653921423
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -489,12 +488,32 @@ MonoBehaviour:
   <PrefabId>k__BackingField: 65535
   <SpawnableCollectionId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 0
-  <SceneId>k__BackingField: 3577719803
+  <SceneId>k__BackingField: 3040845818
   SerializedTransformProperties:
     Position: {x: 0, y: 0, z: 0}
     Rotation: {x: 0, y: 0, z: 0, w: 0}
     Scale: {x: 0, y: 0, z: 0}
     IsValid: 0
+--- !u!114 &653921424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 653921419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c12e74836605c2843b16b3ede5f6ad2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 653921423}
+  _networkObjectCache: {fileID: 0}
+  networkManager: {fileID: 1697810913}
+  ipInput: {fileID: 925458068}
+  NameInput: {fileID: 722797038}
+  nameText: {fileID: 146355801}
+  sceneName: Lobby
 --- !u!1 &722797036
 GameObject:
   m_ObjectHideFlags: 0
@@ -1457,8 +1476,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 653921422}
-        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+      - m_Target: {fileID: 653921424}
+        m_TargetAssemblyTypeName: TEST, Assembly-CSharp
         m_MethodName: JoinGame
         m_Mode: 1
         m_Arguments:
@@ -2387,6 +2406,7 @@ GameObject:
   - component: {fileID: 1697810910}
   - component: {fileID: 1697810909}
   - component: {fileID: 1697810908}
+  - component: {fileID: 1697810915}
   m_Layer: 0
   m_Name: networkManager
   m_TagString: Untagged
@@ -2526,6 +2546,21 @@ Transform:
   - {fileID: 1839327303}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1697810915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1697810907}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d331f979d46e8e4a9fc90070c596d44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _updateHostVisibility: 1
+  _maximumTimedObserversDuration: 10
+  _defaultConditions: []
 --- !u!1 &1839327301
 GameObject:
   m_ObjectHideFlags: 0
@@ -2665,6 +2700,18 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 653921422}
         m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+        m_MethodName: HostGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 0
+      - m_Target: {fileID: 653921424}
+        m_TargetAssemblyTypeName: TEST, Assembly-CSharp
         m_MethodName: HostGame
         m_Mode: 1
         m_Arguments:

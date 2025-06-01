@@ -1,0 +1,123 @@
+﻿using UnityEngine;
+using FishNet.Object;
+using FishNet;
+using FishNet.Managing;
+using FishNet.Managing.Server;
+using FishNet.Transporting.Tugboat;
+using FishNet.Transporting;
+using FishNet.Managing;
+using FishNet.Managing.Scened;
+using FishNet.Connection;         
+using System.Collections.Generic;
+using TMPro;
+
+public class TEST : NetworkBehaviour
+{
+     public NetworkManager networkManager;
+     public TMP_InputField ipInput;
+     public TMP_InputField NameInput;
+     public TextMeshProUGUI nameText;
+     [SerializeField] private string sceneName = "Lobby";
+     private bool hasLoadScene = false;
+
+    private string LocalIP;
+
+     public static string PlayerName;
+
+     private void Awake() { 
+        LocalIP = GetLocalIPAddress();
+     }
+    //To getLocalIP for start server & join
+    string GetLocalIPAddress()
+    {
+        string localIP = "Not found";
+        try
+        {
+            var host = System.Net.Dns.GetHostEntry(System.Net.Dns.GetHostName());
+            foreach (var ip in host.AddressList)
+            {
+                if (ip.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)
+                {
+                    localIP = ip.ToString();
+                    break;
+                }
+            }
+        }
+        catch { }
+
+        return localIP;
+    }
+
+    private void Update() 
+    {
+        if (IsServer)
+        {
+            Debug.Log("Open Server");
+            //LoadScene();
+            //PrintClients();
+        }
+        else if (!IsServer)
+        {
+            Debug.Log("Stop");
+        }
+        
+
+        if(IsServer && !hasLoadScene)
+        {
+            LoadScene();
+            hasLoadScene = true;
+            
+        }
+    }
+
+    public void SaveName()
+    {
+        PlayerName = NameInput.text;
+        Debug.Log("Saved player name: " + PlayerName);
+        nameText.text = "Name : " + PlayerName;
+    }
+
+    public void HostGame()
+    {
+
+        var transport = (Tugboat)networkManager.TransportManager.Transport;
+        transport.SetClientAddress(LocalIP);
+
+        networkManager.ServerManager.StartConnection();//เป็นระบุ Host
+        networkManager.ClientManager.StartConnection(); //เป็น Cilent เพราะHost = server + Client
+
+        Debug.Log("Hosting Game... OK");
+        
+    }
+    public void JoinGame()
+    {
+
+        var ip = ipInput.text;
+        var transport = (Tugboat)networkManager.TransportManager.Transport;
+        transport.SetClientAddress(ip);
+
+        networkManager.ClientManager.StartConnection(); //ระบุว่าเป็น Client 
+
+        Debug.Log($"Joining game at {ip}");
+        
+    }
+
+    public void LoadScene()
+    {
+        SceneLoadData sld = new SceneLoadData(sceneName);
+        //networkManager.SceneManager.LoadConnectionScenes(sld);
+        networkManager.SceneManager.LoadGlobalScenes(sld);
+    }
+    void PrintClients()
+    {
+        Dictionary<int, NetworkConnection> clients = networkManager.ServerManager.Clients;
+
+        foreach (var kvp in clients)
+        {
+            int clientId = kvp.Key;
+            NetworkConnection conn = kvp.Value;
+
+            Debug.Log($"Client ID: {clientId}, Authenticated: {conn.Authenticated} ,Player Name: {PlayerName}");
+        }
+    }
+}

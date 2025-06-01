@@ -1,13 +1,18 @@
 ﻿using UnityEngine;
+using UnityEngine.UI;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
+using FishNet.Managing;
+using FishNet.Managing.Scened;
+using FishNet.Transporting;
 
 
 
-public class NetworkSystem : MainMenuManager
+public class NetworkSystem : NetworkBehaviour
 {
-    
-     private void Awake() { }
+    public NetworkManager networkManager;
+
+    private void Awake() { }
 
      private void Update() { }
      
@@ -34,5 +39,6 @@ public class NetworkSystem : MainMenuManager
     {
         
     }
+    
 
 }
