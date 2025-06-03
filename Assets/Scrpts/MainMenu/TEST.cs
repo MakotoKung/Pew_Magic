@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using FishNet.Object;
+using FishNet.Object.Synchronizing;
 using FishNet;
 using FishNet.Managing;
 using FishNet.Managing.Server;
@@ -17,12 +18,13 @@ public class TEST : NetworkBehaviour
      public TMP_InputField ipInput;
      public TMP_InputField NameInput;
      public TextMeshProUGUI nameText;
+    
      [SerializeField] private string sceneName = "Lobby";
      private bool hasLoadScene = false;
 
-    private string LocalIP;
-
-     public static string PlayerName;
+     private string LocalIP;
+     
+     public string PlayerName;
 
      private void Awake() { 
         LocalIP = GetLocalIPAddress();
@@ -47,19 +49,32 @@ public class TEST : NetworkBehaviour
 
         return localIP;
     }
+    private void OnStartClient()
+    {
+        if (IsOwner)
+        {
+            SubmitNameServerRpc(PlayerName);
+        }
+    }
 
     private void Update() 
     {
         if (IsServer)
         {
             Debug.Log("Open Server");
-            //LoadScene();
+            Debug.Log("This is Server Name : " + PlayerName);
+           
             //PrintClients();
         }
         else if (!IsServer)
         {
             Debug.Log("Stop");
+            //SubmitNameServerRpc(PlayerName);
+            //Debug ไม่ออกเพราะไม่ได้ส่งไปให้Server เพราะงั้นเลยจะออกแค่ Debugของ SubmitNameServerRpcเท่านั้น 
+            Debug.Log("Client Name : "); 
+            SubmitNameServerRpc(PlayerName);
         }
+
         
 
         if(IsServer && !hasLoadScene)
@@ -71,6 +86,8 @@ public class TEST : NetworkBehaviour
     }
 
     public void SaveName()
+
+
     {
         PlayerName = NameInput.text;
         Debug.Log("Saved player name: " + PlayerName);
@@ -100,6 +117,7 @@ public class TEST : NetworkBehaviour
 
         Debug.Log($"Joining game at {ip}");
         
+        
     }
 
     public void LoadScene()
@@ -120,4 +138,14 @@ public class TEST : NetworkBehaviour
             Debug.Log($"Client ID: {clientId}, Authenticated: {conn.Authenticated} ,Player Name: {PlayerName}");
         }
     }
+
+    [ServerRpc(RequireOwnership = false)]
+    public void SubmitNameServerRpc(string name)
+    {
+        // Host (ซึ่งทำหน้าที่เป็น Server) จะ "รับ" ตรงนี้
+        Debug.Log("Server/Host ได้รับชื่อ: " + name);
+        
+    }
+
+
 }

@@ -15,6 +15,7 @@ public class MainMenuManager : MonoBehaviour
     public TMP_InputField NameInput;
     public TextMeshProUGUI nameText;
 
+    
     public static string PlayerName;
     [SerializeField] private string sceneName = "Lobby";
 
@@ -94,10 +95,6 @@ public class MainMenuManager : MonoBehaviour
             SceneLoadData sld = new SceneLoadData(sceneName);
             InstanceFinder.SceneManager.LoadConnectionScenes(sld);
        
-        /*else
-        {
-            Debug.LogError("SceneManager ยังไม่พร้อมหรือไม่มี NetworkManager ใน Scene");
-        }*/
     }
 
 
