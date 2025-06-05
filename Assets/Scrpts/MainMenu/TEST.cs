@@ -21,12 +21,11 @@ public class TEST : NetworkBehaviour
     
      [SerializeField] private string sceneName = "Lobby";
      private bool hasLoadScene = false;
-
      private string LocalIP;
-     
      public string PlayerName;
+     private Dictionary<int, string> PlayerData = new Dictionary<int, string>();
 
-     private void Awake() { 
+    private void Awake() { 
         LocalIP = GetLocalIPAddress();
      }
     //To getLocalIP for start server & join
@@ -49,13 +48,7 @@ public class TEST : NetworkBehaviour
 
         return localIP;
     }
-    private void OnStartClient()
-    {
-        if (IsOwner)
-        {
-            SubmitNameServerRpc(PlayerName);
-        }
-    }
+
 
     private void Update() 
     {
@@ -63,19 +56,19 @@ public class TEST : NetworkBehaviour
         {
             Debug.Log("Open Server");
             Debug.Log("This is Server Name : " + PlayerName);
-           
+
             //PrintClients();
         }
         else if (!IsServer)
         {
             Debug.Log("Stop");
-            //SubmitNameServerRpc(PlayerName);
             //Debug ไม่ออกเพราะไม่ได้ส่งไปให้Server เพราะงั้นเลยจะออกแค่ Debugของ SubmitNameServerRpcเท่านั้น 
-            Debug.Log("Client Name : "); 
-            SubmitNameServerRpc(PlayerName);
+            Debug.Log("Client Name : ");
+            
+            
         }
+        SubmitNameServerRpc(PlayerName);
 
-        
 
         if(IsServer && !hasLoadScene)
         {
@@ -86,8 +79,6 @@ public class TEST : NetworkBehaviour
     }
 
     public void SaveName()
-
-
     {
         PlayerName = NameInput.text;
         Debug.Log("Saved player name: " + PlayerName);
@@ -116,6 +107,7 @@ public class TEST : NetworkBehaviour
         networkManager.ClientManager.StartConnection(); //ระบุว่าเป็น Client 
 
         Debug.Log($"Joining game at {ip}");
+        SubmitNameServerRpc(PlayerName);
         
         
     }
@@ -135,17 +127,28 @@ public class TEST : NetworkBehaviour
             int clientId = kvp.Key;
             NetworkConnection conn = kvp.Value;
 
-            Debug.Log($"Client ID: {clientId}, Authenticated: {conn.Authenticated} ,Player Name: {PlayerName}");
+            Debug.Log($"Client ID: {clientId}, PlayerName : {conn}");
         }
     }
 
     [ServerRpc(RequireOwnership = false)]
-    public void SubmitNameServerRpc(string name)
+    public void SubmitNameServerRpc(string name, NetworkConnection sender = null)
     {
+        
         // Host (ซึ่งทำหน้าที่เป็น Server) จะ "รับ" ตรงนี้
         Debug.Log("Server/Host ได้รับชื่อ: " + name);
-        
+        if (IsServer && sender != null) {
+            PlayerData[sender.ClientId] = name;
+            Debug.Log($"[SERVER] รับชื่อจาก Client {sender.ClientId}: {name}");
+        }
+        foreach (var kvp in PlayerData)
+        {
+            Debug.Log($"[SERVER] Client {kvp.Key} = {kvp.Value}");
+        }
+
     }
 
 
 }
+
+
