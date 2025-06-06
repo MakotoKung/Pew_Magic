@@ -15,15 +15,17 @@ using TMPro;
 public class TEST : NetworkBehaviour
 {
      public NetworkManager networkManager;
-     public TMP_InputField ipInput;
-     public TMP_InputField NameInput;
-     public TextMeshProUGUI nameText;
-    
+     [SerializeField] protected TMP_InputField ipInput;
+     [SerializeField] protected TMP_InputField NameInput;
+     [SerializeField] protected TextMeshProUGUI nameText;
+
      [SerializeField] private string sceneName = "Lobby";
      private bool hasLoadScene = false;
      private string LocalIP;
      public string PlayerName;
-     private Dictionary<int, string> PlayerData = new Dictionary<int, string>();
+    //Save PlayerName & CLientID 
+     
+     protected Dictionary<int, string> PlayerData = new Dictionary<int, string>();
 
     private void Awake() { 
         LocalIP = GetLocalIPAddress();
@@ -64,10 +66,12 @@ public class TEST : NetworkBehaviour
             Debug.Log("Stop");
             //Debug ไม่ออกเพราะไม่ได้ส่งไปให้Server เพราะงั้นเลยจะออกแค่ Debugของ SubmitNameServerRpcเท่านั้น 
             Debug.Log("Client Name : ");
-            
-            
+            SubmitNameServerRpc(PlayerName);
+
+
         }
         SubmitNameServerRpc(PlayerName);
+        
 
 
         if(IsServer && !hasLoadScene)
@@ -96,6 +100,7 @@ public class TEST : NetworkBehaviour
 
         Debug.Log("Hosting Game... OK");
         
+        
     }
     public void JoinGame()
     {
@@ -108,7 +113,6 @@ public class TEST : NetworkBehaviour
 
         Debug.Log($"Joining game at {ip}");
         SubmitNameServerRpc(PlayerName);
-        
         
     }
 
@@ -138,8 +142,9 @@ public class TEST : NetworkBehaviour
         // Host (ซึ่งทำหน้าที่เป็น Server) จะ "รับ" ตรงนี้
         Debug.Log("Server/Host ได้รับชื่อ: " + name);
         if (IsServer && sender != null) {
+            
             PlayerData[sender.ClientId] = name;
-            Debug.Log($"[SERVER] รับชื่อจาก Client {sender.ClientId}: {name}");
+            Debug.Log($"[SERVER] รับชื่อจาก ClientID : {sender.ClientId}, Name:  {name}");
         }
         foreach (var kvp in PlayerData)
         {
