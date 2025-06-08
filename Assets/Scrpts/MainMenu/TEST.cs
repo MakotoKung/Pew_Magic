@@ -18,9 +18,12 @@ public class TEST : NetworkBehaviour
      [SerializeField] protected TMP_InputField ipInput;
      [SerializeField] protected TMP_InputField NameInput;
      [SerializeField] protected TextMeshProUGUI nameText;
+     [SerializeField] private GameObject playerPrefab;
 
-     [SerializeField] private string sceneName = "Lobby";
+    [SerializeField] private string sceneName = "Room";
      private bool hasLoadScene = false;
+     private bool HasSpawn =false ;
+     private bool Spawn = false;
      private string LocalIP;
      public string PlayerName;
     //Save PlayerName & CLientID 
@@ -29,6 +32,7 @@ public class TEST : NetworkBehaviour
 
     private void Awake() { 
         LocalIP = GetLocalIPAddress();
+        
      }
     //To getLocalIP for start server & join
     string GetLocalIPAddress()
@@ -50,7 +54,13 @@ public class TEST : NetworkBehaviour
 
         return localIP;
     }
+    public override void OnStartClient()
+    {
+        base.OnStartClient();
 
+        ServerSpawn(InstanceFinder.ClientManager.Connection);
+        
+    }
 
     private void Update() 
     {
@@ -58,7 +68,13 @@ public class TEST : NetworkBehaviour
         {
             Debug.Log("Open Server");
             Debug.Log("This is Server Name : " + PlayerName);
-
+            
+           
+            /*if (Input.GetKeyDown(KeyCode.L)) {
+                GameObject test = Instantiate(playerPrefab);
+                Spawn(test);
+            }*/
+         
             //PrintClients();
         }
         else if (!IsServer)
@@ -67,18 +83,15 @@ public class TEST : NetworkBehaviour
             //Debug ไม่ออกเพราะไม่ได้ส่งไปให้Server เพราะงั้นเลยจะออกแค่ Debugของ SubmitNameServerRpcเท่านั้น 
             Debug.Log("Client Name : ");
             SubmitNameServerRpc(PlayerName);
-
+            if (!HasSpawn) 
+            { RequestSpawnServerRpc(InstanceFinder.ClientManager.Connection); HasSpawn = true; }
 
         }
-        SubmitNameServerRpc(PlayerName);
-        
-
-
         if(IsServer && !hasLoadScene)
         {
             LoadScene();
-            hasLoadScene = true;
-            
+            hasLoadScene = true; 
+
         }
     }
 
@@ -100,7 +113,7 @@ public class TEST : NetworkBehaviour
 
         Debug.Log("Hosting Game... OK");
         
-        
+
     }
     public void JoinGame()
     {
@@ -112,7 +125,6 @@ public class TEST : NetworkBehaviour
         networkManager.ClientManager.StartConnection(); //ระบุว่าเป็น Client 
 
         Debug.Log($"Joining game at {ip}");
-        SubmitNameServerRpc(PlayerName);
         
     }
 
@@ -121,19 +133,32 @@ public class TEST : NetworkBehaviour
         SceneLoadData sld = new SceneLoadData(sceneName);
         //networkManager.SceneManager.LoadConnectionScenes(sld);
         networkManager.SceneManager.LoadGlobalScenes(sld);
+        GameObject oldUI = GameObject.Find("Lobby_Canvas");
+        if (oldUI != null)
+            Destroy(oldUI);
     }
-    void PrintClients()
+    
+    [ServerRpc(RequireOwnership = false)]    
+    public void RequestSpawnServerRpc(NetworkConnection conn)//NetworkConnection conn = null
     {
-        Dictionary<int, NetworkConnection> clients = networkManager.ServerManager.Clients;
-
-        foreach (var kvp in clients)
-        {
-            int clientId = kvp.Key;
-            NetworkConnection conn = kvp.Value;
-
-            Debug.Log($"Client ID: {clientId}, PlayerName : {conn}");
-        }
+        GameObject playerObj = Instantiate(playerPrefab);
+        Spawn(playerObj,conn);//มีอันนี้ก็ Spawn ละ
+        
+        Debug.Log("Has Use this ");
+        
     }
+
+    [ServerRpc(RequireOwnership = false)]
+    public void ServerSpawn(NetworkConnection conn)
+    {
+
+        GameObject playerObj = Instantiate(playerPrefab);
+        Spawn(playerObj,conn);
+       
+    }
+
+    
+
 
     [ServerRpc(RequireOwnership = false)]
     public void SubmitNameServerRpc(string name, NetworkConnection sender = null)

@@ -1,6 +1,9 @@
 ﻿using UnityEngine;
+using FishNet.Object;
+using FishNet.Object.Synchronizing;
+using FishNet.Connection;
 
-public class Player_Move : MonoBehaviour
+public class Player_Move : NetworkBehaviour
 {
     public float moveSpeed = 5f;             // ความเร็วในการเคลื่อนที่
     public float mouseSensitivity = 2f;      // ความไวของเมาส์
@@ -22,8 +25,12 @@ public class Player_Move : MonoBehaviour
 
     void Update()
     {
-        Move();
-        LookAround();
+        if (IsOwner) 
+        {
+            Move();
+            LookAround(); 
+        }
+        
     }
 
     void Move()
