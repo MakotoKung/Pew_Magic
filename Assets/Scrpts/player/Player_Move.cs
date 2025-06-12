@@ -33,7 +33,7 @@ public class Player_Move : NetworkBehaviour
         if(!IsOwner)
         {
             cam.gameObject.SetActive(false);
-            return;
+            
         }
         if (IsOwner)
         {
@@ -63,6 +63,7 @@ public class Player_Move : NetworkBehaviour
         //controller.Move(move * moveSpeed * Time.deltaTime); //ให้ Client เคลื่อนที่
         Vector3 NewPos = move * moveSpeed * Time.deltaTime;
         PositonToServer(NewPos);
+        Debug.Log($"PositionToServer : {NewPos}");
         
 
         // กระโดด
@@ -89,7 +90,8 @@ public class Player_Move : NetworkBehaviour
 
         playerCamera.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
         //transform.Rotate(Vector3.up * mouseX);
-        CamtoServer(Vector3.up * mouseX);
+        Vector3 Camera = Vector3.up * mouseX;
+        CamtoServer(Camera);
     }
 
     [ServerRpc]
@@ -102,11 +104,8 @@ public class Player_Move : NetworkBehaviour
     [ObserversRpc]
     void PositionToClient(Vector3 pos)
     {
-        if (!IsOwner) {
-            controller.Move(pos);
-            Debug.Log("Position" + pos);
-
-        }
+         controller.Move(pos);
+        Debug.Log($"ServerToPosition : {pos}");
     }
 
     [ServerRpc]
@@ -119,11 +118,9 @@ public class Player_Move : NetworkBehaviour
     [ObserversRpc]
     void CamtoClient(Vector3 cam)
     {
-        if (!IsOwner)
-        {
-            transform.Rotate(cam);
-            Debug.Log("cam" + cam);
-        }
+       
+         transform.Rotate(cam);
+         Debug.Log("cam" + cam);
     }
 
 }

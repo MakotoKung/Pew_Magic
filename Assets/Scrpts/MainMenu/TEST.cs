@@ -132,10 +132,7 @@ public class TEST : NetworkBehaviour
         //networkManager.SceneManager.LoadConnectionScenes(sld);
         networkManager.SceneManager.LoadGlobalScenes(sld);
         GameObject oldUI = GameObject.Find("Lobby_Canvas");
-        if (IsOwner)
-        {
-            Destroy(oldUI);
-        }
+        oldUI.SetActive(false);
         
     }
     
