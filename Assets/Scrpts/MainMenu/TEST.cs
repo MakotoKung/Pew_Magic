@@ -78,14 +78,14 @@ public class TEST : NetworkBehaviour
         }
         else if (!IsServer)
         {
-            Debug.Log("Stop");
+           
             //Debug ไม่ออกเพราะไม่ได้ส่งไปให้Server เพราะงั้นเลยจะออกแค่ Debugของ SubmitNameServerRpcเท่านั้น 
             Debug.Log("Client Name : ");
-            SubmitNameServerRpc(PlayerName);
+            //SubmitNameServerRpc(PlayerName);
             
 
         }
-        if(IsServer && !hasLoadScene)
+        if(IsServer &&!hasLoadScene)
         {
             LoadScene();
             hasLoadScene = true; 
@@ -132,8 +132,11 @@ public class TEST : NetworkBehaviour
         //networkManager.SceneManager.LoadConnectionScenes(sld);
         networkManager.SceneManager.LoadGlobalScenes(sld);
         GameObject oldUI = GameObject.Find("Lobby_Canvas");
-       
-        Destroy(oldUI);
+        if (IsOwner)
+        {
+            Destroy(oldUI);
+        }
+        
     }
     
     /*[ServerRpc(RequireOwnership = false)]    
@@ -153,7 +156,6 @@ public class TEST : NetworkBehaviour
     {
         
         GameObject playerObj = Instantiate(playerPrefab);
-        
         Spawn(playerObj,conn);
         Debug.Log(playerObj.name); // spawn = clone 
        

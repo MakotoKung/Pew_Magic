@@ -25,20 +25,23 @@ public class Player_Move : NetworkBehaviour
         controller = GetComponent<CharacterController>();
         playerCamera = Camera.main.transform;
         Cursor.lockState = CursorLockMode.Locked; // ล็อกเมาส์ไว้ตรงกลางหน้าจอ
+       
     }
 
     void Update()
     {
+        if(!IsOwner)
+        {
+            cam.gameObject.SetActive(false);
+            return;
+        }
         if (IsOwner)
         {
             Move();
             LookAround();
+            cam.gameObject.SetActive(true);
         }
-        else if(!IsOwner)
-        {
-            cam.gameObject.SetActive(false);
-        }
-
+        
 
     }
 
@@ -57,7 +60,10 @@ public class Player_Move : NetworkBehaviour
         float z = Input.GetAxis("Vertical");
 
         Vector3 move = transform.right * x + transform.forward * z;
-        controller.Move(move * moveSpeed * Time.deltaTime);
+        //controller.Move(move * moveSpeed * Time.deltaTime); //ให้ Client เคลื่อนที่
+        Vector3 NewPos = move * moveSpeed * Time.deltaTime;
+        PositonToServer(NewPos);
+        
 
         // กระโดด
         if (Input.GetButtonDown("Jump") && isGrounded)
@@ -68,7 +74,7 @@ public class Player_Move : NetworkBehaviour
         // แรงโน้มถ่วง
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
-        PositionToClient(move);
+        
         
     }
 
@@ -89,7 +95,7 @@ public class Player_Move : NetworkBehaviour
     [ServerRpc]
     void PositonToServer(Vector3 pos)
     {
-        transform.position = pos;
+        controller.Move(pos);
         PositionToClient(pos);
     }
 
@@ -97,7 +103,7 @@ public class Player_Move : NetworkBehaviour
     void PositionToClient(Vector3 pos)
     {
         if (!IsOwner) {
-            transform.position = pos;
+            controller.Move(pos);
             Debug.Log("Position" + pos);
 
         }
