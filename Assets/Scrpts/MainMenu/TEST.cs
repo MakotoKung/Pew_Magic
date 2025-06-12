@@ -56,6 +56,8 @@ public class TEST : NetworkBehaviour
     public override void OnStartClient()
     {
         base.OnStartClient();
+        GameObject oldUI = GameObject.Find("Lobby_Canvas");
+        Destroy(oldUI);
         ServerSpawn(InstanceFinder.ClientManager.Connection);
 
         
@@ -129,24 +131,11 @@ public class TEST : NetworkBehaviour
     public void LoadScene()
     {
         SceneLoadData sld = new SceneLoadData(sceneName);
-        //networkManager.SceneManager.LoadConnectionScenes(sld);
         networkManager.SceneManager.LoadGlobalScenes(sld);
-        GameObject oldUI = GameObject.Find("Lobby_Canvas");
-        oldUI.SetActive(false);
+       
+        
         
     }
-    
-    /*[ServerRpc(RequireOwnership = false)]    
-    public void RequestSpawnServerRpc(NetworkConnection conn)//NetworkConnection conn = null
-    {
-        
-        GameObject playerObj = Instantiate(playerPrefab);
-        
-        Spawn(playerObj,conn);//มีอันนี้ก็ Spawn ละ
-        
-        
-        
-    }*/
 
     [ServerRpc(RequireOwnership = false)]
     public void ServerSpawn(NetworkConnection conn)

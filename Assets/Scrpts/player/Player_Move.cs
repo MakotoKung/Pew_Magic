@@ -40,6 +40,10 @@ public class Player_Move : NetworkBehaviour
             Move();
             LookAround();
             cam.gameObject.SetActive(true);
+            if (Input.GetKeyDown(KeyCode.Escape)){
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+            }
         }
         
 
@@ -63,7 +67,7 @@ public class Player_Move : NetworkBehaviour
         //controller.Move(move * moveSpeed * Time.deltaTime); //ให้ Client เคลื่อนที่
         Vector3 NewPos = move * moveSpeed * Time.deltaTime;
         PositonToServer(NewPos);
-        Debug.Log($"PositionToServer : {NewPos}");
+        
         
 
         // กระโดด
@@ -105,7 +109,7 @@ public class Player_Move : NetworkBehaviour
     void PositionToClient(Vector3 pos)
     {
          controller.Move(pos);
-        Debug.Log($"ServerToPosition : {pos}");
+         
     }
 
     [ServerRpc]
@@ -120,7 +124,7 @@ public class Player_Move : NetworkBehaviour
     {
        
          transform.Rotate(cam);
-         Debug.Log("cam" + cam);
+         
     }
 
 }
