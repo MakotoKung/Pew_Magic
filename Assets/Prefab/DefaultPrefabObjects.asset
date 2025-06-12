@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: DefaultPrefabObjects
   m_EditorClassIdentifier: 
   _prefabs:
+  - {fileID: 8283272335151486092, guid: 915278217a0841e4d930d89981824636, type: 3}
   - {fileID: 3882524676823454306, guid: 8874d3ab86394fd488797a191c3e9256, type: 3}

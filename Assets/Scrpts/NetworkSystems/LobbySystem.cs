@@ -16,7 +16,10 @@ public class LobbySystem : NetworkBehaviour
 {
     public NetworkManager networkManager;
     
-
+    public void Start()
+    {
+       
+    }
     public override void OnStartServer()
     {
         // ฝั่ง Server: เพิ่มข้อมูล
@@ -26,24 +29,11 @@ public class LobbySystem : NetworkBehaviour
 
     private void Update() {
 
-        if (IsServer)
-        {
-            Debug.Log("This is Server");
-           
-
-        }
-      
-        else if (!IsServer)
-        {
-            Debug.Log("This is Client");
-        }
+        
     }
 
     void ClientConnection()
     {
-        
-        //C= client I = ID N = Name
-       
 
     }
      

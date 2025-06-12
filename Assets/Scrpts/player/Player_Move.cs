@@ -1,6 +1,9 @@
 ﻿using UnityEngine;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
+using FishNet.Managing.Server;
+using FishNet.Transporting.Tugboat;
+using FishNet.Transporting;
 using FishNet.Connection;
 
 public class Player_Move : NetworkBehaviour
@@ -11,6 +14,7 @@ public class Player_Move : NetworkBehaviour
     public float jumpHeight = 1.5f;          // ความสูงของการกระโดด
 
     private CharacterController controller;
+    public Camera cam;
     private Transform playerCamera;
     private float cameraPitch = 0f;
     private Vector3 velocity;
@@ -25,13 +29,19 @@ public class Player_Move : NetworkBehaviour
 
     void Update()
     {
-        if (IsOwner) 
+        if (IsOwner)
         {
             Move();
-            LookAround(); 
+            LookAround();
         }
-        
+        else if(!IsOwner)
+        {
+            cam.gameObject.SetActive(false);
+        }
+
+
     }
+
 
     void Move()
     {
@@ -58,7 +68,10 @@ public class Player_Move : NetworkBehaviour
         // แรงโน้มถ่วง
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
+        PositionToClient(move);
+        
     }
+
 
     void LookAround()
     {
@@ -69,6 +82,42 @@ public class Player_Move : NetworkBehaviour
         cameraPitch = Mathf.Clamp(cameraPitch, -90f, 90f); // จำกัดมุมกล้อง
 
         playerCamera.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
-        transform.Rotate(Vector3.up * mouseX);
+        //transform.Rotate(Vector3.up * mouseX);
+        CamtoServer(Vector3.up * mouseX);
     }
+
+    [ServerRpc]
+    void PositonToServer(Vector3 pos)
+    {
+        transform.position = pos;
+        PositionToClient(pos);
+    }
+
+    [ObserversRpc]
+    void PositionToClient(Vector3 pos)
+    {
+        if (!IsOwner) {
+            transform.position = pos;
+            Debug.Log("Position" + pos);
+
+        }
+    }
+
+    [ServerRpc]
+    void CamtoServer(Vector3 cam)
+    {
+        transform.Rotate(cam);
+        CamtoClient(cam);
+    }
+
+    [ObserversRpc]
+    void CamtoClient(Vector3 cam)
+    {
+        if (!IsOwner)
+        {
+            transform.Rotate(cam);
+            Debug.Log("cam" + cam);
+        }
+    }
+
 }

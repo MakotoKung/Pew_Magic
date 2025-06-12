@@ -2,7 +2,6 @@
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using FishNet;
-using FishNet.Managing;
 using FishNet.Managing.Server;
 using FishNet.Transporting.Tugboat;
 using FishNet.Transporting;
@@ -57,8 +56,8 @@ public class TEST : NetworkBehaviour
     public override void OnStartClient()
     {
         base.OnStartClient();
-
         ServerSpawn(InstanceFinder.ClientManager.Connection);
+
         
     }
 
@@ -83,8 +82,7 @@ public class TEST : NetworkBehaviour
             //Debug ไม่ออกเพราะไม่ได้ส่งไปให้Server เพราะงั้นเลยจะออกแค่ Debugของ SubmitNameServerRpcเท่านั้น 
             Debug.Log("Client Name : ");
             SubmitNameServerRpc(PlayerName);
-            if (!HasSpawn) 
-            { RequestSpawnServerRpc(InstanceFinder.ClientManager.Connection); HasSpawn = true; }
+            
 
         }
         if(IsServer && !hasLoadScene)
@@ -134,26 +132,30 @@ public class TEST : NetworkBehaviour
         //networkManager.SceneManager.LoadConnectionScenes(sld);
         networkManager.SceneManager.LoadGlobalScenes(sld);
         GameObject oldUI = GameObject.Find("Lobby_Canvas");
-        if (oldUI != null)
-            Destroy(oldUI);
+       
+        Destroy(oldUI);
     }
     
-    [ServerRpc(RequireOwnership = false)]    
+    /*[ServerRpc(RequireOwnership = false)]    
     public void RequestSpawnServerRpc(NetworkConnection conn)//NetworkConnection conn = null
     {
+        
         GameObject playerObj = Instantiate(playerPrefab);
+        
         Spawn(playerObj,conn);//มีอันนี้ก็ Spawn ละ
         
-        Debug.Log("Has Use this ");
         
-    }
+        
+    }*/
 
     [ServerRpc(RequireOwnership = false)]
     public void ServerSpawn(NetworkConnection conn)
     {
-
+        
         GameObject playerObj = Instantiate(playerPrefab);
+        
         Spawn(playerObj,conn);
+        Debug.Log(playerObj.name); // spawn = clone 
        
     }
 
