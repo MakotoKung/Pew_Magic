@@ -13,26 +13,25 @@ using TMPro;
 
 public class TEST : NetworkBehaviour
 {
-     public NetworkManager networkManager;
-     [SerializeField] protected TMP_InputField ipInput;
-     [SerializeField] protected TMP_InputField NameInput;
-     [SerializeField] protected TextMeshProUGUI nameText;
-     [SerializeField] private GameObject playerPrefab;
+    public NetworkManager networkManager;
+    [SerializeField] protected TMP_InputField ipInput;
+    [SerializeField] protected TMP_InputField NameInput;
+    [SerializeField] protected TextMeshProUGUI nameText;
+    [SerializeField] private GameObject playerPrefab;
 
     [SerializeField] private string sceneName = "Room";
-     private bool hasLoadScene = false;
-     private bool HasSpawn =false ;
-     private bool Spawn = false;
-     private string LocalIP;
-     public string PlayerName;
+    private bool hasLoadScene = false;
+    private bool HasSpawn = false;
+    private bool Spawn = false;
+    private string LocalIP;
+    public string PlayerName;
     //Save PlayerName & CLientID 
-     
-     protected Dictionary<int, string> PlayerData = new Dictionary<int, string>();
 
-    private void Awake() { 
+
+    private void Awake() {
         LocalIP = GetLocalIPAddress();
-        
-     }
+
+    }
     //To getLocalIP for start server & join
     string GetLocalIPAddress()
     {
@@ -58,39 +57,39 @@ public class TEST : NetworkBehaviour
         base.OnStartClient();
         GameObject oldUI = GameObject.Find("Lobby_Canvas");
         Destroy(oldUI);
-        ServerSpawn(InstanceFinder.ClientManager.Connection);
+        ServerSpawn(InstanceFinder.ClientManager.Connection,PlayerName);
 
-        
+
     }
 
-    private void Update() 
+    private void Update()
     {
         if (IsServer)
         {
             Debug.Log("Open Server");
             Debug.Log("This is Server Name : " + PlayerName);
-            
-           
+
+
             /*if (Input.GetKeyDown(KeyCode.L)) {
                 GameObject test = Instantiate(playerPrefab);
                 Spawn(test);
             }*/
-         
+
             //PrintClients();
         }
         else if (!IsServer)
         {
-           
+
             //Debug ไม่ออกเพราะไม่ได้ส่งไปให้Server เพราะงั้นเลยจะออกแค่ Debugของ SubmitNameServerRpcเท่านั้น 
             Debug.Log("Client Name : ");
             //SubmitNameServerRpc(PlayerName);
-            
+
 
         }
-        if(IsServer &&!hasLoadScene)
+        if (IsServer && !hasLoadScene)
         {
             LoadScene();
-            hasLoadScene = true; 
+            hasLoadScene = true;
 
         }
     }
@@ -100,6 +99,7 @@ public class TEST : NetworkBehaviour
         PlayerName = NameInput.text;
         Debug.Log("Saved player name: " + PlayerName);
         nameText.text = "Name : " + PlayerName;
+        
     }
 
     public void HostGame()
@@ -112,7 +112,7 @@ public class TEST : NetworkBehaviour
         networkManager.ClientManager.StartConnection(); //เป็น Cilent เพราะHost = server + Client
 
         Debug.Log("Hosting Game... OK");
-        
+
 
     }
     public void JoinGame()
@@ -125,48 +125,32 @@ public class TEST : NetworkBehaviour
         networkManager.ClientManager.StartConnection(); //ระบุว่าเป็น Client 
 
         Debug.Log($"Joining game at {ip}");
-        
+       
+
     }
+    
 
     public void LoadScene()
     {
         SceneLoadData sld = new SceneLoadData(sceneName);
         networkManager.SceneManager.LoadGlobalScenes(sld);
-       
-        
-        
+
+
+
     }
 
     [ServerRpc(RequireOwnership = false)]
-    public void ServerSpawn(NetworkConnection conn)
+    public void ServerSpawn(NetworkConnection conn,string name)
     {
-        
+
         GameObject playerObj = Instantiate(playerPrefab);
-        Spawn(playerObj,conn);
+        Player_Move pn = playerObj.GetComponent<Player_Move>();
+        pn._playerName.Value = name;
+        Spawn(playerObj, conn);
         Debug.Log(playerObj.name); // spawn = clone 
-       
-    }
-
-    
-
-
-    [ServerRpc(RequireOwnership = false)]
-    public void SubmitNameServerRpc(string name, NetworkConnection sender = null)
-    {
-        
-        // Host (ซึ่งทำหน้าที่เป็น Server) จะ "รับ" ตรงนี้
-        Debug.Log("Server/Host ได้รับชื่อ: " + name);
-        if (IsServer && sender != null) {
-            
-            PlayerData[sender.ClientId] = name;
-            Debug.Log($"[SERVER] รับชื่อจาก ClientID : {sender.ClientId}, Name:  {name}");
-        }
-        foreach (var kvp in PlayerData)
-        {
-            Debug.Log($"[SERVER] Client {kvp.Key} = {kvp.Value}");
-        }
 
     }
+
 
 
 }

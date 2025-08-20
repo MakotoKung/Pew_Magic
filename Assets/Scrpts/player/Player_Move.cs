@@ -5,6 +5,7 @@ using FishNet.Managing.Server;
 using FishNet.Transporting.Tugboat;
 using FishNet.Transporting;
 using FishNet.Connection;
+using TMPro;
 
 public class Player_Move : NetworkBehaviour
 {
@@ -15,6 +16,9 @@ public class Player_Move : NetworkBehaviour
 
     private CharacterController controller;
     public Camera cam;
+
+    public TextMeshProUGUI NameText;
+    public readonly SyncVar<string> _playerName = new();
     private Transform playerCamera;
     private float cameraPitch = 0f;
     private Vector3 velocity;
@@ -24,28 +28,44 @@ public class Player_Move : NetworkBehaviour
     {
         controller = GetComponent<CharacterController>();
         playerCamera = Camera.main.transform;
-        Cursor.lockState = CursorLockMode.Locked; // ล็อกเมาส์ไว้ตรงกลางหน้าจอ
-       
+        Cursor.lockState = CursorLockMode.Locked;
+        if (NameText.text != null)
+        {
+            NameText.text = _playerName.Value;
+        }
+        // ล็อกเมาส์ไว้ตรงกลางหน้าจอ
+        
+
     }
 
     void Update()
     {
-        if(!IsOwner)
+        
+        if (!IsOwner)
         {
             cam.gameObject.SetActive(false);
-            
+
         }
         if (IsOwner)
         {
+            
             Move();
             LookAround();
             cam.gameObject.SetActive(true);
-            if (Input.GetKeyDown(KeyCode.Escape)){
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
                 Cursor.lockState = CursorLockMode.None;
                 Cursor.visible = true;
             }
+            Debug.Log("Name : " + NameText.text + ",playername = " + _playerName);
+            if (Camera.main != null && NameText != null)
+            {
+                NameText.transform.LookAt(Camera.main.transform);
+                NameText.transform.Rotate(0, 180, 0);
+            }
+
         }
-        
+
 
     }
 
@@ -67,8 +87,8 @@ public class Player_Move : NetworkBehaviour
         //controller.Move(move * moveSpeed * Time.deltaTime); //ให้ Client เคลื่อนที่
         Vector3 NewPos = move * moveSpeed * Time.deltaTime;
         PositonToServer(NewPos);
-        
-        
+
+
 
         // กระโดด
         if (Input.GetButtonDown("Jump") && isGrounded)
@@ -79,8 +99,8 @@ public class Player_Move : NetworkBehaviour
         // แรงโน้มถ่วง
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
-        
-        
+
+
     }
 
 
@@ -101,15 +121,15 @@ public class Player_Move : NetworkBehaviour
     [ServerRpc]
     void PositonToServer(Vector3 pos)
     {
-        controller.Move(pos);
+        //controller.Move(pos);
         PositionToClient(pos);
     }
 
     [ObserversRpc]
     void PositionToClient(Vector3 pos)
     {
-         controller.Move(pos);
-         
+        controller.Move(pos);
+
     }
 
     [ServerRpc]
@@ -122,9 +142,9 @@ public class Player_Move : NetworkBehaviour
     [ObserversRpc]
     void CamtoClient(Vector3 cam)
     {
-       
-         transform.Rotate(cam);
-         
+
+        transform.Rotate(cam);
+
     }
 
 }
