@@ -144,8 +144,10 @@ public class TEST : NetworkBehaviour
     {
 
         GameObject playerObj = Instantiate(playerPrefab);
+        //Add Script Player_Move In PlayerSpawn
         Player_Move pn = playerObj.GetComponent<Player_Move>();
         pn._playerName.Value = name;
+
         Spawn(playerObj, conn);
         Debug.Log(playerObj.name); // spawn = clone 
 

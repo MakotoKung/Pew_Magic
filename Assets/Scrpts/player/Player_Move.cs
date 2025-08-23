@@ -13,29 +13,38 @@ public class Player_Move : NetworkBehaviour
     public float mouseSensitivity = 2f;      // ความไวของเมาส์
     public float gravity = -9.81f;           // แรงโน้มถ่วง
     public float jumpHeight = 1.5f;          // ความสูงของการกระโดด
-
     private CharacterController controller;
     public Camera cam;
-
+    /*Make UIManager In player*/    
     public TextMeshProUGUI NameText;
     public readonly SyncVar<string> _playerName = new();
+    public readonly SyncVar<string> _ClassName = new();
     private Transform playerCamera;
     private float cameraPitch = 0f;
     private Vector3 velocity;
     private bool isGrounded;
+    private bool ClassPanel = false;
+    private Transform canvas;
+    private Transform panel;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
         playerCamera = Camera.main.transform;
         Cursor.lockState = CursorLockMode.Locked;
+        canvas = GameObject.Find("Select_Classs").transform;
+        panel = canvas.Find("Panel");
+        
+
+        if (panel != null)
+        {
+            panel.gameObject.SetActive(false);
+        }
         if (NameText.text != null)
         {
             NameText.text = _playerName.Value;
         }
         // ล็อกเมาส์ไว้ตรงกลางหน้าจอ
-        
-
     }
 
     void Update()
@@ -63,6 +72,23 @@ public class Player_Move : NetworkBehaviour
                 NameText.transform.LookAt(Camera.main.transform);
                 NameText.transform.Rotate(0, 180, 0);
             }
+            if (Input.GetKeyDown(KeyCode.K) && ClassPanel == false )
+            {
+                panel.gameObject.SetActive(true);
+                ClassPanel = true;
+                //Set show cursor = true
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+
+            }
+            else if(Input.GetKeyDown(KeyCode.K) && ClassPanel == true)
+            {
+                panel.gameObject.SetActive(false);
+                ClassPanel = false;
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
+            }
+                
 
         }
 
@@ -115,7 +141,12 @@ public class Player_Move : NetworkBehaviour
         playerCamera.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
         //transform.Rotate(Vector3.up * mouseX);
         Vector3 Camera = Vector3.up * mouseX;
-        CamtoServer(Camera);
+        if(ClassPanel == false)
+        {
+            CamtoServer(Camera);
+        }
+        
+
     }
 
     [ServerRpc]
