@@ -55,6 +55,17 @@ public class TEST : NetworkBehaviour
     public override void OnStartClient()
     {
         base.OnStartClient();
+        if (IsServer)
+        {
+            Debug.Log("Open Server");
+            Debug.Log("This is Server Name : " + PlayerName);
+        }
+        if (!IsServer)
+        {
+            //Debug ไม่ออกเพราะไม่ได้ส่งไปให้Server เพราะงั้นเลยจะออกแค่ Debugของ SubmitNameServerRpcเท่านั้น 
+            Debug.Log("Client Name : ");
+            //SubmitNameServerRpc(PlayerName);
+        }
         GameObject oldUI = GameObject.Find("Lobby_Canvas");
         Destroy(oldUI);
         ServerSpawn(InstanceFinder.ClientManager.Connection,PlayerName);
@@ -64,28 +75,7 @@ public class TEST : NetworkBehaviour
 
     private void Update()
     {
-        if (IsServer)
-        {
-            Debug.Log("Open Server");
-            Debug.Log("This is Server Name : " + PlayerName);
-
-
-            /*if (Input.GetKeyDown(KeyCode.L)) {
-                GameObject test = Instantiate(playerPrefab);
-                Spawn(test);
-            }*/
-
-            //PrintClients();
-        }
-        else if (!IsServer)
-        {
-
-            //Debug ไม่ออกเพราะไม่ได้ส่งไปให้Server เพราะงั้นเลยจะออกแค่ Debugของ SubmitNameServerRpcเท่านั้น 
-            Debug.Log("Client Name : ");
-            //SubmitNameServerRpc(PlayerName);
-
-
-        }
+        
         if (IsServer && !hasLoadScene)
         {
             LoadScene();
@@ -99,7 +89,6 @@ public class TEST : NetworkBehaviour
         PlayerName = NameInput.text;
         Debug.Log("Saved player name: " + PlayerName);
         nameText.text = "Name : " + PlayerName;
-        
     }
 
     public void HostGame()
@@ -121,11 +110,8 @@ public class TEST : NetworkBehaviour
         var ip = ipInput.text;
         var transport = (Tugboat)networkManager.TransportManager.Transport;
         transport.SetClientAddress(ip);
-
         networkManager.ClientManager.StartConnection(); //ระบุว่าเป็น Client 
-
         Debug.Log($"Joining game at {ip}");
-       
 
     }
     

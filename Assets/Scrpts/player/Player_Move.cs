@@ -26,6 +26,7 @@ public class Player_Move : NetworkBehaviour
     private bool ClassPanel = false;
     private Transform canvas;
     private Transform panel;
+    public string ClassName;
 
     void Start()
     {
@@ -33,7 +34,7 @@ public class Player_Move : NetworkBehaviour
         playerCamera = Camera.main.transform;
         Cursor.lockState = CursorLockMode.Locked;
         canvas = GameObject.Find("Select_Classs").transform;
-        panel = canvas.Find("Panel");
+        panel = canvas.Find("Class");
         
 
         if (panel != null)
@@ -66,13 +67,13 @@ public class Player_Move : NetworkBehaviour
                 Cursor.lockState = CursorLockMode.None;
                 Cursor.visible = true;
             }
-            Debug.Log("Name : " + NameText.text + ",playername = " + _playerName);
+            //Debug.Log("Name : " + NameText.text + ",playername = " + _playerName);
             if (Camera.main != null && NameText != null)
             {
                 NameText.transform.LookAt(Camera.main.transform);
                 NameText.transform.Rotate(0, 180, 0);
             }
-            if (Input.GetKeyDown(KeyCode.K) && ClassPanel == false )
+            if (Input.GetKeyDown(KeyCode.J) && ClassPanel == false )
             {
                 panel.gameObject.SetActive(true);
                 ClassPanel = true;
@@ -81,7 +82,7 @@ public class Player_Move : NetworkBehaviour
                 Cursor.visible = true;
 
             }
-            else if(Input.GetKeyDown(KeyCode.K) && ClassPanel == true)
+            else if(Input.GetKeyDown(KeyCode.J) && ClassPanel == true || Input.GetKeyDown(KeyCode.Escape) && ClassPanel == true)
             {
                 panel.gameObject.SetActive(false);
                 ClassPanel = false;
@@ -177,5 +178,6 @@ public class Player_Move : NetworkBehaviour
         transform.Rotate(cam);
 
     }
+    
 
 }
