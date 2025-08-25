@@ -26,7 +26,8 @@ public class Player_Move : NetworkBehaviour
     private bool ClassPanel = false;
     private Transform canvas;
     private Transform panel;
-    public string ClassName;
+    //public string ClassName;
+    private Class scriptClass;
 
     void Start()
     {
@@ -35,8 +36,9 @@ public class Player_Move : NetworkBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         canvas = GameObject.Find("Select_Classs").transform;
         panel = canvas.Find("Class");
+        scriptClass = panel.GetComponent<Class>();
         
-
+        
         if (panel != null)
         {
             panel.gameObject.SetActive(false);
@@ -50,7 +52,11 @@ public class Player_Move : NetworkBehaviour
 
     void Update()
     {
-        
+        //_ClassName.Value = scriptClass.name;
+        //Debug.Log("name = " + _ClassName.Value); 0/ perfect for check classname save
+        //-------------------------------
+        //Next to show class name
+
         if (!IsOwner)
         {
             cam.gameObject.SetActive(false);
@@ -149,6 +155,7 @@ public class Player_Move : NetworkBehaviour
         
 
     }
+    
 
     [ServerRpc]
     void PositonToServer(Vector3 pos)
