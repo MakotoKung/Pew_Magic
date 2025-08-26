@@ -17,6 +17,7 @@ public class Player_Move : NetworkBehaviour
     public Camera cam;
     /*Make UIManager In player*/    
     public TextMeshProUGUI NameText;
+    public TextMeshProUGUI NameClass;
     public readonly SyncVar<string> _playerName = new();
     public readonly SyncVar<string> _ClassName = new();
     private Transform playerCamera;
@@ -47,15 +48,18 @@ public class Player_Move : NetworkBehaviour
         {
             NameText.text = _playerName.Value;
         }
+        
+        
         // ล็อกเมาส์ไว้ตรงกลางหน้าจอ
     }
 
     void Update()
     {
-        //_ClassName.Value = scriptClass.name;
+        
         //Debug.Log("name = " + _ClassName.Value); 0/ perfect for check classname save
-        //-------------------------------
-        //Next to show class name
+        //-----------------------------
+        
+
 
         if (!IsOwner)
         {
@@ -77,30 +81,38 @@ public class Player_Move : NetworkBehaviour
             if (Camera.main != null && NameText != null)
             {
                 NameText.transform.LookAt(Camera.main.transform);
-                NameText.transform.Rotate(0, 180, 0);
+                //NameText.transform.Rotate(0, 180, 0);
             }
-            if (Input.GetKeyDown(KeyCode.J) && ClassPanel == false )
+            if (Input.GetKeyDown(KeyCode.J) && ClassPanel == false)
             {
+                
                 panel.gameObject.SetActive(true);
                 ClassPanel = true;
+
                 //Set show cursor = true
                 Cursor.lockState = CursorLockMode.None;
                 Cursor.visible = true;
 
             }
-            else if(Input.GetKeyDown(KeyCode.J) && ClassPanel == true || Input.GetKeyDown(KeyCode.Escape) && ClassPanel == true)
+            else if (Input.GetKeyDown(KeyCode.J) && ClassPanel == true || Input.GetKeyDown(KeyCode.Escape) && ClassPanel == true)
             {
                 panel.gameObject.SetActive(false);
                 ClassPanel = false;
                 Cursor.lockState = CursorLockMode.Locked;
                 Cursor.visible = false;
+                ClasstoServer(scriptClass.name);
+
+
             }
-                
+            
+
+            //SetClassName On above player
 
         }
 
 
     }
+    
 
 
     void Move()
@@ -183,6 +195,27 @@ public class Player_Move : NetworkBehaviour
     {
 
         transform.Rotate(cam);
+
+    }
+
+    [ServerRpc]
+    void ClasstoServer(string name)
+    {
+        _ClassName.Value = name;
+        ClasstoClient(_ClassName.Value);
+        if (IsHost)
+        {
+            NameClass.text = name;
+        }
+
+
+    }
+    [ObserversRpc]
+    void ClasstoClient(string name) {
+
+        //_ClassName.Value = name;
+        NameClass.text = name;
+        
 
     }
     

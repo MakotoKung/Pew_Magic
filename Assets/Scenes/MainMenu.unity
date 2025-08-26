@@ -495,7 +495,7 @@ MonoBehaviour:
   ipInput: {fileID: 925458068}
   NameInput: {fileID: 722797038}
   nameText: {fileID: 146355801}
-  playerPrefab: {fileID: 6865810948856574851, guid: 2b5e1a72bc94cd64f885052f96965bfa, type: 3}
+  playerPrefab: {fileID: 5950456078135193696, guid: 93e83dbdc95944d4696ddfd0f3c1613c, type: 3}
   sceneName: Room
   PlayerName: 
 --- !u!1 &722797036

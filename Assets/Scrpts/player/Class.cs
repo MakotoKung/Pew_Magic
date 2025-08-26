@@ -42,9 +42,7 @@ using UnityEngine.UI;
                     Debug.Log("Class : Wizard");
                     name = "Wizard";
                     break;
-                case 4:
-                Debug.Log("ClickTest");
-                    break;
+                
             }
         }
     }
