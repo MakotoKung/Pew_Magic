@@ -1,0 +1,33 @@
+Alphanumeric Keys:
+KeyCode.A to KeyCode.Z (for letter keys)
+KeyCode.Alpha0 to KeyCode.Alpha9 (for number keys on the main keyboard)
+
+Numeric Keypad Keys:
+KeyCode.Keypad0 to KeyCode.Keypad9
+KeyCode.KeypadPeriod, KeyCode.KeypadDivide, KeyCode.KeypadMultiply, KeyCode.KeypadMinus, KeyCode.KeypadPlus
+KeyCode.KeypadEnter, KeyCode.KeypadEquals
+
+Special Keys:
+KeyCode.Space, KeyCode.Return (or KeyCode.Enter), KeyCode.Escape
+KeyCode.Tab, KeyCode.Backspace, KeyCode.Delete
+KeyCode.Insert, KeyCode.Home, KeyCode.End, KeyCode.PageUp, KeyCode.PageDown
+KeyCode.Pause, KeyCode.Print
+
+Modifier Keys:
+KeyCode.LeftShift, KeyCode.RightShift, KeyCode.LeftControl, KeyCode.RightControl
+KeyCode.LeftAlt, KeyCode.RightAlt, KeyCode.LeftCommand, KeyCode.RightCommand (for Mac)
+KeyCode.LeftWindows, KeyCode.RightWindows (for Windows)
+KeyCode.CapsLock, KeyCode.NumLock, KeyCode.ScrollLock
+
+Arrow Keys:
+KeyCode.UpArrow, KeyCode.DownArrow, KeyCode.LeftArrow, KeyCode.RightArrow
+
+Function Keys:
+KeyCode.F1 to KeyCode.F15
+
+Mouse Buttons:
+KeyCode.Mouse0 (left button), KeyCode.Mouse1 (right button), KeyCode.Mouse2 (middle button/scroll wheel click)
+
+Joystick/Gamepad Buttons:
+KeyCode.JoystickButton0 to KeyCode.JoystickButton19 (and higher, depending on the controller)
+KeyCode.Joystick1Button0 to KeyCode.Joystick1Button19 (for specific joysticks, e.g., Joystick 1)

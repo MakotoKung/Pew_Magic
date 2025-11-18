@@ -15,6 +15,7 @@ public class Player_Move : NetworkBehaviour
     public float jumpHeight = 1.5f;          // ความสูงของการกระโดด
     private CharacterController controller;
     public Camera cam;
+    private Vector3 Player_pos;
     /*Make UIManager In player*/    
     public TextMeshProUGUI NameText;
     public TextMeshProUGUI NameClass;
@@ -29,17 +30,20 @@ public class Player_Move : NetworkBehaviour
     private Transform panel;
     //public string ClassName;
     private Class scriptClass;
+    private Skill skill;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
         playerCamera = Camera.main.transform;
         Cursor.lockState = CursorLockMode.Locked;
+        //Find Script Class from another object to get variable in site
         canvas = GameObject.Find("Select_Classs").transform;
         panel = canvas.Find("Class");
-        scriptClass = panel.GetComponent<Class>();
-        
-        
+        scriptClass = panel.GetComponent<Class>(); //รับค่าของObject นั้นจากScript Class
+        skill = GetComponent<Skill>();
+        Player_pos = transform.position + transform.forward ;
+
         if (panel != null)
         {
             panel.gameObject.SetActive(false);
@@ -50,7 +54,7 @@ public class Player_Move : NetworkBehaviour
         }
         
         
-        // ล็อกเมาส์ไว้ตรงกลางหน้าจอ
+       
     }
 
     void Update()
@@ -58,8 +62,6 @@ public class Player_Move : NetworkBehaviour
         
         //Debug.Log("name = " + _ClassName.Value); 0/ perfect for check classname save
         //-----------------------------
-        
-
 
         if (!IsOwner)
         {
@@ -94,6 +96,7 @@ public class Player_Move : NetworkBehaviour
                 Cursor.visible = true;
 
             }
+            //SetClassName On above player
             else if (Input.GetKeyDown(KeyCode.J) && ClassPanel == true || Input.GetKeyDown(KeyCode.Escape) && ClassPanel == true)
             {
                 panel.gameObject.SetActive(false);
@@ -104,17 +107,19 @@ public class Player_Move : NetworkBehaviour
 
 
             }
+
+            if (Input.GetKeyDown(KeyCode.Alpha1))
+            {
+                //transform.position = Position object (x,z) only 
+                skill.fireBall(transform.position + transform.forward * 3.2f);
+                
+            }
+            
             
 
-            //SetClassName On above player
-
         }
-
-
     }
     
-
-
     void Move()
     {
         // เช็คว่าตัวละครอยู่บนพื้นไหม
@@ -130,8 +135,10 @@ public class Player_Move : NetworkBehaviour
 
         Vector3 move = transform.right * x + transform.forward * z;
         //controller.Move(move * moveSpeed * Time.deltaTime); //ให้ Client เคลื่อนที่
+        // อัพเดทPos ของPlayer
         Vector3 NewPos = move * moveSpeed * Time.deltaTime;
         PositonToServer(NewPos);
+        
 
 
 
@@ -164,22 +171,24 @@ public class Player_Move : NetworkBehaviour
         {
             CamtoServer(Camera);
         }
-        
-
     }
     
-
+    //go down Server&Clinet function
     [ServerRpc]
     void PositonToServer(Vector3 pos)
     {
         //controller.Move(pos);
         PositionToClient(pos);
+        
+        
     }
 
     [ObserversRpc]
     void PositionToClient(Vector3 pos)
     {
         controller.Move(pos);
+        
+        //Debug.Log(p_pos + "pos" + pos );
 
     }
 
@@ -215,9 +224,9 @@ public class Player_Move : NetworkBehaviour
 
         //_ClassName.Value = name;
         NameClass.text = name;
-        
-
     }
+
+
     
 
 }
