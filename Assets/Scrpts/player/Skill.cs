@@ -22,12 +22,10 @@ public class Skill : NetworkBehaviour
         GameObject cube = Instantiate(CubePrefab, position, Quaternion.identity);
         cube.transform.SetParent(transform);
         ServerManager.Spawn(cube);
+        //Spawn(cube);
+        
 
         
     }
-    /*[ObserverRpc]
-    public void test(Vector3 ps)
-    {
-        Spawn(cube)
-    }*/
+   
 }

@@ -13,9 +13,9 @@ public class Player_Move : NetworkBehaviour
     public float mouseSensitivity = 2f;      // ความไวของเมาส์
     public float gravity = -9.81f;           // แรงโน้มถ่วง
     public float jumpHeight = 1.5f;          // ความสูงของการกระโดด
-    private CharacterController controller;
+    protected CharacterController controller;
     public Camera cam;
-    private Vector3 Player_pos;
+    
     /*Make UIManager In player*/    
     public TextMeshProUGUI NameText;
     public TextMeshProUGUI NameClass;
@@ -42,7 +42,7 @@ public class Player_Move : NetworkBehaviour
         panel = canvas.Find("Class");
         scriptClass = panel.GetComponent<Class>(); //รับค่าของObject นั้นจากScript Class
         skill = GetComponent<Skill>();
-        Player_pos = transform.position + transform.forward ;
+        //Player_pos = transform.position + transform.forward ;
 
         if (panel != null)
         {
@@ -53,8 +53,7 @@ public class Player_Move : NetworkBehaviour
             NameText.text = _playerName.Value;
         }
         
-        
-       
+
     }
 
     void Update()
@@ -66,14 +65,21 @@ public class Player_Move : NetworkBehaviour
         if (!IsOwner)
         {
             cam.gameObject.SetActive(false);
-
         }
-        if (IsOwner)
+        
+        if (IsOwner )
         {
-            
-            Move();
-            LookAround();
             cam.gameObject.SetActive(true);
+
+
+            float x = Input.GetAxis("Horizontal");
+            float z = Input.GetAxis("Vertical");
+
+            bool jump = Input.GetButtonDown("Jump");
+            ProcessMovementInput(x, z, jump);
+
+            LookAround();
+
             if (Input.GetKeyDown(KeyCode.Escape))
             {
                 Cursor.lockState = CursorLockMode.None;
@@ -120,6 +126,26 @@ public class Player_Move : NetworkBehaviour
         }
     }
     
+    void ProcessMovementInput(float x,float z, bool y)
+    {
+        Vector3 move = transform.right * x + transform.forward * z;
+        controller.Move(move * moveSpeed * Time.deltaTime);
+        
+        isGrounded = controller.isGrounded;
+        if (isGrounded && velocity.y < 0)
+        {
+            velocity.y = -2f;
+        }
+        if(y == true && isGrounded)
+        {
+            velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+        }
+        velocity.y += gravity * Time.deltaTime;
+        controller.Move(velocity * Time.deltaTime);
+        PositionToServer(transform.position);
+
+    }
+    /*
     void Move()
     {
         // เช็คว่าตัวละครอยู่บนพื้นไหม
@@ -129,18 +155,10 @@ public class Player_Move : NetworkBehaviour
             velocity.y = -2f;
         }
 
-        // รับค่าการกดปุ่ม W A S D
-        float x = Input.GetAxis("Horizontal");
-        float z = Input.GetAxis("Vertical");
-
-        Vector3 move = transform.right * x + transform.forward * z;
-        //controller.Move(move * moveSpeed * Time.deltaTime); //ให้ Client เคลื่อนที่
-        // อัพเดทPos ของPlayer
+      
         Vector3 NewPos = move * moveSpeed * Time.deltaTime;
-        PositonToServer(NewPos);
         
-
-
+        PositonToServer(NewPos);
 
         // กระโดด
         if (Input.GetButtonDown("Jump") && isGrounded)
@@ -152,43 +170,47 @@ public class Player_Move : NetworkBehaviour
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
 
-
+        
     }
-
-
+    */
+    
     void LookAround()
     {
+        if (!IsOwner) return;
+
+
         float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
         float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
-
         cameraPitch -= mouseY;
         cameraPitch = Mathf.Clamp(cameraPitch, -90f, 90f); // จำกัดมุมกล้อง
 
         playerCamera.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
-        //transform.Rotate(Vector3.up * mouseX);
-        Vector3 Camera = Vector3.up * mouseX;
+        Vector3 cam = Vector3.up * mouseX;
+
+        transform.Rotate(cam);
+       
+        
         if(ClassPanel == false)
         {
-            CamtoServer(Camera);
+            CamtoServer(cam);
         }
     }
-    
+
     //go down Server&Clinet function
     [ServerRpc]
-    void PositonToServer(Vector3 pos)
+    void PositionToServer(Vector3 pos)
     {
-        //controller.Move(pos);
-        PositionToClient(pos);
-        
-        
+        transform.position = pos;
     }
 
-    [ObserversRpc]
+    [ObserversRpc(BufferLast = true)]
     void PositionToClient(Vector3 pos)
-    {
-        controller.Move(pos);
+    { 
+        if (IsOwner) return; //don't override owner movement
         
-        //Debug.Log(p_pos + "pos" + pos );
+        controller.enabled = false;
+        transform.position = pos;
+        controller.enabled = true;
 
     }
 
@@ -199,9 +221,10 @@ public class Player_Move : NetworkBehaviour
         CamtoClient(cam);
     }
 
-    [ObserversRpc]
+    [ObserversRpc(BufferLast = true)]
     void CamtoClient(Vector3 cam)
     {
+        if (IsOwner) return;
 
         transform.Rotate(cam);
 
