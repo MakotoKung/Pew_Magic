@@ -23,6 +23,7 @@ public class Skill : NetworkBehaviour
         
        //Position += transform.forward + 20f * Time.deltaTime;   
     }
+
     [ServerRpc]
     public void fireBall(Vector3 position)
     {
@@ -33,35 +34,24 @@ public class Skill : NetworkBehaviour
         cube.transform.SetParent(transform);
         ServerManager.Spawn(cube);
         Position = position;
+        FireballToClient(cube, position);
         
         //Spawn(cube);
     }
 
-    
-    public int shootFireball()
+    [ObserversRpc(BufferLast = true)]
+    public void FireballToClient(GameObject cube ,Vector3 position)
     {
-        int distance = 20;
+        
+        cube.transform.SetParent(transform);
+        cube.transform.position = position;
 
-        return distance;
+
     }
-    
-    public int SelectTimer()
-    {
-        int distance =-1;
-        switch(SkillAction){
-            case 0:
-                distance = shootFireball();
-                Debug.Log($"Distanec {shootFireball()}");
-                break;
-        }
-        return distance;
-    }
+
     
     
-    public int SendSkillToServer(int id)
-    {
-        SkillAction = id;
-        return SkillAction;
-    }
+    
+    
    
 }
