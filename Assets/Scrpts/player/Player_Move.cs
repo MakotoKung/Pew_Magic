@@ -31,6 +31,11 @@ public class Player_Move : NetworkBehaviour
     //public string ClassName;
     private Class scriptClass;
     private Skill skill;
+    private bool handHold = false;
+    private int number = -1;
+    public float skillSpeed = 10.0f;
+    int timer = 0;
+    bool a =false ;
 
     void Start()
     {
@@ -42,7 +47,7 @@ public class Player_Move : NetworkBehaviour
         panel = canvas.Find("Class");
         scriptClass = panel.GetComponent<Class>(); //รับค่าของObject นั้นจากScript Class
         skill = GetComponent<Skill>();
-        //Player_pos = transform.position + transform.forward ;
+        
 
         if (panel != null)
         {
@@ -58,9 +63,34 @@ public class Player_Move : NetworkBehaviour
 
     void Update()
     {
-        
+
         //Debug.Log("name = " + _ClassName.Value); 0/ perfect for check classname save
         //-----------------------------
+
+        //ShootCube && have Frame Animation    
+        if (Input.GetKeyDown(KeyCode.Mouse0))
+        {
+            //Time.deltaTime = 0.016
+            a = true;
+            
+        }
+        //0.96 = timer  * Time.deltaTime = 60fps
+        else if (a && timer * Time.deltaTime != 0.96f && handHold )
+        {
+            Transform child = transform.Find("Cube(Clone)");
+            child.position += transform.forward * skillSpeed * Time.deltaTime;
+            timer += 1;
+            if(timer == 60)
+            {
+                Destroy(child.gameObject);
+                handHold = false;
+                number = -1;
+                timer = 0;
+                a = false; 
+            }
+        }
+        
+
 
         if (!IsOwner)
         {
@@ -118,11 +148,51 @@ public class Player_Move : NetworkBehaviour
             {
                 //transform.position = Position object (x,z) only 
                 skill.fireBall(transform.position + transform.forward * 3.2f);
+                handHold = true;
+                number = -1; // defualt =0 
+
                 
+            }
+            if (handHold && Input.GetKeyDown(KeyCode.Mouse0))
+            {
+                switch (number)
+                {
+                    case 0:
+                        //pew pew cube
+                        Transform child = transform.Find("Cube(Clone)");
+                        child.position +=  transform.forward * skillSpeed * Time.deltaTime;
+                        Debug.Log($"Position {child.position} + {transform.forward * skillSpeed * Time.deltaTime}");
+                        timer += 1;
+                        
+                        //skill.SendSkillToServer(number);
+                        break;
+                }
+            }
+            if (Input.GetKeyDown(KeyCode.Alpha0)){
+                Destroy(transform.Find("Cube(Clone)").gameObject);
+                handHold = false;
+                number = -1;
+                timer = 0;
+                a = false;
             }
             
             
+            
 
+        }
+    }
+    void test(bool a )
+    {
+        Transform child = transform.Find("Cube(Clone)");
+        if (a)
+        {
+            if (timer != 24)
+            {
+                child.position += transform.forward * 20f * Time.deltaTime;
+                timer += 1;
+            }
+            else { Destroy(child.gameObject); }
+            //child.position += transform.forward * 20f * Time.deltaTime;
         }
     }
     
