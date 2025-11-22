@@ -31,11 +31,11 @@ public class Player_Move : NetworkBehaviour
     //public string ClassName;
     private Class scriptClass;
     private Skill skill;
-    private bool handHold = false;
+    public bool handHold = false;
     private int number = -1;
     public float skillSpeed = 10.0f;
-    int timer = 0;
-    bool a =false ;
+    
+    public bool action =false ;
 
     void Start()
     {
@@ -68,6 +68,7 @@ public class Player_Move : NetworkBehaviour
         //-----------------------------
 
         //ShootCube && have Frame Animation    
+        /*
         if (Input.GetKeyDown(KeyCode.Mouse0))
         {
             //Time.deltaTime = 0.016
@@ -89,6 +90,7 @@ public class Player_Move : NetworkBehaviour
                 a = false; 
             }
         }
+        */
         
 
 
@@ -114,6 +116,13 @@ public class Player_Move : NetworkBehaviour
             {
                 Cursor.lockState = CursorLockMode.None;
                 Cursor.visible = true;
+                bool esc = true;
+                if (esc)
+                {
+                    esc = false;
+                    Cursor.lockState = CursorLockMode.Locked;
+                    Cursor.visible = false;
+                }
             }
             //Debug.Log("Name : " + NameText.text + ",playername = " + _playerName);
             if (Camera.main != null && NameText != null)
@@ -144,57 +153,39 @@ public class Player_Move : NetworkBehaviour
 
             }
 
-            if (Input.GetKeyDown(KeyCode.Alpha1))
+            if (Input.GetKeyDown(KeyCode.Alpha1) && !handHold)
             {
                 //transform.position = Position object (x,z) only 
                 skill.fireBall(transform.position + transform.forward * 3.2f);
                 handHold = true;
-                number = -1; // defualt =0 
-
-                
+                number = 0; // defualt =0 
             }
+
+           
             if (handHold && Input.GetKeyDown(KeyCode.Mouse0))
             {
-                switch (number)
-                {
-                    case 0:
-                        //pew pew cube
-                        Transform child = transform.Find("Cube(Clone)");
-                        child.position +=  transform.forward * skillSpeed * Time.deltaTime;
-                        Debug.Log($"Position {child.position} + {transform.forward * skillSpeed * Time.deltaTime}");
-                        timer += 1;
-                        
-                        //skill.SendSkillToServer(number);
-                        break;
-                }
+                action = true;
+                
+
+            }else if (action && handHold)
+            {
+                //Recursive function when make timer in function timer = 0,1 only 
+                skill.shootFireBall(action);
+                
+                
             }
+
             if (Input.GetKeyDown(KeyCode.Alpha0)){
                 Destroy(transform.Find("Cube(Clone)").gameObject);
                 handHold = false;
                 number = -1;
-                timer = 0;
-                a = false;
+                
             }
-            
-            
             
 
         }
     }
-    void test(bool a )
-    {
-        Transform child = transform.Find("Cube(Clone)");
-        if (a)
-        {
-            if (timer != 24)
-            {
-                child.position += transform.forward * 20f * Time.deltaTime;
-                timer += 1;
-            }
-            else { Destroy(child.gameObject); }
-            //child.position += transform.forward * 20f * Time.deltaTime;
-        }
-    }
+    
     
     void ProcessMovementInput(float x,float z, bool y)
     {
@@ -215,34 +206,7 @@ public class Player_Move : NetworkBehaviour
         PositionToServer(transform.position);
 
     }
-    /*
-    void Move()
-    {
-        // เช็คว่าตัวละครอยู่บนพื้นไหม
-        isGrounded = controller.isGrounded;
-        if (isGrounded && velocity.y < 0)
-        {
-            velocity.y = -2f;
-        }
-
-      
-        Vector3 NewPos = move * moveSpeed * Time.deltaTime;
-        
-        PositonToServer(NewPos);
-
-        // กระโดด
-        if (Input.GetButtonDown("Jump") && isGrounded)
-        {
-            velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
-        }
-
-        // แรงโน้มถ่วง
-        velocity.y += gravity * Time.deltaTime;
-        controller.Move(velocity * Time.deltaTime);
-
-        
-    }
-    */
+    
     
     void LookAround()
     {

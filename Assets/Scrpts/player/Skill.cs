@@ -9,13 +9,16 @@ public class Skill : NetworkBehaviour
     [SerializeField] private GameObject CubePrefab;
     private Vector3 Position;
     private int SkillAction = -1;
-    private int timer = 0;
+    private float timer =0f;
+    private Player_Move player;
+    
 
     void Start()
     {
         cam = GetComponent<Player_Move>();
-        
-        
+        player = GetComponent<Player_Move>();
+
+
     }
     
     void Update()
@@ -23,6 +26,18 @@ public class Skill : NetworkBehaviour
         
        //Position += transform.forward + 20f * Time.deltaTime;   
     }
+
+    [ServerRpc]
+    private void DestroyToServer(Transform ob)
+    {
+        DestroyToClient(ob);
+    }
+    [ObserversRpc]
+    private void DestroyToClient(Transform ob)
+    {
+        Destroy(ob.gameObject);
+    }
+
 
     [ServerRpc]
     public void fireBall(Vector3 position)
@@ -34,9 +49,9 @@ public class Skill : NetworkBehaviour
         cube.transform.SetParent(transform);
         ServerManager.Spawn(cube);
         Position = position;
-        FireballToClient(cube, position);
+        FireballToClient(cube, position);  
         
-        //Spawn(cube);
+       
     }
 
     [ObserversRpc(BufferLast = true)]
@@ -49,9 +64,51 @@ public class Skill : NetworkBehaviour
 
     }
 
-    
-    
-    
-    
-   
+    [ServerRpc]
+    public void shootFireBall(bool action)
+    {
+        
+        Transform child = transform.Find("Cube(Clone)");
+        ShootFireballToClient(child,action);
+        //child.position += transform.forward * skillSpeed * Time.deltaTime;
+        
+    }
+    [ObserversRpc(BufferLast = true)]
+    public void ShootFireballToClient(Transform cube, bool action)
+    {
+        
+        if (player.handHold && action && timer * Time.deltaTime != 0.96f)
+        {
+            cube.position += transform.forward * 10f * Time.deltaTime;
+            timer += 1;
+            if (timer == 60)
+            {
+                
+                DestroyToServer(cube);
+                timer = 0;
+                player.action = false;
+                player.handHold = false;
+
+            }
+        }
+
+
+
+        /*
+        cube.transform.position = position;
+        cube.position += transform.forward * skillSpeed * Time.deltaTime;
+        timer += 1;
+        if (timer == 60)
+        {
+            Destroy(child.gameObject);
+            handHold = false;
+            number = -1;
+            timer = 0;
+
+        }*/
+    }
+
+
+
+
 }
