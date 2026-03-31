@@ -133,6 +133,7 @@ public class TEST : NetworkBehaviour
         //Add Script Player_Move In PlayerSpawn
         Player_Move pn = playerObj.GetComponent<Player_Move>();
         pn._playerName.Value = name;
+        playerObj.transform.position = new Vector3(65.0f, 3.8f, 94f); // สุ่มตำแหน่งการเกิด
 
         Spawn(playerObj, conn);
         Debug.Log(playerObj.name); // spawn = clone 

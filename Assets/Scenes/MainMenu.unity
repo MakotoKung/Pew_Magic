@@ -496,7 +496,7 @@ MonoBehaviour:
   NameInput: {fileID: 722797038}
   nameText: {fileID: 146355801}
   playerPrefab: {fileID: 7310485731860011082, guid: fef959d3c2c563f49854b6e166b163e0, type: 3}
-  sceneName: Room
+  sceneName: School
   PlayerName: 
 --- !u!1 &722797036
 GameObject:

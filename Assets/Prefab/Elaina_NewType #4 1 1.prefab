@@ -572,6 +572,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Elaina_NewType #4 1 1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f1c15e19c25025847be959f8bf1c7ed2, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 7212262492763401928, guid: f1c15e19c25025847be959f8bf1c7ed2, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -648,6 +652,10 @@ MonoBehaviour:
   cam: {fileID: 3648020118638800704}
   NameText: {fileID: 8680475123276544191}
   NameClass: {fileID: 569159220454890505}
+  handHold: 0
+  skillSpeed: 10
+  HP: 0
+  action: 0
 --- !u!143 &8935763439856293435
 CharacterController:
   m_ObjectHideFlags: 0
@@ -725,7 +733,7 @@ MonoBehaviour:
   <AssetPathHash>k__BackingField: 8816331790017989614
   <SceneId>k__BackingField: 0
   SerializedTransformProperties:
-    Position: {x: 18.99004, y: 0, z: 45.59962}
+    Position: {x: 18.99004, y: 2, z: 45.59962}
     Rotation: {x: 0, y: 0, z: 0, w: 1}
     Scale: {x: 1, y: 1, z: 1}
     IsValid: 1

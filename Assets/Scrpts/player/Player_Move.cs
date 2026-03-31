@@ -34,6 +34,7 @@ public class Player_Move : NetworkBehaviour
     public bool handHold = false;
     private int number = -1;
     public float skillSpeed = 10.0f;
+    public int HP;
     
     public bool action =false ;
 
@@ -47,6 +48,7 @@ public class Player_Move : NetworkBehaviour
         panel = canvas.Find("Class");
         scriptClass = panel.GetComponent<Class>(); //รับค่าของObject นั้นจากScript Class
         skill = GetComponent<Skill>();
+        HP = 100;
         
 
         if (panel != null)

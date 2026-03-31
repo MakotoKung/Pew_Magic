@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using FishNet.Managing.Server;
@@ -89,6 +89,35 @@ public class Skill : NetworkBehaviour
                 player.action = false;
                 player.handHold = false;
 
+            }
+        }
+
+        //cube + rigibody เกิดฟิสิกส์ block ตก 2พื้นไม่เป็น Rigibody ไม่รับblock ที่ตรง
+        void OnTriggerEvent(Collider other)
+        {
+            if (other.CompareTag("Object"))
+            {
+                // Apply damage to the enemy in Future
+                /*
+                if (enemyHealth != null)
+                {
+                    enemyHealth.TakeDamage(10); // Assuming 10 is the damage value
+                }*/ 
+                // Destroy the fireball after hitting an enemy
+                Transform child = transform.Find("Cube(Clone)");
+                DestroyToServer(child);
+                timer = 0;
+                player.action = false;
+                player.handHold = false;
+            }
+            else if (other.CompareTag("Player"))
+            {
+                player.HP -= 10;
+                Transform child = transform.Find("Cube(Clone)");
+                DestroyToServer(child);
+                timer = 0;
+                player.action = false;
+                player.handHold = false;
             }
         }
 
