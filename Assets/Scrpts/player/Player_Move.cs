@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.UI;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using FishNet.Managing.Server;
@@ -35,6 +36,10 @@ public class Player_Move : NetworkBehaviour
     private int number = -1;
     public float skillSpeed = 10.0f;
     public int HP;
+    [SerializeField] private RectTransform staminaBar; //อยากเข้าถึงก็ใช้ [SerializeField] ลากใส่ได้เลยเข้าถึงได้ง่ายกว่า
+    //Ex. Stamina.color = Color.green; //เปลี่ยนสีของ Stamina เป็นสีเขียว
+    protected float maxStamina = 120;
+    
     
     public bool action =false ;
 
@@ -48,6 +53,9 @@ public class Player_Move : NetworkBehaviour
         panel = canvas.Find("Class");
         scriptClass = panel.GetComponent<Class>(); //รับค่าของObject นั้นจากScript Class
         skill = GetComponent<Skill>();
+        staminaBar.offsetMax = new Vector2(10, 0.5f);
+
+
         HP = 100;
         
 
@@ -59,13 +67,16 @@ public class Player_Move : NetworkBehaviour
         {
             NameText.text = _playerName.Value;
         }
+
         
+        
+
 
     }
 
     void Update()
     {
-
+        Debug.Log($"Sprint & {maxStamina}");
         //Debug.Log("name = " + _ClassName.Value); 0/ perfect for check classname save
         //-----------------------------
 
@@ -93,7 +104,7 @@ public class Player_Move : NetworkBehaviour
             }
         }
         */
-        
+
 
 
         if (!IsOwner)
@@ -113,6 +124,8 @@ public class Player_Move : NetworkBehaviour
             ProcessMovementInput(x, z, jump);
 
             LookAround();
+
+            
 
             if (Input.GetKeyDown(KeyCode.Escape))
             {
@@ -185,6 +198,7 @@ public class Player_Move : NetworkBehaviour
             }
             
 
+
         }
     }
     
@@ -192,8 +206,24 @@ public class Player_Move : NetworkBehaviour
     void ProcessMovementInput(float x,float z, bool y)
     {
         Vector3 move = transform.right * x + transform.forward * z;
-        controller.Move(move * moveSpeed * Time.deltaTime);
+        //Sprint
         
+        if (Input.GetKey(KeyCode.LeftShift) && maxStamina >= 5)
+        {
+            controller.Move(move * (2.4f * moveSpeed) * Time.deltaTime);
+            maxStamina -= 30 * Time.deltaTime;
+            staminaBar.offsetMax = new Vector2((maxStamina * 3f) - 360, 0.5f);
+            //float right = (-maxStamina * Time.deltaTime) * 2.85f;
+            //345 is the width of stamina bar when limit sprint
+
+        }
+        else if (maxStamina <= 120) { 
+            maxStamina += 5 * Time.deltaTime;
+            staminaBar.offsetMax = new Vector2((maxStamina*3f) -360, 0.5f);
+        }
+
+        controller.Move(move * moveSpeed * Time.deltaTime);
+
         isGrounded = controller.isGrounded;
         if (isGrounded && velocity.y < 0)
         {
@@ -204,8 +234,10 @@ public class Player_Move : NetworkBehaviour
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
         }
         velocity.y += gravity * Time.deltaTime;
+       
         controller.Move(velocity * Time.deltaTime);
         PositionToServer(transform.position);
+
 
     }
     
