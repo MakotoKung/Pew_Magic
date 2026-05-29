@@ -11,8 +11,9 @@ public class Skill : NetworkBehaviour
     private int SkillAction = -1;
     private float timer = 0f;
     private Player_Move player;
-    public SkillDatabase Database;
+    //public SkillDatabase Database;
     private int currentSkillID;
+    private ClassScriptableObject classSO;
 
 
     void Start()
@@ -142,11 +143,14 @@ public class Skill : NetworkBehaviour
     [ServerRpc]
     public void castSkill(int id, Vector3 pos)
     {
-        
-        SkillObjectable skill = Database.GetSkillByID(id);
+
+        //SkillObjectable skill = Database.GetSkillByID(id);
+        ClassScriptableObject classSO = player.scriptClass.classScriptableObject;
+        //Debug.Log("Cast Skill: " + classSO.skill[id].name); อ้างอิง.name จากชื่อไฟล์
         pos.y += 1.6f;
         pos.x += 0.7f;
-        GameObject obj = Instantiate(skill.Prefab, pos, Quaternion.identity);
+        //GameObject obj = Instantiate(skill.Prefab, pos, Quaternion.identity);
+        GameObject obj = Instantiate(classSO.skill[id].Prefab, pos, Quaternion.identity);
         obj.transform.SetParent(transform);
         ServerManager.Spawn(obj);
         CastSkillToClient(obj, pos);
@@ -158,6 +162,7 @@ public class Skill : NetworkBehaviour
     {
         obj.transform.SetParent(transform);
         obj.transform.position = pos;
+        
     }   
 
 }

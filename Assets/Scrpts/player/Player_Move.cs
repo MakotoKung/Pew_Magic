@@ -30,7 +30,7 @@ public class Player_Move : NetworkBehaviour
     private Transform canvas;
     private Transform panel;
     //public string ClassName;
-    private Class scriptClass;
+    public Class scriptClass;
     private Skill skill;
     public bool handHold = false;
     private int number = -1;
@@ -174,9 +174,11 @@ public class Player_Move : NetworkBehaviour
             }
             if (Input.GetKeyDown(KeyCode.Alpha2) && !handHold)
             {
-                skill.castSkill(1,transform.position + transform.forward * 2.8f);
+                skill.castSkill(0,transform.position + transform.forward * 4.3f);
                 handHold = true;
+                
             }
+            //scriptClass.classScriptableObject.skill[0].Use(transform.position + transform.forward * 2.8f);
 
 
 
