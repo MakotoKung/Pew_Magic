@@ -9,9 +9,11 @@ public class Skill : NetworkBehaviour
     [SerializeField] private GameObject CubePrefab;
     private Vector3 Position;
     private int SkillAction = -1;
-    private float timer =0f;
+    private float timer = 0f;
     private Player_Move player;
-    
+    public SkillDatabase Database;
+    private int currentSkillID;
+
 
     void Start()
     {
@@ -20,11 +22,11 @@ public class Skill : NetworkBehaviour
 
 
     }
-    
+
     void Update()
     {
-        
-       //Position += transform.forward + 20f * Time.deltaTime;   
+
+        //Position += transform.forward + 20f * Time.deltaTime;   
     }
 
     [ServerRpc]
@@ -44,20 +46,20 @@ public class Skill : NetworkBehaviour
     {
         double damage = 10;
         position.y += 3;
-        
+
         GameObject cube = Instantiate(CubePrefab, position, Quaternion.identity);
         cube.transform.SetParent(transform);
         ServerManager.Spawn(cube);
         Position = position;
-        FireballToClient(cube, position);  
-        
-       
+        FireballToClient(cube, position);
+
+
     }
 
     [ObserversRpc(BufferLast = true)]
-    public void FireballToClient(GameObject cube ,Vector3 position)
+    public void FireballToClient(GameObject cube, Vector3 position)
     {
-        
+
         cube.transform.SetParent(transform);
         cube.transform.position = position;
 
@@ -67,23 +69,23 @@ public class Skill : NetworkBehaviour
     [ServerRpc]
     public void shootFireBall(bool action)
     {
-        
+
         Transform child = transform.Find("Cube(Clone)");
-        ShootFireballToClient(child,action);
+        ShootFireballToClient(child, action);
         //child.position += transform.forward * skillSpeed * Time.deltaTime;
-        
+
     }
     [ObserversRpc(BufferLast = true)]
     public void ShootFireballToClient(Transform cube, bool action)
     {
-        
+
         if (player.handHold && action && timer * Time.deltaTime != 0.96f)
         {
             cube.position += transform.forward * 10f * Time.deltaTime;
             timer += 1;
             if (timer == 60)
             {
-                
+
                 DestroyToServer(cube);
                 timer = 0;
                 player.action = false;
@@ -102,7 +104,7 @@ public class Skill : NetworkBehaviour
                 if (enemyHealth != null)
                 {
                     enemyHealth.TakeDamage(10); // Assuming 10 is the damage value
-                }*/ 
+                }*/
                 // Destroy the fireball after hitting an enemy
                 Transform child = transform.Find("Cube(Clone)");
                 DestroyToServer(child);
@@ -137,7 +139,26 @@ public class Skill : NetworkBehaviour
         }*/
     }
 
+    [ServerRpc]
+    public void castSkill(int id, Vector3 pos)
+    {
+        
+        SkillObjectable skill = Database.GetSkillByID(id);
+        pos.y += 1.6f;
+        pos.x += 0.7f;
+        GameObject obj = Instantiate(skill.Prefab, pos, Quaternion.identity);
+        obj.transform.SetParent(transform);
+        ServerManager.Spawn(obj);
+        CastSkillToClient(obj, pos);
+        //Done Next to Make sync server and can shoot
+    }
 
-
+    [ObserversRpc(BufferLast = true)]
+    public void CastSkillToClient(GameObject obj, Vector3 pos)
+    {
+        obj.transform.SetParent(transform);
+        obj.transform.position = pos;
+    }   
 
 }
+

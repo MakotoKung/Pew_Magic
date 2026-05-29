@@ -68,15 +68,12 @@ public class Player_Move : NetworkBehaviour
             NameText.text = _playerName.Value;
         }
 
-        
-        
-
 
     }
 
     void Update()
     {
-        Debug.Log($"Sprint & {maxStamina}");
+        
         //Debug.Log("name = " + _ClassName.Value); 0/ perfect for check classname save
         //-----------------------------
 
@@ -175,8 +172,14 @@ public class Player_Move : NetworkBehaviour
                 handHold = true;
                 number = 0; // defualt =0 
             }
+            if (Input.GetKeyDown(KeyCode.Alpha2) && !handHold)
+            {
+                skill.castSkill(1,transform.position + transform.forward * 2.8f);
+                handHold = true;
+            }
 
-           
+
+
             if (handHold && Input.GetKeyDown(KeyCode.Mouse0))
             {
                 action = true;
@@ -186,8 +189,7 @@ public class Player_Move : NetworkBehaviour
             {
                 //Recursive function when make timer in function timer = 0,1 only 
                 skill.shootFireBall(action);
-                
-                
+
             }
 
             if (Input.GetKeyDown(KeyCode.Alpha0)){

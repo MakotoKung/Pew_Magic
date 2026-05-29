@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccd772076813bfe42b21b049b26047b6, type: 3}
+  m_Name: Purple_potion
+  m_EditorClassIdentifier: 
+  skill_Id: 2
+  skillName: Poison Potion
+  damage: 20
+  manaCost: 10
+  cooldown: 10
+  castSpeed: 2
+  Prefab: {fileID: 4752885787201200995, guid: 0996ac37876e3fe4bbdea2e23029f423, type: 3}

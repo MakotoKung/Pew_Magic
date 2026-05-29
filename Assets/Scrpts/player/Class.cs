@@ -6,19 +6,10 @@ using UnityEngine.UI;
         // Start is called once before the first execution of Update after the MonoBehaviour is created
 
         public string name;
+        public ClassScriptableObject classScriptableObject;
+    //กลับมาทำเลือกClass แล้วGet ไฟล์ ScriptableObject มาใส่ในตัวแปรนี้เพื่อเอาไปใช้ต่อ อิงจากCopilot ได้เลย
 
-        void Start()
-        {
-        
-        }
-
-        // Update is called once per frame
-        void Update()
-        {
-
-        }
-
-        public void Click(int id)
+    public void Click(int id)
         {
             Debug.Log("ปุ่มที่กดคือ: " + id);
 
@@ -28,20 +19,25 @@ using UnityEngine.UI;
                 case 0:
                     Debug.Log("Class : Alchemy");
                     name = "Alchemy";
+                    classScriptableObject = Resources.Load<ClassScriptableObject>("Class/Alchemy");
+                    Debug.Log("Class skill " + classScriptableObject.skill[0]);
 
-                    break;
+                break;
                 case 1:
                     Debug.Log("Class : Aegis Warden");
                     name = "Aegis Warden";
-                    break;
+                    classScriptableObject = Resources.Load<ClassScriptableObject>("Class/Aegiswarden");
+                break;
                 case 2:
                     Debug.Log("Class : BloodCaster");
                     name = "BloodCaster";
-                    break;
+                    classScriptableObject = Resources.Load<ClassScriptableObject>("Class/BloodCaster");
+                break;
                 case 3:
                     Debug.Log("Class : Wizard");
                     name = "Wizard";
-                    break;
+                    classScriptableObject = Resources.Load<ClassScriptableObject>("Class/Wizard");
+                break;
                 
             }
         }
