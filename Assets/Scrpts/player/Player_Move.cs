@@ -119,7 +119,6 @@ public class Player_Move : NetworkBehaviour
 
             bool jump = Input.GetButtonDown("Jump");
             ProcessMovementInput(x, z, jump);
-
             LookAround();
 
             
@@ -164,15 +163,15 @@ public class Player_Move : NetworkBehaviour
 
 
             }
-
-            if (Input.GetKeyDown(KeyCode.Alpha1) && !handHold)
+            
+            if (Input.GetKeyDown(KeyCode.Alpha1) )
             {
                 //transform.position = Position object (x,z) only 
-                skill.fireBall(transform.position + transform.forward * 3.2f);
+                skill.castSkill(1,transform.position + transform.forward * 4.3f);
                 handHold = true;
-                number = 0; // defualt =0 
+                
             }
-            if (Input.GetKeyDown(KeyCode.Alpha2) && !handHold)
+            if (Input.GetKeyDown(KeyCode.Alpha2) )
             {
                 skill.castSkill(0,transform.position + transform.forward * 4.3f);
                 handHold = true;
@@ -185,12 +184,16 @@ public class Player_Move : NetworkBehaviour
             if (handHold && Input.GetKeyDown(KeyCode.Mouse0))
             {
                 action = true;
-                
+                skill.skillAction = 1;
+                //Debug.Log("paiii");
 
-            }else if (action && handHold)
+
+            }
+            else if (action && handHold)
             {
                 //Recursive function when make timer in function timer = 0,1 only 
-                skill.shootFireBall(action);
+                //skill.shootFireBall(action);
+                
 
             }
 
@@ -254,7 +257,7 @@ public class Player_Move : NetworkBehaviour
         float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
         float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
         cameraPitch -= mouseY;
-        cameraPitch = Mathf.Clamp(cameraPitch, -90f, 90f); // จำกัดมุมกล้อง
+        cameraPitch = Mathf.Clamp(cameraPitch, -60f, 85f); // จำกัดมุมกล้อง
 
         playerCamera.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
         Vector3 cam = Vector3.up * mouseX;

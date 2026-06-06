@@ -18,4 +18,5 @@ MonoBehaviour:
   manaCost: 10
   cooldown: 10
   castSpeed: 2
-  Prefab: {fileID: 4752885787201200995, guid: 0996ac37876e3fe4bbdea2e23029f423, type: 3}
+  Type: 1
+  Prefab: {fileID: 5857790222469311256, guid: ec7ef5c39e6f00c4fb539efef2f7efbb, type: 3}

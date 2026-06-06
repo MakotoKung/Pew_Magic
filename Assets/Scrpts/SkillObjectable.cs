@@ -9,7 +9,9 @@ public class SkillObjectable : ScriptableObject
     public float damage;
     public int manaCost;
     public float cooldown;
-    public float castSpeed; 
-    public GameObject Prefab;
+    public float castSpeed; //=time for animation (Hand to target )
+    public float castTime; //time for use skill
+    public short Type; //0= hitscam , 1= projectile , 2= buff||Area
+    public GameObject Prefab;   
 
 }

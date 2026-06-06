@@ -2,18 +2,19 @@
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using FishNet.Managing.Server;
+using System.Collections.Generic;
 
 public class Skill : NetworkBehaviour
 {
     private Player_Move cam;
-    [SerializeField] private GameObject CubePrefab;
     private Vector3 Position;
-    private int SkillAction = -1;
+    public short skillAction = -1;
     private float timer = 0f;
     private Player_Move player;
     //public SkillDatabase Database;
     private int currentSkillID;
     private ClassScriptableObject classSO;
+    private linkSkills link;
 
 
     void Start()
@@ -27,7 +28,8 @@ public class Skill : NetworkBehaviour
     void Update()
     {
 
-        //Position += transform.forward + 20f * Time.deltaTime;   
+        //Position += transform.forward + 20f * Time.deltaTime;
+        
     }
 
     [ServerRpc]
@@ -42,6 +44,7 @@ public class Skill : NetworkBehaviour
     }
 
 
+    /*
     [ServerRpc]
     public void fireBall(Vector3 position)
     {
@@ -94,6 +97,7 @@ public class Skill : NetworkBehaviour
 
             }
         }
+    */
 
         //cube + rigibody เกิดฟิสิกส์ block ตก 2พื้นไม่เป็น Rigibody ไม่รับblock ที่ตรง
         void OnTriggerEvent(Collider other)
@@ -107,8 +111,7 @@ public class Skill : NetworkBehaviour
                     enemyHealth.TakeDamage(10); // Assuming 10 is the damage value
                 }*/
                 // Destroy the fireball after hitting an enemy
-                Transform child = transform.Find("Cube(Clone)");
-                DestroyToServer(child);
+                Debug.Log(other.gameObject.name);
                 timer = 0;
                 player.action = false;
                 player.handHold = false;
@@ -138,7 +141,7 @@ public class Skill : NetworkBehaviour
             timer = 0;
 
         }*/
-    }
+    
 
     [ServerRpc]
     public void castSkill(int id, Vector3 pos)
@@ -146,14 +149,23 @@ public class Skill : NetworkBehaviour
 
         //SkillObjectable skill = Database.GetSkillByID(id);
         ClassScriptableObject classSO = player.scriptClass.classScriptableObject;
+        bool waiting = false;
+        if(classSO == null)
+        {
+            Debug.Log("You haven't class Please Select Class");
+            return;
+        }
         //Debug.Log("Cast Skill: " + classSO.skill[id].name); อ้างอิง.name จากชื่อไฟล์
         pos.y += 1.6f;
         pos.x += 0.7f;
-        //GameObject obj = Instantiate(skill.Prefab, pos, Quaternion.identity);
-        GameObject obj = Instantiate(classSO.skill[id].Prefab, pos, Quaternion.identity);
-        obj.transform.SetParent(transform);
-        ServerManager.Spawn(obj);
-        CastSkillToClient(obj, pos);
+        if (!waiting) {
+            GameObject obj = Instantiate(classSO.skill[id].Prefab, pos, Quaternion.identity);
+            obj.transform.SetParent(transform);
+            ServerManager.Spawn(obj);
+            waiting = true;
+            CastSkillToClient(obj, pos); 
+        }
+        
         //Done Next to Make sync server and can shoot
     }
 
@@ -162,8 +174,41 @@ public class Skill : NetworkBehaviour
     {
         obj.transform.SetParent(transform);
         obj.transform.position = pos;
-        
-    }   
+        //activateSkill(obj);
+    }
 
+    [ServerRpc]
+    public void activateSkill(GameObject obj)
+    {
+        //skill type see at SkillObjectable.cs
+        linkSkills link = obj.GetComponent<linkSkills>();
+        Debug.Log("What a Type : " + link.skillData.Type + "Name  :" + link.skillData.skillName);
+        
+        
+        
+            if (link.skillData.Type == 0)
+            {
+                //hitscan
+                
+
+            }
+            else if (link.skillData.Type == 1)
+            {
+                //projectile
+                
+                
+            Debug.Log("Fewwwww");
+
+            }
+            else if (link.skillData.Type == 2)
+            {
+                //buff || Area
+
+            }
+
+
+        
+    }
+        
 }
 

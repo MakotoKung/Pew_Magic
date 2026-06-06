@@ -20,7 +20,7 @@ using UnityEngine.UI;
                     Debug.Log("Class : Alchemy");
                     name = "Alchemy";
                     classScriptableObject = Resources.Load<ClassScriptableObject>("Class/Alchemy");
-                    Debug.Log("Class skill " + classScriptableObject.skill[0]);
+                    
 
                 break;
                 case 1:
