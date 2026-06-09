@@ -15,13 +15,17 @@ public class Skill : NetworkBehaviour
     private int currentSkillID;
     private ClassScriptableObject classSO;
     private linkSkills link;
+    private float[] coolDownTime;
+    private int tmp;
 
 
     void Start()
     {
         cam = GetComponent<Player_Move>();
         player = GetComponent<Player_Move>();
-
+        classSO = player.scriptClass.classScriptableObject;
+        coolDownTime = new float[4];
+        
 
     }
 
@@ -29,9 +33,22 @@ public class Skill : NetworkBehaviour
     {
 
         //Position += transform.forward + 20f * Time.deltaTime;
-        
-    }
+        //coolDownTime[tmp] = Mathf.Max(0f,coolDownTime[tmp] - Time.deltaTime);
+        for (int i = 0; i < 4; i++)
+        {
 
+            if (coolDownTime[i] > 0)
+            {
+                coolDownTime[i] =
+                    Mathf.Max(0f, coolDownTime[i] - Time.deltaTime);
+                //Debug.Log("cooldown : " + coolDownTime[i]);
+
+            }
+
+
+            //Debug.Log("cooldown : " + coolDownTime[tmp]);
+        }
+    }
     [ServerRpc]
     private void DestroyToServer(Transform ob)
     {
@@ -99,58 +116,59 @@ public class Skill : NetworkBehaviour
         }
     */
 
-        //cube + rigibody เกิดฟิสิกส์ block ตก 2พื้นไม่เป็น Rigibody ไม่รับblock ที่ตรง
-        void OnTriggerEvent(Collider other)
+    //cube + rigibody เกิดฟิสิกส์ block ตก 2พื้นไม่เป็น Rigibody ไม่รับblock ที่ตรง
+    void OnTriggerEvent(Collider other)
+    {
+        if (other.CompareTag("Object"))
         {
-            if (other.CompareTag("Object"))
+            // Apply damage to the enemy in Future
+            /*
+            if (enemyHealth != null)
             {
-                // Apply damage to the enemy in Future
-                /*
-                if (enemyHealth != null)
-                {
-                    enemyHealth.TakeDamage(10); // Assuming 10 is the damage value
-                }*/
-                // Destroy the fireball after hitting an enemy
-                Debug.Log(other.gameObject.name);
-                timer = 0;
-                player.action = false;
-                player.handHold = false;
-            }
-            else if (other.CompareTag("Player"))
-            {
-                player.HP -= 10;
-                Transform child = transform.Find("Cube(Clone)");
-                DestroyToServer(child);
-                timer = 0;
-                player.action = false;
-                player.handHold = false;
-            }
-        }
-
-
-
-        /*
-        cube.transform.position = position;
-        cube.position += transform.forward * skillSpeed * Time.deltaTime;
-        timer += 1;
-        if (timer == 60)
-        {
-            Destroy(child.gameObject);
-            handHold = false;
-            number = -1;
+                enemyHealth.TakeDamage(10); // Assuming 10 is the damage value
+            }*/
+            // Destroy the fireball after hitting an enemy
+            Debug.Log(other.gameObject.name);
             timer = 0;
+            player.action = false;
+            player.handHold = false;
+        }
+        else if (other.CompareTag("Player"))
+        {
+            player.HP -= 10;
+            Transform child = transform.Find("Cube(Clone)");
+            DestroyToServer(child);
+            timer = 0;
+            player.action = false;
+            player.handHold = false;
+        }
+    }
 
-        }*/
-    
+
+
+    /*
+    cube.transform.position = position;
+    cube.position += transform.forward * skillSpeed * Time.deltaTime;
+    timer += 1;
+    if (timer == 60)
+    {
+        Destroy(child.gameObject);
+        handHold = false;
+        number = -1;
+        timer = 0;
+
+    }*/
+
 
     [ServerRpc]
     public void castSkill(int id, Vector3 pos)
     {
-
+        //Next to Have a cooldown for Not spam 
         //SkillObjectable skill = Database.GetSkillByID(id);
         ClassScriptableObject classSO = player.scriptClass.classScriptableObject;
-        bool waiting = false;
-        if(classSO == null)
+        //Maybe use array of classSO skill for Reload timing for another skill on a class and then use void update skill for run cooldown 
+
+        if (classSO == null)
         {
             Debug.Log("You haven't class Please Select Class");
             return;
@@ -158,57 +176,33 @@ public class Skill : NetworkBehaviour
         //Debug.Log("Cast Skill: " + classSO.skill[id].name); อ้างอิง.name จากชื่อไฟล์
         pos.y += 1.6f;
         pos.x += 0.7f;
-        if (!waiting) {
-            GameObject obj = Instantiate(classSO.skill[id].Prefab, pos, Quaternion.identity);
-            obj.transform.SetParent(transform);
-            ServerManager.Spawn(obj);
-            waiting = true;
-            CastSkillToClient(obj, pos); 
+
+        if (player.handHold)
+        {
+            Debug.Log("You can't cast skill because you have hand hold");
+            return;
         }
-        
-        //Done Next to Make sync server and can shoot
+        if (coolDownTime[id] > 0)
+        {
+            tmp = id;
+            Debug.Log("You can't cast skill because you have cooldown : " + coolDownTime[id]);
+            return;
+        }
+
+        GameObject obj = Instantiate(classSO.skill[id].Prefab, pos, transform.rotation);
+        obj.transform.SetParent(transform);
+        ServerManager.Spawn(obj);
+        CastSkillToClient(obj, pos);
+        coolDownTime[id] = classSO.skill[id].cooldown;
+
     }
 
     [ObserversRpc(BufferLast = true)]
     public void CastSkillToClient(GameObject obj, Vector3 pos)
     {
-        obj.transform.SetParent(transform);
+        //obj.transform.SetParent(transform);
         obj.transform.position = pos;
         //activateSkill(obj);
     }
-
-    [ServerRpc]
-    public void activateSkill(GameObject obj)
-    {
-        //skill type see at SkillObjectable.cs
-        linkSkills link = obj.GetComponent<linkSkills>();
-        Debug.Log("What a Type : " + link.skillData.Type + "Name  :" + link.skillData.skillName);
-        
-        
-        
-            if (link.skillData.Type == 0)
-            {
-                //hitscan
-                
-
-            }
-            else if (link.skillData.Type == 1)
-            {
-                //projectile
-                
-                
-            Debug.Log("Fewwwww");
-
-            }
-            else if (link.skillData.Type == 2)
-            {
-                //buff || Area
-
-            }
-
-
-        
-    }
-        
 }
 

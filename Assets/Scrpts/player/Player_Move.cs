@@ -168,14 +168,15 @@ public class Player_Move : NetworkBehaviour
             {
                 //transform.position = Position object (x,z) only 
                 skill.castSkill(1,transform.position + transform.forward * 4.3f);
-                handHold = true;
+                
                 
             }
             if (Input.GetKeyDown(KeyCode.Alpha2) )
             {
                 skill.castSkill(0,transform.position + transform.forward * 4.3f);
-                handHold = true;
                 
+
+
             }
             //scriptClass.classScriptableObject.skill[0].Use(transform.position + transform.forward * 2.8f);
 

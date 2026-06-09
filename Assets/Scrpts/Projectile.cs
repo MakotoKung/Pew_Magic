@@ -8,6 +8,7 @@ using System.Collections.Generic;
 public class Projectile : NetworkBehaviour
 {
     private linkSkills link;
+    private Player_Move player;
     private Vector3 velocity;
     private float timer;
     private bool isFired = false;
@@ -16,8 +17,8 @@ public class Projectile : NetworkBehaviour
     void Start()
     {
         link = GetComponent<linkSkills>();
-        velocity = transform.forward * link.skillData.castSpeed;
-        velocity.y = 4f;
+        player = GetComponentInParent<Player_Move>(); //Done
+        
         timer = 0f;
 
     }
@@ -28,16 +29,19 @@ public class Projectile : NetworkBehaviour
         if (Input.GetKeyDown(KeyCode.Mouse0))
         {
             TrueFired();
+            Debug.Log("Fireball Fired!" + player.handHold);
             
+            
+
         }
 
 
         if (isFired)
         {
-
             velocity.y -= 9.81f * Time.deltaTime;
             transform.position += velocity * Time.deltaTime;
             timer += Time.deltaTime;
+            //Error but can move it to TrueFired() 
             if (timer >= 1.2f) //Fix to despawn after take on tag 
             {
                 NetworkObject nob = GetComponent<NetworkObject>();
@@ -46,7 +50,7 @@ public class Projectile : NetworkBehaviour
                 isFired = false;
 
             }
-            else;
+            
 
         }
 
@@ -55,7 +59,12 @@ public class Projectile : NetworkBehaviour
 
     public void TrueFired()
     {
+        velocity = transform.forward * link.skillData.castSpeed;
+        velocity += Vector3.up * 4f;
         isFired = true;
+        player.handHold = false;
+        transform.SetParent(null); //This is to push out obj on Parent and make it move on its own
+
 
     }
 
@@ -73,6 +82,7 @@ public class Projectile : NetworkBehaviour
             Debug.Log(other.gameObject.name);
             NetworkObject nob = GetComponent<NetworkObject>();
             nob.Despawn();
+            player.handHold = false;
             timer = 0;
 
         }
