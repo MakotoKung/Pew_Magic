@@ -158,16 +158,19 @@ public class Skill : NetworkBehaviour
         timer = 0;
 
     }*/
-
+    
+    /*Mark spawn sync but position not sync 
+    2.client can't spawn*/
+    
 
     [ServerRpc]
     public void castSkill(int id, Vector3 pos)
     {
-        //Next to Have a cooldown for Not spam 
         //SkillObjectable skill = Database.GetSkillByID(id);
         ClassScriptableObject classSO = player.scriptClass.classScriptableObject;
+        
         //Maybe use array of classSO skill for Reload timing for another skill on a class and then use void update skill for run cooldown 
-
+        Debug.Log("Cast Skill");
         if (classSO == null)
         {
             Debug.Log("You haven't class Please Select Class");
@@ -193,6 +196,7 @@ public class Skill : NetworkBehaviour
         obj.transform.SetParent(transform);
         ServerManager.Spawn(obj);
         CastSkillToClient(obj, pos);
+        player.handHold = true;
         coolDownTime[id] = classSO.skill[id].cooldown;
 
     }

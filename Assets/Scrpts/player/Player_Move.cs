@@ -28,7 +28,8 @@ public class Player_Move : NetworkBehaviour
     private bool isGrounded;
     private bool ClassPanel = false;
     private Transform canvas;
-    private Transform panel;
+    [SerializeField]private GameObject panel;
+    
     //public string ClassName;
     public Class scriptClass;
     private Skill skill;
@@ -49,9 +50,11 @@ public class Player_Move : NetworkBehaviour
         playerCamera = Camera.main.transform;
         Cursor.lockState = CursorLockMode.Locked;
         //Find Script Class from another object to get variable in site
-        canvas = GameObject.Find("Select_Classs").transform;
-        panel = canvas.Find("Class");
-        scriptClass = panel.GetComponent<Class>(); //รับค่าของObject นั้นจากScript Class
+        //canvas = GameObject.Find("Select_Classs").transform; //
+        //panel = canvas.Find("Class");
+        
+        scriptClass = panel.GetComponentInChildren<Class>(); //รับค่าของObject นั้นจากScript Class
+        Class = scriptClass.ClassScriptableObject;
         skill = GetComponent<Skill>();
         staminaBar.offsetMax = new Vector2(10, 0.5f);
 
@@ -107,6 +110,7 @@ public class Player_Move : NetworkBehaviour
         if (!IsOwner)
         {
             cam.gameObject.SetActive(false);
+            return;
         }
         
         if (IsOwner )
@@ -144,7 +148,7 @@ public class Player_Move : NetworkBehaviour
             if (Input.GetKeyDown(KeyCode.J) && ClassPanel == false)
             {
                 
-                panel.gameObject.SetActive(true);
+                panel.gameObject.SetActive(true); //
                 ClassPanel = true;
 
                 //Set show cursor = true
@@ -173,20 +177,26 @@ public class Player_Move : NetworkBehaviour
             }
             if (Input.GetKeyDown(KeyCode.Alpha2) )
             {
+               
                 skill.castSkill(0,transform.position + transform.forward * 4.3f);
                 
-
 
             }
             //scriptClass.classScriptableObject.skill[0].Use(transform.position + transform.forward * 2.8f);
 
 
-
+            //Make Shoot form type of skill.type Ex. projectile , hit scan
             if (handHold && Input.GetKeyDown(KeyCode.Mouse0))
             {
-                action = true;
-                skill.skillAction = 1;
-                //Debug.Log("paiii");
+                switch (Classs.skill[].Type)
+                {
+                    case 0:
+                        break;
+                    case 1:
+                        break;
+                    case 2:
+                        break;
+                }
 
 
             }
@@ -325,6 +335,15 @@ public class Player_Move : NetworkBehaviour
         NameClass.text = name;
     }
 
+    /*---------------------Control Skill-----------------------------*/
+    [ServerRpc]
+    void shootProjectile()
+    {
+        Projectile p = GetComponent<Projectile>();
+        if(p==null) return;
+
+        p.TrueFired();
+    }
 
     
 
