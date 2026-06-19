@@ -24,30 +24,21 @@ public class Projectile : NetworkBehaviour
     }
 
     /* Problem
-     1.Client can't sync position when spawn
-     2.Client can't despawn when hit object
-     3.When skill go ahead it can't move it 's because not sync pos
+     Optimize the projectile movement and synchronization to reduce latency and improve performance.
      */
 
     void Update()
     {
-        
 
-        /*
-        if (Input.GetKeyDown(KeyCode.Mouse0))
-        {
-            TrueFired();
-            Debug.Log("Fireball Fired!" + player.handHold);
-        }
-        */
+        //if (!IsServer) return;
 
         if (isFired)
         {
             velocity.y -= 9.81f * Time.deltaTime;
             transform.position += velocity * Time.deltaTime;
             timer += Time.deltaTime;
-            //Error but can move it to TrueFired() 
-            if (timer >= 1.2f) //Fix to despawn after take on tag 
+            
+            if (timer >= 1.2f) 
             {
                 NetworkObject nob = GetComponent<NetworkObject>();
                 nob.Despawn();
@@ -62,6 +53,7 @@ public class Projectile : NetworkBehaviour
     
     public void TrueFired()
     {
+        
         velocity = transform.forward * link.skillData.castSpeed;
         velocity += Vector3.up * 4f;
         isFired = true;
@@ -71,7 +63,13 @@ public class Projectile : NetworkBehaviour
         
     }
 
-    
+    [ObserversRpc]
+    private void positionToClient(Vector3 pos)
+    {
+        transform.position = pos;
+    }
+
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Object"))

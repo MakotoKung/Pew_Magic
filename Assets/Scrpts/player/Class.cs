@@ -59,7 +59,7 @@ public class Class : NetworkBehaviour
     {
         name = className;
         classScriptableObject = Resources.Load<ClassScriptableObject>("Class/" + className);
-        Debug.Log("Client Load Class: " + className);
+        
     }
 
 

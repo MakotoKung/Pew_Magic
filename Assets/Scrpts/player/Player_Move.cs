@@ -32,17 +32,15 @@ public class Player_Move : NetworkBehaviour
     
     //public string ClassName;
     public Class scriptClass;
+    
     private Skill skill;
     public bool handHold = false;
-    private int number = -1;
+    public int skillID;
     public float skillSpeed = 10.0f;
     public int HP;
     [SerializeField] private RectTransform staminaBar; //อยากเข้าถึงก็ใช้ [SerializeField] ลากใส่ได้เลยเข้าถึงได้ง่ายกว่า
     //Ex. Stamina.color = Color.green; //เปลี่ยนสีของ Stamina เป็นสีเขียว
     protected float maxStamina = 120;
-    
-    
-    public bool action =false ;
 
     void Start()
     {
@@ -54,7 +52,7 @@ public class Player_Move : NetworkBehaviour
         //panel = canvas.Find("Class");
         
         scriptClass = panel.GetComponentInChildren<Class>(); //รับค่าของObject นั้นจากScript Class
-        Class = scriptClass.ClassScriptableObject;
+     
         skill = GetComponent<Skill>();
         staminaBar.offsetMax = new Vector2(10, 0.5f);
 
@@ -113,8 +111,8 @@ public class Player_Move : NetworkBehaviour
             return;
         }
         
-        if (IsOwner )
-        {
+        
+        
             cam.gameObject.SetActive(true);
 
 
@@ -171,53 +169,55 @@ public class Player_Move : NetworkBehaviour
             if (Input.GetKeyDown(KeyCode.Alpha1) )
             {
                 //transform.position = Position object (x,z) only 
-                skill.castSkill(1,transform.position + transform.forward * 4.3f);
+                skill.castSkill(0,transform.position + transform.forward * 4.3f);
                 
                 
             }
             if (Input.GetKeyDown(KeyCode.Alpha2) )
             {
-               
-                skill.castSkill(0,transform.position + transform.forward * 4.3f);
+
+                skill.castSkill(1,transform.position + transform.forward * 4.3f);
                 
 
             }
             //scriptClass.classScriptableObject.skill[0].Use(transform.position + transform.forward * 2.8f);
 
-
+            /*Clinet can't shoot Maybe it because Position isn't real position on client
+            When Spawn clinet can't see host obj*/
             //Make Shoot form type of skill.type Ex. projectile , hit scan
             if (handHold && Input.GetKeyDown(KeyCode.Mouse0))
             {
-                switch (Classs.skill[].Type)
+                Debug.Log("Name" + _playerName.Value + "Player handHold" + handHold);
+                switch (scriptClass.classScriptableObject.skill[skillID].Type)
                 {
                     case 0:
+                        
                         break;
                     case 1:
+                        shootProjectile();  
+                        Debug.Log("Shoot Projectile");
+                        //Debug.Log(scriptClass.classScriptableObject.skill[skillID].Type);
                         break;
                     case 2:
+                        
                         break;
                 }
 
 
             }
-            else if (action && handHold)
-            {
-                //Recursive function when make timer in function timer = 0,1 only 
-                //skill.shootFireBall(action);
-                
-
-            }
+          
+            
 
             if (Input.GetKeyDown(KeyCode.Alpha0)){
                 Destroy(transform.Find("Cube(Clone)").gameObject);
                 handHold = false;
-                number = -1;
+                
                 
             }
             
 
 
-        }
+        
     }
     
     
@@ -339,12 +339,22 @@ public class Player_Move : NetworkBehaviour
     [ServerRpc]
     void shootProjectile()
     {
-        Projectile p = GetComponent<Projectile>();
-        if(p==null) return;
-
+        Projectile p = GetComponentInChildren<Projectile>();
+        if (p == null) return;
         p.TrueFired();
+        
     }
 
-    
+    void shootHitScan()
+    {
+       
+    }
+
+    void shootArea()
+    {
+
+    }
+
+
 
 }

@@ -130,7 +130,7 @@ public class Skill : NetworkBehaviour
             // Destroy the fireball after hitting an enemy
             Debug.Log(other.gameObject.name);
             timer = 0;
-            player.action = false;
+            
             player.handHold = false;
         }
         else if (other.CompareTag("Player"))
@@ -139,7 +139,7 @@ public class Skill : NetworkBehaviour
             Transform child = transform.Find("Cube(Clone)");
             DestroyToServer(child);
             timer = 0;
-            player.action = false;
+            
             player.handHold = false;
         }
     }
@@ -177,6 +177,7 @@ public class Skill : NetworkBehaviour
             return;
         }
         //Debug.Log("Cast Skill: " + classSO.skill[id].name); อ้างอิง.name จากชื่อไฟล์
+        
         pos.y += 1.6f;
         pos.x += 0.7f;
 
@@ -197,6 +198,7 @@ public class Skill : NetworkBehaviour
         ServerManager.Spawn(obj);
         CastSkillToClient(obj, pos);
         player.handHold = true;
+        player.skillID = id;
         coolDownTime[id] = classSO.skill[id].cooldown;
 
     }
@@ -204,8 +206,9 @@ public class Skill : NetworkBehaviour
     [ObserversRpc(BufferLast = true)]
     public void CastSkillToClient(GameObject obj, Vector3 pos)
     {
-        //obj.transform.SetParent(transform);
+        obj.transform.SetParent(transform);
         obj.transform.position = pos;
+        player.handHold = true;
         //activateSkill(obj);
     }
 }
