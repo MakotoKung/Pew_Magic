@@ -135,7 +135,7 @@ public class Skill : NetworkBehaviour
         }
         else if (other.CompareTag("Player"))
         {
-            player.HP -= 10;
+            //player.HP -= 10;
             Transform child = transform.Find("Cube(Clone)");
             DestroyToServer(child);
             timer = 0;

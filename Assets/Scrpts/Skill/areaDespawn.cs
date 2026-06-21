@@ -1,11 +1,13 @@
 using UnityEngine;
+using System.Collections.Generic;
 using FishNet.Object;
 using FishNet.Managing.Server;
 
 public class areaDespawn : NetworkBehaviour
 {
     public float lifeTime;
-    private float timer = 0f;
+    //private float timer = 0f;
+    private Dictionary<Player_Move, float> playerTimers = new Dictionary<Player_Move, float>();
     [SerializeField] private SkillObjectable skillSO;
 
     
@@ -25,28 +27,48 @@ public class areaDespawn : NetworkBehaviour
     private void OnTriggerStay(Collider other)
     {
         Debug.Log("Hit : " + other.name + " Tag : " + other.tag);
-        //Player_Move player = other.GetComponent<Player_Move>();
+        Player_Move player = other.GetComponent<Player_Move>();
         if (skillSO == null) return;
         if (other.CompareTag("Object")) return;
-        
+        if(player == null) return;
+
+        if (!playerTimers.ContainsKey(player))
+        {
+            playerTimers.Add(player, 0f);
+        }
+        playerTimers[player] += Time.deltaTime;
+
         if (other.CompareTag("Player"))
         {
-            
-            timer += Time.deltaTime;
 
-            if (timer >= 0.55f)
+            if (playerTimers[player] >= 0.8f)
             {
-                Player_Move player = other.GetComponent<Player_Move>();
-                if (player != null)
-                {
-                    player.HP -= skillSO.damage;
-                }
+                TakeDamage(player,skillSO.damage);
+                Debug.Log("Damage " + player.name);
 
-                timer = 0;
+                playerTimers[player] = 0f;
             }
+        }
 
             //player.HP -= skillSO.damage;
             // Assuming 10 is the damage value
+        
+    }
+    private void OnTriggerExit(Collider other)
+    {
+        Player_Move player = other.GetComponent<Player_Move>();
+
+        if (player != null)
+        {
+            playerTimers.Remove(player);
+            Debug.Log(player.name + " left area");
         }
     }
+
+    void TakeDamage(Player_Move player ,int damage)
+    {
+        player.HP.Value -= damage;
+    }
+
+
 }

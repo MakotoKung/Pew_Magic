@@ -73,7 +73,7 @@ public class Projectile : NetworkBehaviour
     {
         
         velocity = transform.forward * link.skillData.castSpeed;
-        velocity += Vector3.up * 4f;
+        velocity += Vector3.up * 7f;
         isFired = true;
         player.handHold = false; //
         transform.SetParent(null); //This is to push out obj on Parent and make it move on its own

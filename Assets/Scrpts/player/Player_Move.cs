@@ -16,8 +16,8 @@ public class Player_Move : NetworkBehaviour
     public float jumpHeight = 1.5f;          // ความสูงของการกระโดด
     protected CharacterController controller;
     public Camera cam;
-    
-    /*Make UIManager In player*/    
+
+    /*Make UIManager In player*/
     public TextMeshProUGUI NameText;
     public TextMeshProUGUI NameClass;
     public readonly SyncVar<string> _playerName = new();
@@ -28,37 +28,44 @@ public class Player_Move : NetworkBehaviour
     private bool isGrounded;
     private bool ClassPanel = false;
     private Transform canvas;
-    [SerializeField]private GameObject panel;
-    
+    [SerializeField] private GameObject panel;
+
     //public string ClassName;
     public Class scriptClass;
-    
+
     private Skill skill;
     public bool handHold = false;
     public int skillID;
     public float skillSpeed = 10.0f;
-    public int HP;
+    [SerializeField]
+    private int maxHp = 100; //For Hp another class maybe has a different maxHp
+    public readonly SyncVar<int> HP = new();
     [SerializeField] private RectTransform staminaBar; //อยากเข้าถึงก็ใช้ [SerializeField] ลากใส่ได้เลยเข้าถึงได้ง่ายกว่า
     //Ex. Stamina.color = Color.green; //เปลี่ยนสีของ Stamina เป็นสีเขียว
     protected float maxStamina = 120;
+    
+    public override void OnStartServer()
+    {
+        HP.Value = maxHp;
+    }
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
-        playerCamera = Camera.main.transform;
+        playerCamera = cam.transform;
         Cursor.lockState = CursorLockMode.Locked;
         //Find Script Class from another object to get variable in site
         //canvas = GameObject.Find("Select_Classs").transform; //
         //panel = canvas.Find("Class");
-        
+
         scriptClass = panel.GetComponentInChildren<Class>(); //รับค่าของObject นั้นจากScript Class
-     
+
         skill = GetComponent<Skill>();
         staminaBar.offsetMax = new Vector2(10, 0.5f);
 
-
-        HP = 100;
         
+        
+
 
         if (panel != null)
         {
@@ -74,7 +81,7 @@ public class Player_Move : NetworkBehaviour
 
     void Update()
     {
-        
+
         //Debug.Log("name = " + _ClassName.Value); 0/ perfect for check classname save
         //-----------------------------
 
@@ -110,122 +117,137 @@ public class Player_Move : NetworkBehaviour
             cam.gameObject.SetActive(false);
             return;
         }
-        
-        
-        
-            cam.gameObject.SetActive(true);
 
 
-            float x = Input.GetAxis("Horizontal");
-            float z = Input.GetAxis("Vertical");
 
-            bool jump = Input.GetButtonDown("Jump");
-            ProcessMovementInput(x, z, jump);
-            LookAround();
+        cam.gameObject.SetActive(true);
 
-            
 
-            if (Input.GetKeyDown(KeyCode.Escape))
+        float x = Input.GetAxis("Horizontal");
+        float z = Input.GetAxis("Vertical");
+
+        bool jump = Input.GetButtonDown("Jump");
+        ProcessMovementInput(x, z, jump);
+        LookAround();
+
+
+
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            bool esc = true;
+            if (esc)
             {
-                Cursor.lockState = CursorLockMode.None;
-                Cursor.visible = true;
-                bool esc = true;
-                if (esc)
-                {
-                    esc = false;
-                    Cursor.lockState = CursorLockMode.Locked;
-                    Cursor.visible = false;
-                }
-            }
-            //Debug.Log("Name : " + NameText.text + ",playername = " + _playerName);
-            if (Camera.main != null && NameText != null)
-            {
-                NameText.transform.LookAt(Camera.main.transform);
-                //NameText.transform.Rotate(0, 180, 0);
-            }
-            if (Input.GetKeyDown(KeyCode.J) && ClassPanel == false)
-            {
-                
-                panel.gameObject.SetActive(true); //
-                ClassPanel = true;
-
-                //Set show cursor = true
-                Cursor.lockState = CursorLockMode.None;
-                Cursor.visible = true;
-
-            }
-            //SetClassName On above player
-            else if (Input.GetKeyDown(KeyCode.J) && ClassPanel == true || Input.GetKeyDown(KeyCode.Escape) && ClassPanel == true)
-            {
-                panel.gameObject.SetActive(false);
-                ClassPanel = false;
+                esc = false;
                 Cursor.lockState = CursorLockMode.Locked;
                 Cursor.visible = false;
-                ClasstoServer(scriptClass.name);
-
-
             }
-            
-            if (Input.GetKeyDown(KeyCode.Alpha1) )
+        }
+        //Debug.Log("Name : " + NameText.text + ",playername = " + _playerName);
+        if (Camera.main != null && NameText != null)
+        {
+            NameText.transform.LookAt(Camera.main.transform);
+            //NameText.transform.Rotate(0, 180, 0);
+        }
+        if (Input.GetKeyDown(KeyCode.J) && ClassPanel == false)
+        {
+
+            panel.gameObject.SetActive(true); //
+            ClassPanel = true;
+
+            //Set show cursor = true
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+
+        }
+        //SetClassName On above player
+        else if (Input.GetKeyDown(KeyCode.J) && ClassPanel == true || Input.GetKeyDown(KeyCode.Escape) && ClassPanel == true)
+        {
+            panel.gameObject.SetActive(false);
+            ClassPanel = false;
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+            ClasstoServer(scriptClass.name);
+
+
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha1))
+        {
+            //transform.position = Position object (x,z) only 
+            skill.castSkill(0, transform.position + transform.forward * 4.3f);
+
+
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha2))
+        {
+
+            skill.castSkill(1, transform.position + transform.forward * 4.3f);
+
+
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            //transform.position = Position object (x,z) only 
+            skill.castSkill(2, transform.position + transform.forward * 4.3f);
+
+
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha4))
+        {
+
+            skill.castSkill(3, transform.position + transform.forward * 4.3f);
+
+
+        }
+
+        //scriptClass.classScriptableObject.skill[0].Use(transform.position + transform.forward * 2.8f);
+
+
+        //Make Shoot form type of skill.type Ex. projectile , hit scan
+        if (handHold && Input.GetKeyDown(KeyCode.Mouse0))
+        {
+            Debug.Log("Name" + _playerName.Value + "Player handHold" + handHold);
+            switch (scriptClass.classScriptableObject.skill[skillID].Type)
             {
-                //transform.position = Position object (x,z) only 
-                skill.castSkill(0,transform.position + transform.forward * 4.3f);
-                
-                
+                case 0:
+
+                    break;
+                case 1:
+                    shootProjectile();
+                    Debug.Log("Shoot Projectile");
+                    //Debug.Log(scriptClass.classScriptableObject.skill[skillID].Type);
+                    break;
+                case 2:
+
+                    break;
             }
-            if (Input.GetKeyDown(KeyCode.Alpha2) )
-            {
-
-                skill.castSkill(1,transform.position + transform.forward * 4.3f);
-                
-
-            }
-            //scriptClass.classScriptableObject.skill[0].Use(transform.position + transform.forward * 2.8f);
-
-            /*Clinet can't shoot Maybe it because Position isn't real position on client
-            When Spawn clinet can't see host obj*/
-            //Make Shoot form type of skill.type Ex. projectile , hit scan
-            if (handHold && Input.GetKeyDown(KeyCode.Mouse0))
-            {
-                Debug.Log("Name" + _playerName.Value + "Player handHold" + handHold);
-                switch (scriptClass.classScriptableObject.skill[skillID].Type)
-                {
-                    case 0:
-                        
-                        break;
-                    case 1:
-                        shootProjectile();  
-                        Debug.Log("Shoot Projectile");
-                        //Debug.Log(scriptClass.classScriptableObject.skill[skillID].Type);
-                        break;
-                    case 2:
-                        
-                        break;
-                }
 
 
-            }
-          
-            
-
-            if (Input.GetKeyDown(KeyCode.Alpha0)){
-                Destroy(transform.Find("Cube(Clone)").gameObject);
-                handHold = false;
-                
-                
-            }
-            
+        }
 
 
-        
+
+        if (Input.GetKeyDown(KeyCode.Alpha0))
+        {
+            Destroy(transform.Find("Cube(Clone)").gameObject);
+            handHold = false;
+
+
+        }
+
+
+
+
     }
-    
-    
-    void ProcessMovementInput(float x,float z, bool y)
+
+
+    void ProcessMovementInput(float x, float z, bool y)
     {
         Vector3 move = transform.right * x + transform.forward * z;
         //Sprint
-        
+
         if (Input.GetKey(KeyCode.LeftShift) && maxStamina >= 5)
         {
             controller.Move(move * (2.4f * moveSpeed) * Time.deltaTime);
@@ -235,9 +257,10 @@ public class Player_Move : NetworkBehaviour
             //345 is the width of stamina bar when limit sprint
 
         }
-        else if (maxStamina <= 120) { 
+        else if (maxStamina <= 120)
+        {
             maxStamina += 5 * Time.deltaTime;
-            staminaBar.offsetMax = new Vector2((maxStamina*3f) -360, 0.5f);
+            staminaBar.offsetMax = new Vector2((maxStamina * 3f) - 360, 0.5f);
         }
 
         controller.Move(move * moveSpeed * Time.deltaTime);
@@ -247,19 +270,19 @@ public class Player_Move : NetworkBehaviour
         {
             velocity.y = -2f;
         }
-        if(y == true && isGrounded)
+        if (y == true && isGrounded)
         {
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
         }
         velocity.y += gravity * Time.deltaTime;
-       
+
         controller.Move(velocity * Time.deltaTime);
         PositionToServer(transform.position);
 
 
     }
-    
-    
+
+
     void LookAround()
     {
         if (!IsOwner) return;
@@ -268,15 +291,15 @@ public class Player_Move : NetworkBehaviour
         float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
         float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
         cameraPitch -= mouseY;
-        cameraPitch = Mathf.Clamp(cameraPitch, -60f, 85f); // จำกัดมุมกล้อง
+        cameraPitch = Mathf.Clamp(cameraPitch, -60f, 89f); // จำกัดมุมกล้อง
 
         playerCamera.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
         Vector3 cam = Vector3.up * mouseX;
 
         transform.Rotate(cam);
-       
-        
-        if(ClassPanel == false)
+
+
+        if (ClassPanel == false)
         {
             CamtoServer(cam);
         }
@@ -291,9 +314,9 @@ public class Player_Move : NetworkBehaviour
 
     [ObserversRpc(BufferLast = true)]
     void PositionToClient(Vector3 pos)
-    { 
+    {
         if (IsOwner) return; //don't override owner movement
-        
+
         controller.enabled = false;
         transform.position = pos;
         controller.enabled = true;
@@ -329,7 +352,8 @@ public class Player_Move : NetworkBehaviour
 
     }
     [ObserversRpc]
-    void ClasstoClient(string name) {
+    void ClasstoClient(string name)
+    {
 
         //_ClassName.Value = name;
         NameClass.text = name;
@@ -342,12 +366,12 @@ public class Player_Move : NetworkBehaviour
         Projectile p = GetComponentInChildren<Projectile>();
         if (p == null) return;
         p.TrueFired();
-        
+
     }
 
-    void shootHitScan()
+    void shootHitScan() 
     {
-       
+
     }
 
     void shootArea()
