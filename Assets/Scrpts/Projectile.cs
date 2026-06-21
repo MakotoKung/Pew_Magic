@@ -9,6 +9,7 @@ using System.Collections.Generic;
 public class Projectile : NetworkBehaviour
 {
     private linkSkills link;
+    private ClassScriptableObject classSO;
     private Player_Move player;
     private Vector3 velocity;
     private float timer;
@@ -19,6 +20,8 @@ public class Projectile : NetworkBehaviour
     {
         link = GetComponent<linkSkills>();
         player = GetComponentInParent<Player_Move>(); //Done
+        classSO = player.scriptClass.classScriptableObject;
+        //Debug.Log("class"+ classSO.className + "skillPrefab" + classSO.skill[0].effectPrefab + "SkillID: "+ player.skillID);
         timer = 0f;
 
     }
@@ -31,22 +34,37 @@ public class Projectile : NetworkBehaviour
     {
 
         //if (!IsServer) return;
-
+        
         if (isFired)
         {
             velocity.y -= 9.81f * Time.deltaTime;
             transform.position += velocity * Time.deltaTime;
             timer += Time.deltaTime;
-            
+            /*
             if (timer >= 1.2f) 
             {
+                
                 NetworkObject nob = GetComponent<NetworkObject>();
                 nob.Despawn();
                 timer = 0;
                 isFired = false;
+                player.handHold = false;
+                
+            }*/
+            if(transform.position.y < 0)
+            {
+                NetworkObject nob = GetComponent<NetworkObject>();
+                nob.Despawn();
+                transform.position = new Vector3(transform.position.x, 0.01f, transform.position.z);
+                GameObject obj = Instantiate(classSO.skill[player.skillID].effectPrefab, transform.position, transform.rotation);
+                ServerManager.Spawn(obj);
+                player.handHold = false;
+                isFired = false;
+                timer = 0;
             }
 
         }
+        
 
     }
 
@@ -81,13 +99,18 @@ public class Projectile : NetworkBehaviour
                 enemyHealth.TakeDamage(10); // Assuming 10 is the damage value
             }*/
             // Destroy the fireball after hitting an enemy
-            Debug.Log(other.gameObject.name);
+           
             NetworkObject nob = GetComponent<NetworkObject>();
+            transform.position = new Vector3(transform.position.x, 0.01f, transform.position.z);
+            GameObject obj = Instantiate(classSO.skill[player.skillID].effectPrefab, transform.position, transform.rotation);
+            ServerManager.Spawn(obj);
             nob.Despawn();
             player.handHold = false;
             timer = 0;
 
+
         }
 
     }
+    
 }

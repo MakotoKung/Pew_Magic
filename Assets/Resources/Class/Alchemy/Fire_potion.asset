@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccd772076813bfe42b21b049b26047b6, type: 3}
+  m_Name: Fire_potion
+  m_EditorClassIdentifier: 
+  skill_Id: 1
+  skillName: Molotov
+  damage: 10
+  manaCost: 10
+  cooldown: 3
+  castSpeed: 10
+  castTime: 0.8
+  Type: 1
+  Prefab: {fileID: 3583020013897668515, guid: d9750e2e68a72794b8c0e7c87ca87e44, type: 3}
+  effectPrefab: {fileID: 1116758362625722881, guid: 4781a226c2b674149ad06280e06e6f4f, type: 3}

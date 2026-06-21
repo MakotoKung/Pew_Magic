@@ -21,3 +21,4 @@ MonoBehaviour:
   castTime: 0.8
   Type: 1
   Prefab: {fileID: 3583020013897668515, guid: d9750e2e68a72794b8c0e7c87ca87e44, type: 3}
+  effectPrefab: {fileID: 1116758362625722881, guid: 4781a226c2b674149ad06280e06e6f4f, type: 3}

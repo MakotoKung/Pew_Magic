@@ -503,10 +503,10 @@ MonoBehaviour:
   panel: {fileID: 0}
   scriptClass: {fileID: 0}
   handHold: 0
+  skillID: 0
   skillSpeed: 10
   HP: 0
   staminaBar: {fileID: 0}
-  action: 0
   rt: {fileID: 3699184314976017538}
   t: 0
 --- !u!1 &1303333298989891872
@@ -519,6 +519,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1169549866931833307}
   - component: {fileID: 7876986364613137366}
+  - component: {fileID: 614672132884627008}
   - component: {fileID: 1996337661957809466}
   - component: {fileID: 2335331041727555277}
   - component: {fileID: 3406285864061070677}
@@ -578,10 +579,33 @@ MonoBehaviour:
   panel: {fileID: 6478134250170449957}
   scriptClass: {fileID: 3980911406062146889}
   handHold: 0
+  skillID: 0
   skillSpeed: 10
   HP: 0
   staminaBar: {fileID: 3699184314976017538}
-  action: 1
+--- !u!136 &614672132884627008
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1303333298989891872}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.6
+  m_Height: 6
+  m_Direction: 1
+  m_Center: {x: 0, y: 2.9, z: 0}
 --- !u!143 &1996337661957809466
 CharacterController:
   m_ObjectHideFlags: 0
@@ -657,12 +681,12 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 14
+  <PrefabId>k__BackingField: 8
   <SpawnableCollectionId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 6588943942763626670
   <SceneId>k__BackingField: 0
   SerializedTransformProperties:
-    Position: {x: 235.53381, y: 0, z: -31.333069}
+    Position: {x: 90.6148, y: 43.20737, z: -443.97583}
     Rotation: {x: 0, y: 0, z: 0, w: 1}
     Scale: {x: 1, y: 0.85, z: 1}
     IsValid: 1
@@ -1276,6 +1300,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b81ab33b76743f14eb220d51e1a59daf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _componentIndexCache: 1
+  _addedNetworkObject: {fileID: 7486833176730365240}
+  _networkObjectCache: {fileID: 7486833176730365240}
   name: 
   classScriptableObject: {fileID: 0}
 --- !u!1 &4506621051938042689
@@ -2080,6 +2107,7 @@ MonoBehaviour:
   <PredictedOwner>k__BackingField: {fileID: 0}
   NetworkBehaviours:
   - {fileID: 2427787026167211512}
+  - {fileID: 3980911406062146889}
   InitializedParentNetworkBehaviour: {fileID: 7876986364613137366}
   InitializedNestedNetworkObjects: []
   RuntimeParentNetworkBehaviour: {fileID: 0}
@@ -2397,10 +2425,10 @@ MonoBehaviour:
   panel: {fileID: 0}
   scriptClass: {fileID: 0}
   handHold: 0
+  skillID: 0
   skillSpeed: 10
   HP: 0
   staminaBar: {fileID: 0}
-  action: 0
   rt: {fileID: 0}
   t: 0
 --- !u!1 &8615924768761758235
