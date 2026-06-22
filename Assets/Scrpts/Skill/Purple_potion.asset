@@ -22,3 +22,4 @@ MonoBehaviour:
   Type: 1
   Prefab: {fileID: 5857790222469311256, guid: ec7ef5c39e6f00c4fb539efef2f7efbb, type: 3}
   effectPrefab: {fileID: 2539754853148550761, guid: 87ed308a800e6b5418e6050cdc71dcf4, type: 3}
+  icon: {fileID: 21300000, guid: 9d52ada47eec9a2438331644be18aac8, type: 3}

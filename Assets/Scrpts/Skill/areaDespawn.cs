@@ -21,6 +21,7 @@ public class areaDespawn : NetworkBehaviour
         {
             NetworkObject.Despawn();
         }
+        //Debug.Log("How to denied minus :" + Mathf.Sqrt(Mathf.Pow(-15,2)));
     }
 
     //Update change to stay before enter and Add timer to stay for 1 second then damage player
@@ -43,11 +44,19 @@ public class areaDespawn : NetworkBehaviour
 
             if (playerTimers[player] >= 0.8f)
             {
-                TakeDamage(player,skillSO.damage);
-                Debug.Log("Damage " + player.name);
-
+                if (skillSO.damage >= 0)
+                {
+                    TakeDamage(player, skillSO.damage);
+                    Debug.Log("Damage " + player.name);
+                }
+                else
+                {
+                    Healing(player, skillSO.damage);
+                }
                 playerTimers[player] = 0f;
+
             }
+           
         }
 
             //player.HP -= skillSO.damage;
@@ -64,10 +73,20 @@ public class areaDespawn : NetworkBehaviour
             Debug.Log(player.name + " left area");
         }
     }
-
+    // TakeDamage function for reduce player HP by damage value from skillSO
     void TakeDamage(Player_Move player ,int damage)
     {
         player.HP.Value -= damage;
+    }
+
+    void Healing(Player_Move player, int heal) 
+    {
+
+        int value = Mathf.Abs(heal);
+
+        player.HP.Value += value;
+        player.HP.Value = Mathf.Clamp(player.HP.Value, 0, player.maxHp);
+        //Clamp the HP value to ensure it doesn't exceed the maximum or go below zero
     }
 
 

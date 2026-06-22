@@ -10,6 +10,10 @@ public class Class : NetworkBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public string name;
     public ClassScriptableObject classScriptableObject;
+    [SerializeField] Image slot1;
+    [SerializeField] Image slot2;
+    [SerializeField] Image slot3;
+    [SerializeField] Image slot4;
     //กลับมาทำเลือกClass แล้วGet ไฟล์ ScriptableObject มาใส่ในตัวแปรนี้เพื่อเอาไปใช้ต่อ อิงจากCopilot ได้เลย
 
     /* List bug 
@@ -30,7 +34,8 @@ public class Class : NetworkBehaviour
                 name = "Alchemy";
                 classScriptableObject = Resources.Load<ClassScriptableObject>("Class/Alchemy");
                 UpdateClassToClient("Alchemy");
-                
+                LoadClassSkillIcon();
+
                 break;
             case 1:
                 Debug.Log("Class : Aegis Warden");
@@ -59,7 +64,16 @@ public class Class : NetworkBehaviour
     {
         name = className;
         classScriptableObject = Resources.Load<ClassScriptableObject>("Class/" + className);
-        
+    }
+
+    [ObserversRpc]
+    private void LoadClassSkillIcon()
+    {
+        if(classScriptableObject == null) return;
+        slot1.sprite = classScriptableObject.skill[0].icon;
+        slot2.sprite = classScriptableObject.skill[1].icon;
+        slot3.sprite = classScriptableObject.skill[2].icon;
+        slot4.sprite = classScriptableObject.skill[3].icon;
     }
 
 

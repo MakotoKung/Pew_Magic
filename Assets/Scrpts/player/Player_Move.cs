@@ -38,7 +38,7 @@ public class Player_Move : NetworkBehaviour
     public int skillID;
     public float skillSpeed = 10.0f;
     [SerializeField]
-    private int maxHp = 100; //For Hp another class maybe has a different maxHp
+    public int maxHp = 100; //For Hp another class maybe has a different maxHp
     public readonly SyncVar<int> HP = new();
     [SerializeField] private RectTransform staminaBar; //อยากเข้าถึงก็ใช้ [SerializeField] ลากใส่ได้เลยเข้าถึงได้ง่ายกว่า
     //Ex. Stamina.color = Color.green; //เปลี่ยนสีของ Stamina เป็นสีเขียว
@@ -56,8 +56,6 @@ public class Player_Move : NetworkBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         //Find Script Class from another object to get variable in site
         //canvas = GameObject.Find("Select_Classs").transform; //
-        //panel = canvas.Find("Class");
-
         scriptClass = panel.GetComponentInChildren<Class>(); //รับค่าของObject นั้นจากScript Class
 
         skill = GetComponent<Skill>();
@@ -152,7 +150,7 @@ public class Player_Move : NetworkBehaviour
         }
         if (Input.GetKeyDown(KeyCode.J) && ClassPanel == false)
         {
-
+            
             panel.gameObject.SetActive(true); //
             ClassPanel = true;
 
@@ -164,6 +162,7 @@ public class Player_Move : NetworkBehaviour
         //SetClassName On above player
         else if (Input.GetKeyDown(KeyCode.J) && ClassPanel == true || Input.GetKeyDown(KeyCode.Escape) && ClassPanel == true)
         {
+            
             panel.gameObject.SetActive(false);
             ClassPanel = false;
             Cursor.lockState = CursorLockMode.Locked;

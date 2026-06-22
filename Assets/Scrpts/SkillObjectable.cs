@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 //skillData = catagory
 [CreateAssetMenu(fileName= "SkillableObject" , menuName = "skillData/ActiveSkill")]
@@ -14,5 +15,6 @@ public class SkillObjectable : ScriptableObject
     public short Type; //0= hitscam , 1= projectile , 2= buff||Area
     public GameObject Prefab;
     public GameObject effectPrefab;
+    public Sprite icon;
 
 }
