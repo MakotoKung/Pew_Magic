@@ -43,7 +43,8 @@ public class Player_Move : NetworkBehaviour
     [SerializeField] private RectTransform staminaBar; //อยากเข้าถึงก็ใช้ [SerializeField] ลากใส่ได้เลยเข้าถึงได้ง่ายกว่า
     //Ex. Stamina.color = Color.green; //เปลี่ยนสีของ Stamina เป็นสีเขียว
     protected float maxStamina = 120;
-    
+   
+
     public override void OnStartServer()
     {
         HP.Value = maxHp;
@@ -61,8 +62,8 @@ public class Player_Move : NetworkBehaviour
         skill = GetComponent<Skill>();
         staminaBar.offsetMax = new Vector2(10, 0.5f);
 
-        
-        
+
+
 
 
         if (panel != null)
@@ -150,7 +151,7 @@ public class Player_Move : NetworkBehaviour
         }
         if (Input.GetKeyDown(KeyCode.J) && ClassPanel == false)
         {
-            
+
             panel.gameObject.SetActive(true); //
             ClassPanel = true;
 
@@ -162,15 +163,16 @@ public class Player_Move : NetworkBehaviour
         //SetClassName On above player
         else if (Input.GetKeyDown(KeyCode.J) && ClassPanel == true || Input.GetKeyDown(KeyCode.Escape) && ClassPanel == true)
         {
-            
+
             panel.gameObject.SetActive(false);
             ClassPanel = false;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
             ClasstoServer(scriptClass.name);
 
-
         }
+        
+
 
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
@@ -357,6 +359,8 @@ public class Player_Move : NetworkBehaviour
         //_ClassName.Value = name;
         NameClass.text = name;
     }
+
+    
 
     /*---------------------Control Skill-----------------------------*/
     [ServerRpc]
