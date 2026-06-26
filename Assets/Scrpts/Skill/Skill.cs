@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.UI;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using FishNet.Managing.Server;
@@ -16,7 +17,9 @@ public class Skill : NetworkBehaviour
     private ClassScriptableObject classSO;
     private linkSkills link;
     private float[] coolDownTime;
-    private int tmp;
+    private int[] tmp;
+    [SerializeField] private Image[] slot;
+    
 
 
     void Start()
@@ -25,7 +28,9 @@ public class Skill : NetworkBehaviour
         player = GetComponent<Player_Move>();
         classSO = player.scriptClass.classScriptableObject;
         coolDownTime = new float[4];
-        
+        tmp = new int[4];
+
+
 
     }
 
@@ -36,7 +41,7 @@ public class Skill : NetworkBehaviour
         //coolDownTime[tmp] = Mathf.Max(0f,coolDownTime[tmp] - Time.deltaTime);
         for (int i = 0; i < 4; i++)
         {
-
+            //Maybe make function for change color for Cooldown skill Or ready 
             if (coolDownTime[i] > 0)
             {
                 coolDownTime[i] =
@@ -44,6 +49,11 @@ public class Skill : NetworkBehaviour
                 //Debug.Log("cooldown : " + coolDownTime[i]);
 
             }
+            else if (coolDownTime[i] <= 0)
+            {
+                slot[i].color = new Color(255, 255, 255, 255);
+            }
+            
 
 
             //Debug.Log("cooldown : " + coolDownTime[tmp]);
@@ -188,7 +198,7 @@ public class Skill : NetworkBehaviour
         }
         if (coolDownTime[id] > 0)
         {
-            tmp = id;
+            //tmp = id;
             Debug.Log("You can't cast skill because you have cooldown : " + coolDownTime[id]);
             return;
         }
@@ -199,7 +209,9 @@ public class Skill : NetworkBehaviour
         CastSkillToClient(obj, pos);
         player.handHold = true;
         player.skillID = id;
+        tmp[id] = id;
         coolDownTime[id] = classSO.skill[id].cooldown;
+        slot[id].color = new Color32(70, 67, 67, 255);
 
     }
 
@@ -209,7 +221,17 @@ public class Skill : NetworkBehaviour
         obj.transform.SetParent(transform);
         obj.transform.position = pos;
         player.handHold = true;
+        
         //activateSkill(obj);
+    }
+
+    void ll(int id)
+    {
+        
+        if (coolDownTime[id] <= 0)
+        {
+            //slot.color = new Color32(255, 255, 255, 255);
+        }
     }
 }
 

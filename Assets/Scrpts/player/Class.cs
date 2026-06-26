@@ -103,6 +103,9 @@ public class Class : NetworkBehaviour
         slot2.sprite = classSO.skill[1].icon;
         slot3.sprite = classSO.skill[2].icon;
         slot4.sprite = classSO.skill[3].icon;
+
+        //slot1.color = new Color32(70, 67, 67, 255); Change color for image
+        
     }
 
     
