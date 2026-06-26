@@ -6,6 +6,9 @@ using FishNet.Managing.Server;
 public class areaDespawn : NetworkBehaviour
 {
     public float lifeTime;
+    private float buffTimer;
+    private bool buffing;
+    private Player_Move Player;
     //private float timer = 0f;
     private Dictionary<Player_Move, float> playerTimers = new Dictionary<Player_Move, float>();
     [SerializeField] private SkillObjectable skillSO;
@@ -20,7 +23,23 @@ public class areaDespawn : NetworkBehaviour
         if (lifeTime <= 0)
         {
             NetworkObject.Despawn();
+            buffTimer = 0f;
+            buffing = false;
+            Player.moveSpeed = 5f;
+            Player.maxStamina -= 20;
+
         }
+
+        if (buffing)
+        {
+            buffTimer -= Time.deltaTime;
+            Debug.Log("BuffingTime : " + buffTimer);
+            if (buffing && buffTimer <= 0) { Player.moveSpeed = 5f; Player.maxStamina = 120; buffing = false; }
+        }
+        
+//
+
+
         //Debug.Log("How to denied minus :" + Mathf.Sqrt(Mathf.Pow(-15,2)));
     }
 
@@ -44,10 +63,19 @@ public class areaDespawn : NetworkBehaviour
 
             if (playerTimers[player] >= 0.8f)
             {
-                if (skillSO.damage >= 0)
+                if (skillSO.damage > 0)
                 {
                     TakeDamage(player, skillSO.damage);
                     Debug.Log("Damage " + player.name);
+                }
+                else if(skillSO.damage == 0)
+                {
+                    player.moveSpeed = player.moveSpeed + 3;
+                    player.maxStamina = player.maxStamina + 20;
+                    buffTimer = 8f;
+                    buffing = true;
+                    
+                    Player = player;
                 }
                 else
                 {
@@ -87,6 +115,34 @@ public class areaDespawn : NetworkBehaviour
         player.HP.Value += value;
         player.HP.Value = Mathf.Clamp(player.HP.Value, 0, player.maxHp);
         //Clamp the HP value to ensure it doesn't exceed the maximum or go below zero
+    }
+    void Buffing(Player_Move player)
+    {
+        buffTimer = 15f; 
+        buffing = true;
+        Debug.Log(player.name + " received a buff of " );
+
+        buffTime(player);
+    }
+
+    private void buffTime(Player_Move player)
+    {
+
+        
+        player.moveSpeed *= 0.3f;
+        player.maxStamina += 20;
+        Debug.Log("BuffingTime : " + buffTimer);
+        if(buffTimer <= 0f)
+        {
+            player.moveSpeed /= 0.3f;
+            player.maxStamina -= 20;
+            buffing = false;
+            buffTimer = 0f;
+        }
+    }
+    private void Debuff()
+    {
+        
     }
 
 

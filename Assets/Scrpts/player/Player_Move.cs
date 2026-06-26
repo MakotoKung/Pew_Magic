@@ -42,7 +42,7 @@ public class Player_Move : NetworkBehaviour
     public readonly SyncVar<int> HP = new();
     [SerializeField] private RectTransform staminaBar; //อยากเข้าถึงก็ใช้ [SerializeField] ลากใส่ได้เลยเข้าถึงได้ง่ายกว่า
     //Ex. Stamina.color = Color.green; //เปลี่ยนสีของ Stamina เป็นสีเขียว
-    protected float maxStamina = 120;
+    public float maxStamina = 120;
    
 
     public override void OnStartServer()

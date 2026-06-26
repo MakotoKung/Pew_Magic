@@ -158,12 +158,12 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 11
+  <PrefabId>k__BackingField: 24
   <SpawnableCollectionId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 12708768931964596896
   <SceneId>k__BackingField: 0
   SerializedTransformProperties:
-    Position: {x: 86.562996, y: 26.616707, z: -518.98413}
+    Position: {x: 778.0499, y: 1.110223e-16, z: -157.15213}
     Rotation: {x: 0, y: 0, z: 0, w: 1}
     Scale: {x: 0.5, y: 1, z: 0.6}
     IsValid: 1
@@ -225,7 +225,7 @@ MonoBehaviour:
   _componentIndexCache: 1
   _addedNetworkObject: {fileID: 5372678239014658972}
   _networkObjectCache: {fileID: 5372678239014658972}
-  lifeTime: 5
+  lifeTime: 20
   skillSO: {fileID: 11400000, guid: d02179bd1436942489f0d32482eda715, type: 2}
 --- !u!54 &3271828102204399847
 Rigidbody:
