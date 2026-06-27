@@ -14,6 +14,7 @@ public class Projectile : NetworkBehaviour
     private Vector3 velocity;
     private float timer;
     private bool isFired = false;
+    private bool islinear = false;
 
 
     void Start()
@@ -63,6 +64,22 @@ public class Projectile : NetworkBehaviour
                 timer = 0;
             }
 
+
+        }
+
+        if (islinear)
+        {
+            transform.position += velocity * Time.deltaTime;
+            timer += Time.deltaTime;
+
+            if (transform.position.z > 200 )
+            {
+                NetworkObject nob = GetComponent<NetworkObject>();
+                nob.Despawn();
+                player.handHold = false;
+                islinear = false;
+                timer = 0;
+            }
         }
         
 
@@ -75,11 +92,20 @@ public class Projectile : NetworkBehaviour
         velocity = transform.forward * link.skillData.castSpeed;
         velocity += Vector3.up * 7f;
         isFired = true;
-        player.handHold = false; //
+        player.handHold = false; 
         transform.SetParent(null); //This is to push out obj on Parent and make it move on its own
         //Add more When use twice skill after left click before skill can more jump 
         
     }
+
+    public void linearMovement()
+    {
+        islinear = true;
+        velocity = transform.forward * classSO.skill[player.skillID].castSpeed;
+        player.handHold = false;
+        transform.SetParent(null);
+    }
+
 
     [ObserversRpc]
     private void positionToClient(Vector3 pos)
@@ -102,8 +128,15 @@ public class Projectile : NetworkBehaviour
            
             NetworkObject nob = GetComponent<NetworkObject>();
             transform.position = new Vector3(transform.position.x, 0.01f, transform.position.z);
-            GameObject obj = Instantiate(classSO.skill[player.skillID].effectPrefab, transform.position, transform.rotation);
-            ServerManager.Spawn(obj);
+            //Fix when hit object and spawn effectPrefab on the ground When projectile of Alchemy
+            //Projectile not at all because linearMovent is a Projectile
+            if (classSO.skill[player.skillID].Type == 1)
+            {
+                GameObject obj = Instantiate(classSO.skill[player.skillID].effectPrefab, transform.position, transform.rotation);
+                ServerManager.Spawn(obj);
+            }
+            //GameObject obj = Instantiate(classSO.skill[player.skillID].effectPrefab, transform.position, transform.rotation);
+            //ServerManager.Spawn(obj);
             nob.Despawn();
             player.handHold = false;
             timer = 0;

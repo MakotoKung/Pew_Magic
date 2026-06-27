@@ -14,4 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 3
   className: BloodCaster
-  skill: []
+  skill:
+  - {fileID: 11400000, guid: c3fc96bdfcd7ec14db146c56e354aa68, type: 2}
+  - {fileID: 11400000, guid: d013f40c7e284574fbbcbb8c06aad459, type: 2}
+  - {fileID: 11400000, guid: b70a41dcc488518439e33edcce97f649, type: 2}
+  - {fileID: 11400000, guid: 332dccf45c05e6d4d89e8495f94397dc, type: 2}

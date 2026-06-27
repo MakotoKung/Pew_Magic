@@ -206,11 +206,12 @@ public class Skill : NetworkBehaviour
         GameObject obj = Instantiate(classSO.skill[id].Prefab, pos, transform.rotation);
         obj.transform.SetParent(transform);
         ServerManager.Spawn(obj);
-        CastSkillToClient(obj, pos);
         player.handHold = true;
+        CastSkillToClient(obj, pos);
         player.skillID = id;
         tmp[id] = id;
         coolDownTime[id] = classSO.skill[id].cooldown;
+        Debug.Log("cooldown : " + classSO.skill[id].cooldown);
         slot[id].color = new Color32(70, 67, 67, 255);
 
     }
@@ -225,13 +226,6 @@ public class Skill : NetworkBehaviour
         //activateSkill(obj);
     }
 
-    void ll(int id)
-    {
-        
-        if (coolDownTime[id] <= 0)
-        {
-            //slot.color = new Color32(255, 255, 255, 255);
-        }
-    }
+    
 }
 

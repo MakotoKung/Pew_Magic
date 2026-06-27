@@ -178,7 +178,12 @@ public class Player_Move : NetworkBehaviour
         {
             //transform.position = Position object (x,z) only 
             skill.castSkill(0, transform.position + transform.forward * 4.3f);
-
+            /*
+            if (scriptClass.classScriptableObject.skill[0].Type == 1)
+            {
+                shootHitScan();
+            }
+            */
 
         }
         if (Input.GetKeyDown(KeyCode.Alpha2))
@@ -213,6 +218,8 @@ public class Player_Move : NetworkBehaviour
             switch (scriptClass.classScriptableObject.skill[skillID].Type)
             {
                 case 0:
+                    shootHitScan();
+                    Debug.Log("Shoot Linear");
 
                     break;
                 case 1:
@@ -225,7 +232,10 @@ public class Player_Move : NetworkBehaviour
                     break;
             }
 
-
+        }
+        else if (scriptClass.classScriptableObject.skill[skillID].Type == 0)
+        {
+            shootHitScan();
         }
 
 
@@ -374,7 +384,9 @@ public class Player_Move : NetworkBehaviour
 
     void shootHitScan() 
     {
-
+        Projectile p = GetComponentInChildren<Projectile>();
+        if (p == null) return;
+        p.linearMovement();
     }
 
     void shootArea()
