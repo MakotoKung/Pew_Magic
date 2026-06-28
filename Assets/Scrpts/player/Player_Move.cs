@@ -43,7 +43,8 @@ public class Player_Move : NetworkBehaviour
     [SerializeField] private RectTransform staminaBar; //อยากเข้าถึงก็ใช้ [SerializeField] ลากใส่ได้เลยเข้าถึงได้ง่ายกว่า
     //Ex. Stamina.color = Color.green; //เปลี่ยนสีของ Stamina เป็นสีเขียว
     public float maxStamina = 120;
-   
+    private Vector3 point;
+
 
     public override void OnStartServer()
     {
@@ -178,19 +179,13 @@ public class Player_Move : NetworkBehaviour
         {
             //transform.position = Position object (x,z) only 
             skill.castSkill(0, transform.position + transform.forward * 4.3f);
-            /*
-            if (scriptClass.classScriptableObject.skill[0].Type == 1)
-            {
-                shootHitScan();
-            }
-            */
 
         }
+        
         if (Input.GetKeyDown(KeyCode.Alpha2))
         {
-
             skill.castSkill(1, transform.position + transform.forward * 4.3f);
-
+            
 
         }
         if (Input.GetKeyDown(KeyCode.Alpha3))
@@ -207,7 +202,16 @@ public class Player_Move : NetworkBehaviour
 
 
         }
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+            handHold = false;
+            if (point == null) { return; }
+            Debug.Log("point is " + point);
+            transform.position = point;
 
+        }
+
+        //L245 , 266
         //scriptClass.classScriptableObject.skill[0].Use(transform.position + transform.forward * 2.8f);
 
 
@@ -218,7 +222,7 @@ public class Player_Move : NetworkBehaviour
             switch (scriptClass.classScriptableObject.skill[skillID].Type)
             {
                 case 0:
-                    shootHitScan();
+                    //shootHitScan();
                     Debug.Log("Shoot Linear");
 
                     break;
@@ -228,7 +232,7 @@ public class Player_Move : NetworkBehaviour
                     //Debug.Log(scriptClass.classScriptableObject.skill[skillID].Type);
                     break;
                 case 2:
-
+                    
                     break;
             }
 
@@ -236,24 +240,26 @@ public class Player_Move : NetworkBehaviour
         else if (scriptClass.classScriptableObject.skill[skillID].Type == 0)
         {
             shootHitScan();
+
         }
-
-
-
-        if (Input.GetKeyDown(KeyCode.Alpha0))
+        else if (scriptClass.classScriptableObject.skill[skillID].Type == 2)
         {
-            Destroy(transform.Find("Cube(Clone)").gameObject);
-            handHold = false;
-
-
+            blooddashInput();
         }
-
-
-
-
     }
 
+    [ServerRpc]
+    public void blooddashInput()
+    {
+        //&& BloodDash.getPosition() != null
+        BloodDash bd = GetComponentInChildren<BloodDash>();
+        bd.SetPosition(transform.position);
+        point = transform.position;
+        handHold = false;
+        bd.transform.SetParent(null);
 
+    }
+    
     void ProcessMovementInput(float x, float z, bool y)
     {
         Vector3 move = transform.right * x + transform.forward * z;
@@ -270,7 +276,7 @@ public class Player_Move : NetworkBehaviour
         }
         else if (maxStamina <= 120)
         {
-            maxStamina += 5 * Time.deltaTime;
+            maxStamina += 10 * Time.deltaTime;
             staminaBar.offsetMax = new Vector2((maxStamina * 3f) - 360, 0.5f);
         }
 
@@ -381,19 +387,25 @@ public class Player_Move : NetworkBehaviour
         p.TrueFired();
 
     }
-
+    
     void shootHitScan() 
     {
         Projectile p = GetComponentInChildren<Projectile>();
         if (p == null) return;
         p.linearMovement();
+        Debug.Log("SHoot");
+        //consumeMana();
+
+    }
+
+    [Server]
+    void consumeMana()
+    {
+        HP.Value -= scriptClass.classScriptableObject.skill[skillID].manaCost;
     }
 
     void shootArea()
     {
 
     }
-
-
-
 }

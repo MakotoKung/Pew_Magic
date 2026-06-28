@@ -15,7 +15,7 @@ MonoBehaviour:
   skill_Id: 3
   skillName: 'Nature Healing '
   damage: -15
-  manaCost: 20
+  manaCost: 0
   cooldown: 6
   castSpeed: 2
   castTime: 0

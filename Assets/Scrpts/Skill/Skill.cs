@@ -19,7 +19,7 @@ public class Skill : NetworkBehaviour
     private float[] coolDownTime;
     private int[] tmp;
     [SerializeField] private Image[] slot;
-    
+
 
 
     void Start()
@@ -53,7 +53,7 @@ public class Skill : NetworkBehaviour
             {
                 slot[i].color = new Color(255, 255, 255, 255);
             }
-            
+
 
 
             //Debug.Log("cooldown : " + coolDownTime[tmp]);
@@ -140,7 +140,7 @@ public class Skill : NetworkBehaviour
             // Destroy the fireball after hitting an enemy
             Debug.Log(other.gameObject.name);
             timer = 0;
-            
+
             player.handHold = false;
         }
         else if (other.CompareTag("Player"))
@@ -149,7 +149,7 @@ public class Skill : NetworkBehaviour
             Transform child = transform.Find("Cube(Clone)");
             DestroyToServer(child);
             timer = 0;
-            
+
             player.handHold = false;
         }
     }
@@ -168,17 +168,17 @@ public class Skill : NetworkBehaviour
         timer = 0;
 
     }*/
-    
+
     /*Mark spawn sync but position not sync 
     2.client can't spawn*/
-    
+
 
     [ServerRpc]
     public void castSkill(int id, Vector3 pos)
     {
         //SkillObjectable skill = Database.GetSkillByID(id);
         ClassScriptableObject classSO = player.scriptClass.classScriptableObject;
-        
+
         //Maybe use array of classSO skill for Reload timing for another skill on a class and then use void update skill for run cooldown 
         Debug.Log("Cast Skill");
         if (classSO == null)
@@ -187,7 +187,7 @@ public class Skill : NetworkBehaviour
             return;
         }
         //Debug.Log("Cast Skill: " + classSO.skill[id].name); อ้างอิง.name จากชื่อไฟล์
-        
+
         pos.y += 1.6f;
         pos.x += 0.7f;
 
@@ -203,11 +203,13 @@ public class Skill : NetworkBehaviour
             return;
         }
 
+
         GameObject obj = Instantiate(classSO.skill[id].Prefab, pos, transform.rotation);
         obj.transform.SetParent(transform);
         ServerManager.Spawn(obj);
-        player.handHold = true;
         CastSkillToClient(obj, pos);
+        player.HP.Value -= classSO.skill[id].manaCost;
+        player.handHold = true;
         player.skillID = id;
         tmp[id] = id;
         coolDownTime[id] = classSO.skill[id].cooldown;
@@ -222,10 +224,10 @@ public class Skill : NetworkBehaviour
         obj.transform.SetParent(transform);
         obj.transform.position = pos;
         player.handHold = true;
-        
+
         //activateSkill(obj);
     }
 
-    
+
 }
 

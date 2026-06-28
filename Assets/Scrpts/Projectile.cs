@@ -41,17 +41,7 @@ public class Projectile : NetworkBehaviour
             velocity.y -= 9.81f * Time.deltaTime;
             transform.position += velocity * Time.deltaTime;
             timer += Time.deltaTime;
-            /*
-            if (timer >= 1.2f) 
-            {
-                
-                NetworkObject nob = GetComponent<NetworkObject>();
-                nob.Despawn();
-                timer = 0;
-                isFired = false;
-                player.handHold = false;
-                
-            }*/
+          
             if(transform.position.y < 0)
             {
                 NetworkObject nob = GetComponent<NetworkObject>();
@@ -72,7 +62,7 @@ public class Projectile : NetworkBehaviour
             transform.position += velocity * Time.deltaTime;
             timer += Time.deltaTime;
 
-            if (transform.position.z > 200 )
+            if (timer > 3f )
             {
                 NetworkObject nob = GetComponent<NetworkObject>();
                 nob.Despawn();
@@ -100,6 +90,8 @@ public class Projectile : NetworkBehaviour
 
     public void linearMovement()
     {
+        
+        
         islinear = true;
         velocity = transform.forward * classSO.skill[player.skillID].castSpeed;
         player.handHold = false;

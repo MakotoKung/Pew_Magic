@@ -15,7 +15,7 @@ MonoBehaviour:
   skill_Id: 4
   skillName: BuffingArea
   damage: 0
-  manaCost: 30
+  manaCost: 0
   cooldown: 15
   castSpeed: 8
   castTime: 0
