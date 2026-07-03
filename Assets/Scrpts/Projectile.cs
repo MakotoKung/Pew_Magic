@@ -108,6 +108,8 @@ public class Projectile : NetworkBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        
+        dataStatus data = GetComponent<dataStatus>();
         if (other.CompareTag("Object"))
         {
             // Apply damage to the enemy in Future
@@ -120,9 +122,19 @@ public class Projectile : NetworkBehaviour
            
             NetworkObject nob = GetComponent<NetworkObject>();
             transform.position = new Vector3(transform.position.x, 0.01f, transform.position.z);
-            //Fix when hit object and spawn effectPrefab on the ground When projectile of Alchemy
+            
             //Projectile not at all because linearMovent is a Projectile
-            if (classSO.skill[player.skillID].Type == 1)
+            //StatusApply  
+            if(data != null)
+            {
+                controlStatus Controlstatus = GetComponent<controlStatus>();
+                controlStatus controlAnother = other.GetComponent<controlStatus>();
+                Debug.Log("Status Apply" + data.status.name);//Done 
+                Controlstatus.ApplyStatusEffect(other, data.status, data.status.duration);//Done
+                
+            }
+
+            if (classSO.skill[player.skillID].Type == 1)//This conditional for Alchemy class Spawn area damage when trggir
             {
                 GameObject obj = Instantiate(classSO.skill[player.skillID].effectPrefab, transform.position, transform.rotation);
                 ServerManager.Spawn(obj);

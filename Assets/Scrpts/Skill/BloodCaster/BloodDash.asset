@@ -20,6 +20,6 @@ MonoBehaviour:
   castSpeed: 5
   castTime: 0
   Type: 2
-  Prefab: {fileID: 8020071955994418077, guid: ff98cb02c935f3345b389a8bd0e7aa84, type: 3}
+  Prefab: {fileID: 3251611439347532136, guid: a8bcae3dad503b74595f1044e0d1c71b, type: 3}
   effectPrefab: {fileID: 0}
   icon: {fileID: 21300000, guid: 7a050c31fb58f8a479990bc005228ffc, type: 3}
