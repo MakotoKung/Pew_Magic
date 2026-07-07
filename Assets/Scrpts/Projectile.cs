@@ -11,6 +11,7 @@ public class Projectile : NetworkBehaviour
     private linkSkills link;
     private ClassScriptableObject classSO;
     private Player_Move player;
+    private controlStatus playerStatus;
     private Vector3 velocity;
     private float timer;
     private bool isFired = false;
@@ -21,6 +22,7 @@ public class Projectile : NetworkBehaviour
     {
         link = GetComponent<linkSkills>();
         player = GetComponentInParent<Player_Move>(); //Done
+        playerStatus = GetComponentInParent<controlStatus>();
         classSO = player.scriptClass.classScriptableObject;
         //Debug.Log("class"+ classSO.className + "skillPrefab" + classSO.skill[0].effectPrefab + "SkillID: "+ player.skillID);
         timer = 0f;
@@ -130,7 +132,8 @@ public class Projectile : NetworkBehaviour
                 controlStatus Controlstatus = GetComponent<controlStatus>();
                 controlStatus controlAnother = other.GetComponent<controlStatus>();
                 Debug.Log("Status Apply" + data.status.name);//Done 
-                Controlstatus.ApplyStatusEffect(other, data.status, data.status.duration);//Done
+                controlAnother.ApplyStatusEffect(other, data.status, data.status.duration,playerStatus);//Done
+
                 
             }
 

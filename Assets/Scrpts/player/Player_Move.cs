@@ -44,11 +44,13 @@ public class Player_Move : NetworkBehaviour
     //Ex. Stamina.color = Color.green; //เปลี่ยนสีของ Stamina เป็นสีเขียว
     public float maxStamina = 120;
     private Vector3 point;
+    public readonly SyncVar<int> Stack = new();
 
 
     public override void OnStartServer()
     {
         HP.Value = maxHp;
+        Stack.Value = 0;
     }
 
     void Start()
