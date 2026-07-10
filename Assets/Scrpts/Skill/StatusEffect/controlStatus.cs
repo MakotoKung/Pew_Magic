@@ -10,31 +10,46 @@ public class controlStatus : MonoBehaviour
     public Dictionary<statusEffect, int> Stack = new Dictionary<statusEffect, int>();
     public List<statusEffect> remove;
     public float durations = 0f;
+    private Player_Move Owner;
 
-
+    public void Start()
+    {
+        
+        
+    }
     //A lot of that Hard for it
     public void Update()
     {
-        if (status == null) return;
+        
         //Loop countDown time of status
         if (status == null || remove == null) return;
         foreach (var effect in status.Keys.ToList())
         {
             //Effect has key is fileEffect , value is duration 
-            Debug.Log($"has Effect: {effect}, Duration: {status[effect]}");
+            //Debug.Log($"has Effect: {effect}, Duration: {status[effect]}");
+            
             status[effect] -= Time.deltaTime;
-            if (status[effect] < 0f) remove.Add(effect);
+
+            if (status[effect] < 0f)
+            {
+                remove.Add(effect);
+            }
+            
 
 
         }
+        //Stack Not clear when duration timeout
         foreach (statusEffect effect in remove)
         {
+           
             status.Remove(effect);
             Stack.Remove(effect);
 
+
         }
         remove.Clear();
-
+        
+        
 
         /*
         foreach (statusEffect effect in remove){
@@ -48,28 +63,42 @@ public class controlStatus : MonoBehaviour
 
     }
 
-    public void ApplyStatusEffect(Collider other, statusEffect effect, float duration, controlStatus caster)
+    public void ApplyStatusEffect(Collider other, statusEffect effect, float duration, Player_Move caster)
     {
         // Implementation for applying a status effect to the target
         //Working
         controlStatus anothor = other.GetComponent<controlStatus>();
+        controlStatus player = caster.GetComponent<controlStatus>();
 
         if (anothor.status.ContainsKey(effect))
         {
             anothor.status[effect] += duration;
-            
+            player.Stack[effect] += 1;
+            Debug.Log("caster Stack: " + player.Stack[effect]);
 
         }
         else
         {
             anothor.status.Add(effect, duration);
-            
+            player.Stack.Add(effect,1);
+
         }
         //Can Up stack to Player when Trigger next let Make skill 3 for bloodCaster
-        if (caster != null){
-            if (caster.status.ContainsKey(effect)) caster.Stack[effect] += 1;
-            else caster.Stack[effect] += 1;
+        //Let use stack to use skill 3 for bloodCaster. Find how to send effect on GetStackCount;
+        
+    }
+
+    public void BC_Recieve(string name, Player_Move player)
+    {
+        foreach (var effect in Stack.Keys)
+        {
+            if (effect.statusName == name)
+            {
+                player.HP.Value += (int)(Stack[effect] * 2.5f);
+                remove.Add(effect);
+            }
         }
+
     }
 
 }

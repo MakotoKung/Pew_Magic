@@ -7,10 +7,11 @@ using FishNet.Transporting.Tugboat;
 using FishNet.Transporting;
 using FishNet.Connection;
 using TMPro;
+using System.Linq;
 
 public class Player_Move : NetworkBehaviour
 {
-    public float moveSpeed = 5f;             // ความเร็วในการเคลื่อนที่
+    public float moveSpeed = 5.5f;             // ความเร็วในการเคลื่อนที่
     public float mouseSensitivity = 2f;      // ความไวของเมาส์
     public float gravity = -9.81f;           // แรงโน้มถ่วง
     public float jumpHeight = 1.5f;          // ความสูงของการกระโดด
@@ -44,13 +45,16 @@ public class Player_Move : NetworkBehaviour
     //Ex. Stamina.color = Color.green; //เปลี่ยนสีของ Stamina เป็นสีเขียว
     public float maxStamina = 120;
     private Vector3 point;
-    public readonly SyncVar<int> Stack = new();
+    public controlStatus controlStatus;
+
+
+    
 
 
     public override void OnStartServer()
     {
         HP.Value = maxHp;
-        Stack.Value = 0;
+        
     }
 
     void Start()
@@ -61,10 +65,10 @@ public class Player_Move : NetworkBehaviour
         //Find Script Class from another object to get variable in site
         //canvas = GameObject.Find("Select_Classs").transform; //
         scriptClass = panel.GetComponentInChildren<Class>(); //รับค่าของObject นั้นจากScript Class
-
+        controlStatus = GetComponent<controlStatus>();
         skill = GetComponent<Skill>();
         staminaBar.offsetMax = new Vector2(10, 0.5f);
-
+        
 
 
 
@@ -83,7 +87,7 @@ public class Player_Move : NetworkBehaviour
 
     void Update()
     {
-
+        
         //Debug.Log("name = " + _ClassName.Value); 0/ perfect for check classname save
         //-----------------------------
 
@@ -193,7 +197,16 @@ public class Player_Move : NetworkBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha3))
         {
             //transform.position = Position object (x,z) only 
-            skill.castSkill(2, transform.position + transform.forward * 4.3f);
+            if (scriptClass.classScriptableObject.name == "BloodCaster")
+            {
+                controlStatus.BC_Recieve("bloodsite", this);
+                handHold = false;
+            }
+            else
+            {
+                skill.castSkill(2, transform.position + transform.forward * 4.3f);
+            }
+            
 
 
         }
@@ -212,9 +225,20 @@ public class Player_Move : NetworkBehaviour
             transform.position = point;
 
         }
+        if (Input.GetKeyDown(KeyCode.F) && scriptClass.classScriptableObject.name == "BloodCaster")
+        {
+            handHold = false;
+            HP.Value += 50;
+            
+        }
 
         //L245 , 266
         //scriptClass.classScriptableObject.skill[0].Use(transform.position + transform.forward * 2.8f);
+
+        
+        
+        
+
 
 
         //Make Shoot form type of skill.type Ex. projectile , hit scan
@@ -385,6 +409,7 @@ public class Player_Move : NetworkBehaviour
     void shootProjectile()
     {
         Projectile p = GetComponentInChildren<Projectile>();
+        p.player = this;
         if (p == null) return;
         p.TrueFired();
 
@@ -395,6 +420,7 @@ public class Player_Move : NetworkBehaviour
         Projectile p = GetComponentInChildren<Projectile>();
         if (p == null) return;
         p.linearMovement();
+        p.player = this;
         Debug.Log("SHoot");
         //consumeMana();
 
@@ -410,4 +436,6 @@ public class Player_Move : NetworkBehaviour
     {
 
     }
+
+    
 }

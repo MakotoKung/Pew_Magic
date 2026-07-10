@@ -13,8 +13,10 @@ public class statusEffect : ScriptableObject
      */
 
     public string statusName;
+    public int status_ID;
     public float duration;
     public int damage;
     public int stack;
+    
     
 }

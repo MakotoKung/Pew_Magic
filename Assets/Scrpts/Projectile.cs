@@ -10,7 +10,7 @@ public class Projectile : NetworkBehaviour
 {
     private linkSkills link;
     private ClassScriptableObject classSO;
-    private Player_Move player;
+    public Player_Move player;
     private controlStatus playerStatus;
     private Vector3 velocity;
     private float timer;
@@ -92,8 +92,7 @@ public class Projectile : NetworkBehaviour
 
     public void linearMovement()
     {
-        
-        
+
         islinear = true;
         velocity = transform.forward * classSO.skill[player.skillID].castSpeed;
         player.handHold = false;
@@ -114,14 +113,7 @@ public class Projectile : NetworkBehaviour
         dataStatus data = GetComponent<dataStatus>();
         if (other.CompareTag("Object"))
         {
-            // Apply damage to the enemy in Future
-            /*
-            if (enemyHealth != null)
-            {
-                enemyHealth.TakeDamage(10); // Assuming 10 is the damage value
-            }*/
-            // Destroy the fireball after hitting an enemy
-           
+            
             NetworkObject nob = GetComponent<NetworkObject>();
             transform.position = new Vector3(transform.position.x, 0.01f, transform.position.z);
             
@@ -129,12 +121,13 @@ public class Projectile : NetworkBehaviour
             //StatusApply  
             if(data != null)
             {
-                controlStatus Controlstatus = GetComponent<controlStatus>();
+                controlStatus Controlstatus = player.GetComponent<controlStatus>();
                 controlStatus controlAnother = other.GetComponent<controlStatus>();
-                Debug.Log("Status Apply" + data.status.name);//Done 
-                controlAnother.ApplyStatusEffect(other, data.status, data.status.duration,playerStatus);//Done
 
+                Debug.Log("Status Apply" + data.status.name);//Done 
+                controlAnother.ApplyStatusEffect(other, data.status, data.status.duration, player);//Done
                 
+
             }
 
             if (classSO.skill[player.skillID].Type == 1)//This conditional for Alchemy class Spawn area damage when trggir

@@ -1346,7 +1346,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2f29095ea910e84195c7c69639e8b51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 7
+  _componentIndexCache: 6
   _addedNetworkObject: {fileID: 4803447183994435267}
   _networkObjectCache: {fileID: 4803447183994435267}
 --- !u!1 &2141874136556443059
@@ -2149,6 +2149,7 @@ GameObject:
   - component: {fileID: 1570720626611410607}
   - component: {fileID: 8539532845172708189}
   - component: {fileID: 3415829275092940237}
+  - component: {fileID: 7525345000641571935}
   m_Layer: 0
   m_Name: Elaina_Player 1010
   m_TagString: Player
@@ -2208,6 +2209,7 @@ MonoBehaviour:
   skillSpeed: 10
   maxHp: 100
   staminaBar: {fileID: 5999722111417936405}
+  maxStamina: 120
 --- !u!136 &5613700480603426072
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -2279,7 +2281,6 @@ MonoBehaviour:
   - {fileID: 1570720626611410607}
   - {fileID: 8539532845172708189}
   - {fileID: 3415829275092940237}
-  - {fileID: 0}
   - {fileID: 8860373666253808818}
   - {fileID: 6885238934367036314}
   - {fileID: 5833448987411927027}
@@ -2308,12 +2309,12 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 23
+  <PrefabId>k__BackingField: 17
   <SpawnableCollectionId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 7986427509197505986
   <SceneId>k__BackingField: 0
   SerializedTransformProperties:
-    Position: {x: 775.7932, y: 5.413023, z: -147.95007}
+    Position: {x: 775.9257, y: 7.751625, z: -148.29698}
     Rotation: {x: 0, y: 0, z: 0, w: 1}
     Scale: {x: 1, y: 0.85, z: 1}
     IsValid: 1
@@ -2396,6 +2397,20 @@ MonoBehaviour:
   - {fileID: 1841152619700368137}
   - {fileID: 2583766989389001795}
   - {fileID: 8615946845674545012}
+--- !u!114 &7525345000641571935
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3537175887465784504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 197e0783f604b874a80cec3175be3e07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  remove: []
+  durations: 0
 --- !u!1 &3923994223241478402
 GameObject:
   m_ObjectHideFlags: 0
@@ -2761,7 +2776,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 932bf652995c82f4e9cc2df6b5c70a8c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 5
+  _componentIndexCache: 4
   _addedNetworkObject: {fileID: 4803447183994435267}
   _networkObjectCache: {fileID: 4803447183994435267}
   moveSpeed: 5
@@ -2778,6 +2793,7 @@ MonoBehaviour:
   skillSpeed: 10
   maxHp: 100
   staminaBar: {fileID: 0}
+  maxStamina: 120
   rt: {fileID: 0}
   t: 0
 --- !u!1 &5768203751600943788
@@ -3004,7 +3020,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 932bf652995c82f4e9cc2df6b5c70a8c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 6
+  _componentIndexCache: 5
   _addedNetworkObject: {fileID: 4803447183994435267}
   _networkObjectCache: {fileID: 4803447183994435267}
   moveSpeed: 5
@@ -3021,6 +3037,7 @@ MonoBehaviour:
   skillSpeed: 10
   maxHp: 100
   staminaBar: {fileID: 0}
+  maxStamina: 120
   rt: {fileID: 5999722111417936405}
   t: 0
 --- !u!1 &6427899766186482311

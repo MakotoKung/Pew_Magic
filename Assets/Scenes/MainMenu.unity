@@ -275,6 +275,7 @@ MonoBehaviour:
   _componentIndexCache: 255
   _addedNetworkObject: {fileID: 191155793}
   _networkObjectCache: {fileID: 0}
+  player: {fileID: 0}
 --- !u!114 &191155793 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6268158477902325256, guid: d9750e2e68a72794b8c0e7c87ca87e44, type: 3}
@@ -1720,6 +1721,7 @@ MonoBehaviour:
   _componentIndexCache: 255
   _addedNetworkObject: {fileID: 1444694893}
   _networkObjectCache: {fileID: 0}
+  player: {fileID: 0}
 --- !u!114 &1444694893 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 691300447650411603, guid: a7515ff5b6a953d438229d46269f291c, type: 3}

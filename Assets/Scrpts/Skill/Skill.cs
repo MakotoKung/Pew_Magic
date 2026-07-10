@@ -203,11 +203,14 @@ public class Skill : NetworkBehaviour
             return;
         }
 
-
-        GameObject obj = Instantiate(classSO.skill[id].Prefab, pos, transform.rotation);
-        obj.transform.SetParent(transform);
-        ServerManager.Spawn(obj);
-        CastSkillToClient(obj, pos);
+        if (classSO.skill[id].Prefab != null)
+        {
+            GameObject obj = Instantiate(classSO.skill[id].Prefab, pos, transform.rotation);
+            obj.transform.SetParent(transform);
+            ServerManager.Spawn(obj);
+            CastSkillToClient(obj, pos);
+        } 
+        
         player.HP.Value -= classSO.skill[id].manaCost;
         player.handHold = true;
         player.skillID = id;
