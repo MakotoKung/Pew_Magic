@@ -48,9 +48,6 @@ public class Player_Move : NetworkBehaviour
     public controlStatus controlStatus;
 
 
-    
-
-
     public override void OnStartServer()
     {
         HP.Value = maxHp;
@@ -213,7 +210,16 @@ public class Player_Move : NetworkBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha4))
         {
 
-            skill.castSkill(3, transform.position + transform.forward * 4.3f);
+            
+            if(scriptClass.classScriptableObject.name == "BloodCaster")
+            {
+                //Cast skill All control But when want use only cooldown can't do it;
+                skill.castSkill(3, transform.position + transform.forward * 0.1f);
+                controlStatus.BC_lord("bloodLord", this);
+                SethandHold(false);
+                Debug.Log($"moveSpeed: {moveSpeed} ,maxStamina: {maxStamina}");
+            }
+            else { skill.castSkill(3, transform.position + transform.forward * 4.3f); }
 
 
         }
@@ -234,11 +240,6 @@ public class Player_Move : NetworkBehaviour
 
         //L245 , 266
         //scriptClass.classScriptableObject.skill[0].Use(transform.position + transform.forward * 2.8f);
-
-        
-        
-        
-
 
 
         //Make Shoot form type of skill.type Ex. projectile , hit scan
@@ -432,9 +433,10 @@ public class Player_Move : NetworkBehaviour
         HP.Value -= scriptClass.classScriptableObject.skill[skillID].manaCost;
     }
 
-    void shootArea()
+    [ServerRpc]
+    void SethandHold(bool hand)
     {
-
+        handHold = hand;
     }
 
     

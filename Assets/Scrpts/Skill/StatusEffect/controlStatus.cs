@@ -10,6 +10,7 @@ public class controlStatus : MonoBehaviour
     public Dictionary<statusEffect, int> Stack = new Dictionary<statusEffect, int>();
     public List<statusEffect> remove;
     public float durations = 0f;
+    public bool buffing = false;
     private Player_Move Owner;
 
     public void Start()
@@ -44,10 +45,21 @@ public class controlStatus : MonoBehaviour
            
             status.Remove(effect);
             Stack.Remove(effect);
-
-
         }
         remove.Clear();
+
+        if(buffing)
+        {
+            durations -= Time.deltaTime;
+            Debug.Log($"durations: {durations}");
+        }
+        if(buffing && durations <=0)
+        {
+            Owner.moveSpeed = 5.0f;
+            Owner.maxStamina = 120f;
+            buffing = false;
+        }
+
         
         
 
@@ -99,6 +111,16 @@ public class controlStatus : MonoBehaviour
             }
         }
 
+    }
+    
+    public void BC_lord(string name, Player_Move player)
+    {
+        player.moveSpeed *= 1.20f;
+        player.maxStamina *= 1.10f;
+        durations = 15f;
+        Owner = player;
+        buffing = true;
+        
     }
 
 }
