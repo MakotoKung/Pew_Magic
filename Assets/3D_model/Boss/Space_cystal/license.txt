@@ -1,0 +1,11 @@
+Model Information:
+* title:	Crystals From Space
+* source:	https://sketchfab.com/3d-models/crystals-from-space-557ff4a9f4b74ff1a367d7cc7fc77e24
+* author:	Grenade_Apple (https://sketchfab.com/Grenade_Apple)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Crystals From Space" (https://sketchfab.com/3d-models/crystals-from-space-557ff4a9f4b74ff1a367d7cc7fc77e24) by Grenade_Apple (https://sketchfab.com/Grenade_Apple) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

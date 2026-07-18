@@ -111,7 +111,7 @@ public class Projectile : NetworkBehaviour
     {
         
         dataStatus data = GetComponent<dataStatus>();
-        if (other.CompareTag("Object"))
+        if (other.CompareTag("Object") || other.CompareTag("Enemy"))
         {
             
             NetworkObject nob = GetComponent<NetworkObject>();

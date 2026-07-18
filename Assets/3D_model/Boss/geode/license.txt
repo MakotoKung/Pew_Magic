@@ -1,0 +1,8 @@
+Model Information:
+* title:	Tiny Geode
+* source:	https://sketchfab.com/3d-models/tiny-geode-95fde4f2868340a4a868008efb5946a9
+* author:	Wulpi (https://sketchfab.com/Wulpi)
+
+Model License:
+* license type:	SKETCHFAB Standard (https://sketchfab.com/licenses)
+* requirements:	Under basic restrictions, use worldwide, on all types of media, commercially or not, and in all types of derivative works

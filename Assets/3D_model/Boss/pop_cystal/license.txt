@@ -1,0 +1,11 @@
+Model Information:
+* title:	Mineral Crystal Prop
+* source:	https://sketchfab.com/3d-models/mineral-crystal-prop-430ed0a9bf7644be89ba4db09e6d7b54
+* author:	Vaportrash (https://sketchfab.com/vaportrash)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Mineral Crystal Prop" (https://sketchfab.com/3d-models/mineral-crystal-prop-430ed0a9bf7644be89ba4db09e6d7b54) by Vaportrash (https://sketchfab.com/vaportrash) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
