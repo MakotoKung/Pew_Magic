@@ -49,7 +49,10 @@ public class areaDespawn : NetworkBehaviour
         Debug.Log("Hit : " + other.name + " Tag : " + other.tag);
         Player_Move player = other.GetComponent<Player_Move>();
         if (skillSO == null) return;
-        if (other.CompareTag("Object")) return;
+        if (other.CompareTag("Object"))
+        {
+            Debug.Log($"damage: {skillSO.damage}");
+        }
         if(player == null) return;
 
         if (!playerTimers.ContainsKey(player))

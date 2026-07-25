@@ -116,12 +116,16 @@ public class Projectile : NetworkBehaviour
             
             NetworkObject nob = GetComponent<NetworkObject>();
             transform.position = new Vector3(transform.position.x, 0.01f, transform.position.z);
-            
+
             //Projectile not at all because linearMovent is a Projectile
             //StatusApply  
-            if(data != null)
+            BossControl BossControl = other.GetComponent<BossControl>();
+            
+            BossControl.applyDamagePlayer(player, classSO.skill[player.skillID].damage);
+            Debug.Log("Damage: " + classSO.skill[player.skillID].damage);
+            if (data != null)
             {
-                controlStatus Controlstatus = player.GetComponent<controlStatus>();
+                
                 controlStatus controlAnother = other.GetComponent<controlStatus>();
 
                 Debug.Log("Status Apply" + data.status.name);//Done 
@@ -137,11 +141,11 @@ public class Projectile : NetworkBehaviour
             }
             //GameObject obj = Instantiate(classSO.skill[player.skillID].effectPrefab, transform.position, transform.rotation);
             //ServerManager.Spawn(obj);
+            
+            
             nob.Despawn();
             player.handHold = false;
             timer = 0;
-
-
         }
 
     }
