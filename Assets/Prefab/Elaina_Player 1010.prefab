@@ -2210,6 +2210,7 @@ MonoBehaviour:
   maxHp: 100
   staminaBar: {fileID: 5999722111417936405}
   maxStamina: 120
+  controlStatus: {fileID: 0}
 --- !u!136 &5613700480603426072
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -2225,7 +2226,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -2411,6 +2412,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   remove: []
   durations: 0
+  buffing: 0
 --- !u!1 &3923994223241478402
 GameObject:
   m_ObjectHideFlags: 0
@@ -2794,6 +2796,7 @@ MonoBehaviour:
   maxHp: 100
   staminaBar: {fileID: 0}
   maxStamina: 120
+  controlStatus: {fileID: 0}
   rt: {fileID: 0}
   t: 0
 --- !u!1 &5768203751600943788
@@ -3038,6 +3041,7 @@ MonoBehaviour:
   maxHp: 100
   staminaBar: {fileID: 0}
   maxStamina: 120
+  controlStatus: {fileID: 0}
   rt: {fileID: 5999722111417936405}
   t: 0
 --- !u!1 &6427899766186482311

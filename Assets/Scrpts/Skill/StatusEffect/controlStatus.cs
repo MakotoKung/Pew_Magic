@@ -45,6 +45,7 @@ public class controlStatus : MonoBehaviour
            
             status.Remove(effect);
             Stack.Remove(effect);
+            
         }
         remove.Clear();
 
