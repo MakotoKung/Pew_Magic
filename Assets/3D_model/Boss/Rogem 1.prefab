@@ -224,6 +224,11 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 372269349576841573}
   _networkObjectCache: {fileID: 0}
   _Player: []
+  laserPoint:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   actionState: 0
 --- !u!114 &372269349576841573
 MonoBehaviour:
@@ -365,11 +370,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06dc26cb67dddc94c8010426d535b303, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 255
-  _addedNetworkObject: {fileID: 372269349576841573}
-  _networkObjectCache: {fileID: 0}
-  _Player: []
-  actionState: 0
 --- !u!1 &5165552014193822200
 GameObject:
   m_ObjectHideFlags: 0

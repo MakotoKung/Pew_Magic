@@ -6,8 +6,15 @@ using FishNet.Object;
 public class BossControl : NetworkBehaviour
 {
     private NetworkObject nob;
-    public  List<Player_Move> _Player; //Can send transform reference of player to boss;
+    public List<Player_Move> _Player; //Can send transform reference of player to boss;
     private Dictionary<Player_Move, int> damageTaken = new Dictionary<Player_Move, int>(); //<_player,damage>
+    public Transform[] laserPoint;
+    private skillBoss skillBoss;
+    /*laserPoint
+     1.Frontside -z
+     2.BackSide +z
+     3.LeftSide +x
+     4.RightSide -x*/
     private Animator animation;
     public bool actionState;
     private int hp;
@@ -16,8 +23,11 @@ public class BossControl : NetworkBehaviour
     {
         animation = GetComponent<Animator>();
         nob = GetComponent<NetworkObject>();
-        hp = 100;
+        skillBoss = GetComponent<skillBoss>();
+        //Set laserpoint a liitle forward
         
+        hp = 100;
+
 
     }
 
@@ -25,7 +35,7 @@ public class BossControl : NetworkBehaviour
     {
         //AI agent
         //Done a add damage taken by player When Player in range can damage
-        
+
         if (_Player.Count > 0)
         {
             Debug.Log("Player in range: " + _Player[0].name);
@@ -33,9 +43,10 @@ public class BossControl : NetworkBehaviour
             {
                 Debug.Log(pair.Key.name + " : " + pair.Value);
             }
-            
+
         }
         //Debug.Log($"PlayerPOS: {_Player[0].transform.position}");
+        test();
     }
 
     //Check everytimes is triggerExit
@@ -57,7 +68,7 @@ public class BossControl : NetworkBehaviour
     {
         if (player != null && _Player.Count > 0)
         {
-            if(damageTaken.ContainsKey(player))
+            if (damageTaken.ContainsKey(player))
             {
                 damageTaken[player] += damage;
             }
@@ -92,4 +103,28 @@ public class BossControl : NetworkBehaviour
     }
 
     //Next to Skill Boss Take action By keycode()
+    private void test()
+    {
+        //Can done Maybe because IsOwner not have in update()
+        if (Input.GetKeyDown(KeyCode.L))
+        {
+            skillBoss.laserSpawn();
+            animation.SetTrigger("isAttack");//Success
+            Debug.Log("Boss Attack 1");
+        }
+        /*
+        if (Input.GetKeyDown(KeyCode.Alpha2))
+        {
+            animation.SetTrigger("isAttack2");
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            animation.SetTrigger("isAttack3");
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha4))
+        {
+            animation.SetTrigger("isAttack4");
+        }
+        */
+    }
 }
