@@ -4,6 +4,7 @@ public class triggerPlayer : MonoBehaviour
 {
     BoxCollider boxCollider;
     private BossControl bossControl;
+    private findPlayer findPlayer;
     void Start()
     {
         boxCollider = GetComponent<BoxCollider>();
@@ -27,6 +28,7 @@ public class triggerPlayer : MonoBehaviour
             //CheckPlayer(boxCollider);
             Debug.Log($"Player entered the trigger zone. {player.name}, Count:");
             Debug.Log(other.transform.root.name);
+            //findPlayer.followPlayer();
 
         }
     }

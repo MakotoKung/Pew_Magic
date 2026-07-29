@@ -28,7 +28,6 @@ public class BossControl : NetworkBehaviour
         
         hp = 100;
 
-
     }
 
     private void Update()
@@ -102,6 +101,11 @@ public class BossControl : NetworkBehaviour
         }
     }
 
+    public Dictionary<Player_Move,int> getDamageTaken()
+    {
+        return damageTaken;
+    }
+
     //Next to Skill Boss Take action By keycode()
     private void test()
     {
@@ -109,7 +113,7 @@ public class BossControl : NetworkBehaviour
         if (Input.GetKeyDown(KeyCode.L))
         {
             skillBoss.laserSpawn();
-            animation.SetTrigger("isAttack");//Success
+            //animation.SetTrigger("isAttack");//Success
             Debug.Log("Boss Attack 1");
         }
         /*

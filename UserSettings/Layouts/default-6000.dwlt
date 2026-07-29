@@ -304,7 +304,7 @@ MonoBehaviour:
     x: 270
     y: 119
     width: 1260
-    height: 641
+    height: 643
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -327,7 +327,7 @@ MonoBehaviour:
       e10: 0
       e11: 1
       e12: 0
-      e13: 216
+      e13: 157
       e20: 0
       e21: 0
       e22: 1
@@ -429,7 +429,7 @@ MonoBehaviour:
       scrollPos: {x: 0, y: 0}
       m_SelectedIDs: 
       m_LastClickedID: 0
-      m_ExpandedIDs: d020feff2823feffcc23feff2254feff2a54feffce54feff3c58feffec5efeff4265feffd465feff166ffeff346ffeff5a78feff9c78feff7c83feff2a84feffa88ffeffc68ffeff0e99feff3c99feff8ca5feff88a7feff72acfeff44b3feff92bcfeff88c5feffe6c8feff2ed7feff12e8feff54ebfeff3af3feff28f4feff0afffeff1407ffffe60cffffec14ffff7617ffff5c2affff1a3affffda42ffffaa50ffff685cffffd05fffff5c62ffff2267ffff586bffffd291ffff38c4ffff3cc4ffff40c4ffff7cc4ffff80c4ffff84c4ffffa2c4ffff68cbffff6ccbffffd4cbffff20fbffffe2f300008a0e01005e10010044120100ec1201008a270100803101004a33010014350100b2350100b23a01007c3c0100463e010010400100da410100a4430100424401008247010094500100
+      m_ExpandedIDs: 5c1affff541bffff7c24ffff2825fffffe30ffff2a31ffffba31ffffde43fffff643ffffa244ffff6e4dffff8e4dffffae4dffff246bffff2c78ffff2c95ffffa2caffff46cbffff8ad5ffff9ed5ffff20fbffff3ce000000ee2000036e800000aea0000daeb00007cef00003cf1000010f30000
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -949,9 +949,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 42.222313, y: -179.71692, z: -1088.399}
+    m_Target: {x: -555.16266, y: 85.64291, z: -922.7478}
     speed: 2
-    m_Value: {x: 42.222313, y: -179.71692, z: -1088.399}
+    m_Value: {x: -555.16266, y: 85.64291, z: -922.7478}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -997,9 +997,9 @@ MonoBehaviour:
     m_GridAxis: 1
     m_gridOpacity: 0.5
   m_Rotation:
-    m_Target: {x: -0.0024135886, y: 0.99730736, z: -0.07975248, w: -0.004714959}
+    m_Target: {x: 0.0077808104, y: 0.9618988, z: 0.034903914, w: -0.27291662}
     speed: 2
-    m_Value: {x: -0.0024135886, y: 0.99730736, z: -0.07975248, w: -0.0047149584}
+    m_Value: {x: 0.00777688, y: 0.9614126, z: 0.03488627, w: -0.27277866}
   m_Size:
     m_Target: 575.9001
     speed: 2
@@ -1185,7 +1185,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Scrpts/Rogem
+    - Assets/Scenes
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -1195,16 +1195,16 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 64
   m_LastFolders:
-  - Assets/Scrpts/Rogem
+  - Assets/Scenes
   m_LastFoldersGridSize: -1
   m_LastProjectPath: C:\Users\Shifuro\Documents\UnityProject\Pew_Magic
   m_LockTracker:
     m_IsLocked: 0
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 734}
-    m_SelectedIDs: 90cc0000
-    m_LastClickedID: 52368
-    m_ExpandedIDs: 0000000054cd000056cd000058cd00005acd00005ccd00005ecd000060cd000062cd000064cd000066cd000068cd00006acd00006ccd00006ecd000070cd000072cd000074cd000076cd000078cd00007acd00007ccd00007ecd000080cd000082cd0000
+    scrollPos: {x: 0, y: 638}
+    m_SelectedIDs: accf0000
+    m_LastClickedID: 53164
+    m_ExpandedIDs: 0000000056cd000058cd00005acd00005ccd00005ecd000060cd000062cd000064cd000066cd000068cd00006acd00006ccd00006ecd000070cd000072cd000074cd000076cd000078cd00007acd00007ccd00007ecd000080cd000082cd000084cd0000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1233,7 +1233,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 
     m_LastClickedID: 0
-    m_ExpandedIDs: 0000000054cd000056cd000058cd00005acd00005ccd00005ecd000060cd000062cd000064cd000066cd000068cd00006acd00006ccd00006ecd000070cd000072cd000074cd000076cd000078cd00007acd00007ccd00007ecd000080cd000082cd0000
+    m_ExpandedIDs: 0000000056cd000058cd00005acd00005ccd00005ecd000060cd000062cd000064cd000066cd000068cd00006acd00006ccd00006ecd000070cd000072cd000074cd000076cd000078cd00007acd00007ccd00007ecd000080cd000082cd000084cd0000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1259,8 +1259,8 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
   m_ListAreaState:
-    m_SelectedInstanceIDs: b24ffeff
-    m_LastClickedInstanceID: -110670
+    m_SelectedInstanceIDs: 5ae20000
+    m_LastClickedInstanceID: 57946
     m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs: c6230000000000000061010074ee000054ef00005cef0000
     m_RenameOverlay:

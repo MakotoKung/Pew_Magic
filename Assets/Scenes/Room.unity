@@ -1722,6 +1722,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2696000339512135151, guid: 74ba63e35b45eb549a492855bc7eb6f4, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2696000339512135151, guid: 74ba63e35b45eb549a492855bc7eb6f4, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3420326788180598740, guid: 74ba63e35b45eb549a492855bc7eb6f4, type: 3}
       propertyPath: WasActiveDuringEdit
       value: 1
@@ -1755,8 +1763,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 7638772057220104950, guid: 74ba63e35b45eb549a492855bc7eb6f4, type: 3}
-      insertIndex: -1
+      insertIndex: 7
       addedObject: {fileID: 9115458483338843760}
+    - targetCorrespondingSourceObject: {fileID: 7638772057220104950, guid: 74ba63e35b45eb549a492855bc7eb6f4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9115458483338843761}
   m_SourcePrefab: {fileID: 100100000, guid: 74ba63e35b45eb549a492855bc7eb6f4, type: 3}
 --- !u!4 &1921697590504137521 stripped
 Transform:
@@ -1868,6 +1879,21 @@ MonoBehaviour:
   _networkObjectCache: {fileID: 0}
   Object:
   - {fileID: 1214137054739492917, guid: 5704d10480b9f8842868ada8bc2a976d, type: 3}
+--- !u!114 &9115458483338843761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6643696305073765701}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 506e46c90d8dc494d971fbcf36024154, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 9115458483338843759}
+  _networkObjectCache: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
