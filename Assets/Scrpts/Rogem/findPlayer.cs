@@ -32,7 +32,7 @@ public class findPlayer : NetworkBehaviour
         transform.position = Vector3.MoveTowards(
             transform.position,
             Target.transform.position,
-            4.5f * Time.deltaTime);
+            3.8f * Time.deltaTime);
     }
 
     

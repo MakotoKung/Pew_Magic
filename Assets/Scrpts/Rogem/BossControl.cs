@@ -50,7 +50,7 @@ public class BossControl : NetworkBehaviour
                 {
                     case "Laser":
                         skillBoss.laserSpawn();
-                        action = true;
+                        
                         break;
                     case "Meteor":
                         break;
@@ -129,6 +129,14 @@ public class BossControl : NetworkBehaviour
     public void setState(string newState)
     {
         state = newState;
+    }
+    public void setAction(bool newAction)
+    {
+        action = newAction;
+    }
+    public bool getAction()
+    {
+        return action;
     }
 
     public int  getHp()

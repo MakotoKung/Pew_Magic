@@ -34,16 +34,19 @@ public class skillBoss : NetworkBehaviour
             {
                 skillCooldown[cooldown] -= Time.deltaTime;
             }
+            
         }
 
         if (spin && spinTime >0)
         {
-            transform.rotation = Quaternion.Euler(0f, transform.rotation.eulerAngles.y + 10f * Time.deltaTime, 0f);
+            transform.rotation = Quaternion.Euler(0f, transform.rotation.eulerAngles.y + 12.5f * Time.deltaTime, 0f);
             spinTime -= Time.deltaTime;
+            
             if (spinTime <= 0)
             {
                 spin = false;
                 spinTime = 10f;
+                bossControl.setAction(false);
             }
         }
     }
@@ -91,8 +94,7 @@ public class skillBoss : NetworkBehaviour
 
         skillCooldown[0] = skill1;
         spin = true;
-
-
+        bossControl.setAction(true);
 
 
     }
@@ -100,7 +102,7 @@ public class skillBoss : NetworkBehaviour
     {
 
     }
-    private void magicCircleSpawn()//skill 3
+    private void meteorSpawn()//skill 3
     {
 
     }

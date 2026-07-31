@@ -20,11 +20,16 @@ public class stateControl : NetworkBehaviour
     {
         if (!IsServer) return;
         //Debug.Log("stateControl.cs Player in range: " + _Player.Count);
+        if (bossControl.getAction() == false)
+        {
+            
+            calDistance();
+        }
         berSerkMode();
-        calDistance();
-        
-    }
 
+
+    }
+    //When this is run once times can't run again
     void calDistance()
     {
         if (_Player == null) return;
