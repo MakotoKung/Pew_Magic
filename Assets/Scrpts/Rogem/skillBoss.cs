@@ -8,11 +8,45 @@ public class skillBoss : NetworkBehaviour
     //1.laser,,3.MetorRain,4.Fireball follow player
     public List<GameObject> Object; //#0 = Laser
     private BossControl bossControl;
-    private void Awake() {
+    private float[] skillCooldown = new float[4];
+    float skill1 = 20f;
+    float skill2 = 35f;
+    float skill3 = 20f;
+    bool spin = false;
+    float spinTime = 10f;
+
+    private void Awake()
+    {
         bossControl = GetComponent<BossControl>();
+
+        skillCooldown[0] = skill1;
+        skillCooldown[1] = skill2;
+        skillCooldown[2] = skill3;
+        skillCooldown[0] = 0f;
     }
 
-     private void Update() { }
+    private void Update()
+    {
+        if (!IsServer) return;
+        for (int cooldown = 0; cooldown < 4; cooldown++)
+        {
+            if (skillCooldown[cooldown] > 0f)
+            {
+                skillCooldown[cooldown] -= Time.deltaTime;
+            }
+        }
+
+        if (spin && spinTime >0)
+        {
+            transform.rotation = Quaternion.Euler(0f, transform.rotation.eulerAngles.y + 10f * Time.deltaTime, 0f);
+            spinTime -= Time.deltaTime;
+            if (spinTime <= 0)
+            {
+                spin = false;
+                spinTime = 10f;
+            }
+        }
+    }
 
     //Skill 1,2,3,4
     /*
@@ -29,8 +63,10 @@ public class skillBoss : NetworkBehaviour
         //Add cooldown for skill 
         //How to spawn 
         //#1
-        GameObject obj = Instantiate(Object[0], bossControl.laserPoint[0].position, bossControl.laserPoint[0].rotation );
-        obj.transform.position = new Vector3(0f,-1.2f, 0f);
+        if (skillCooldown[0] > 0f) return;
+        
+        GameObject obj = Instantiate(Object[0], bossControl.laserPoint[0].position, bossControl.laserPoint[0].rotation);
+        obj.transform.position = new Vector3(0f, -1.2f, 0f);
         obj.transform.rotation = Quaternion.Euler(180f, 0f, 0f);
         obj.transform.SetParent(bossControl.laserPoint[0], false); //Suscess
         //#2
@@ -52,7 +88,11 @@ public class skillBoss : NetworkBehaviour
         ServerManager.Spawn(obj2);
         ServerManager.Spawn(obj3);
         ServerManager.Spawn(obj4);
-        
+
+        skillCooldown[0] = skill1;
+        spin = true;
+
+
 
 
     }

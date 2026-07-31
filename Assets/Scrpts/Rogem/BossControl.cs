@@ -60,7 +60,7 @@ public class BossControl : NetworkBehaviour
             }
             
 
-        }s
+        }
         test();
     }
 

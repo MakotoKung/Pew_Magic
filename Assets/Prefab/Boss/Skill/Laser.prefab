@@ -4856,7 +4856,10 @@ MonoBehaviour:
   <ComponentIndex>k__BackingField: 0
   <PredictedSpawn>k__BackingField: {fileID: 0}
   <PredictedOwner>k__BackingField: {fileID: 0}
-  NetworkBehaviours: []
+  NetworkBehaviours:
+  - {fileID: 6158646913551887825}
+  - {fileID: 7780904219351678113}
+  - {fileID: 479141551545872009}
   InitializedParentNetworkBehaviour: {fileID: 0}
   InitializedNestedNetworkObjects: []
   RuntimeParentNetworkBehaviour: {fileID: 0}
@@ -4881,15 +4884,15 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 65535
+  <PrefabId>k__BackingField: 24
   <SpawnableCollectionId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 9358297974663808606
   <SceneId>k__BackingField: 0
   SerializedTransformProperties:
-    Position: {x: 0, y: 0, z: 0}
-    Rotation: {x: 0, y: 0, z: 0, w: 0}
-    Scale: {x: 0, y: 0, z: 0}
-    IsValid: 0
+    Position: {x: 47.45, y: 3.52, z: 39.73}
+    Rotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+    Scale: {x: 1, y: 1, z: 4}
+    IsValid: 1
 --- !u!114 &6158646913551887825
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4902,10 +4905,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d828b5be8be100e449bad66f580fab57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 255
+  _componentIndexCache: 0
   _addedNetworkObject: {fileID: 3812405786527457236}
-  _networkObjectCache: {fileID: 0}
-  lifeTime: 60
+  _networkObjectCache: {fileID: 3812405786527457236}
+  lifeTime: 10
 --- !u!114 &7780904219351678113
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4918,9 +4921,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2836e36774ca1c4bbbee976e17b649c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 255
+  _componentIndexCache: 1
   _addedNetworkObject: {fileID: 3812405786527457236}
-  _networkObjectCache: {fileID: 0}
+  _networkObjectCache: {fileID: 3812405786527457236}
   _componentConfiguration: 0
   _synchronizeParent: 1
   _packing:
@@ -9796,9 +9799,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37d6493c94dc96b4886dd9317360b15a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 255
+  _componentIndexCache: 2
   _addedNetworkObject: {fileID: 3812405786527457236}
-  _networkObjectCache: {fileID: 0}
+  _networkObjectCache: {fileID: 3812405786527457236}
   damage: 10
 --- !u!136 &6148355477939419114
 CapsuleCollider:
