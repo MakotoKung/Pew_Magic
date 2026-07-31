@@ -16,7 +16,8 @@ public class BossControl : NetworkBehaviour
      3.LeftSide +x
      4.RightSide -x*/
     private Animator animation;
-    public bool actionState;
+    private string state; //Lase,Meteor, Healing, Berserk
+    private bool action;
     private int hp;
 
     private void Start()
@@ -25,7 +26,7 @@ public class BossControl : NetworkBehaviour
         nob = GetComponent<NetworkObject>();
         skillBoss = GetComponent<skillBoss>();
         //Set laserpoint a liitle forward
-        
+        action = false;
         hp = 100;
 
     }
@@ -34,7 +35,7 @@ public class BossControl : NetworkBehaviour
     {
         //AI agent
         //Done a add damage taken by player When Player in range can damage
-
+        if (!IsServer) return;
         if (_Player.Count > 0)
         {
             Debug.Log("Player in range: " + _Player[0].name);
@@ -42,9 +43,24 @@ public class BossControl : NetworkBehaviour
             {
                 Debug.Log(pair.Key.name + " : " + pair.Value);
             }
+            //a little bug runtime over
+            if (!action) 
+            {
+                switch (state )
+                {
+                    case "Laser":
+                        skillBoss.laserSpawn();
+                        action = true;
+                        break;
+                    case "Meteor":
+                        break;
+                    case "Healing":
+                        break;
+                }
+            }
+            
 
-        }
-        //Debug.Log($"PlayerPOS: {_Player[0].transform.position}");
+        }s
         test();
     }
 
@@ -106,6 +122,19 @@ public class BossControl : NetworkBehaviour
         return damageTaken;
     }
 
+    public List<Player_Move> getPlayerList()
+    {
+        return _Player;
+    }
+    public void setState(string newState)
+    {
+        state = newState;
+    }
+
+    public int  getHp()
+    {
+        return hp;
+    }
     //Next to Skill Boss Take action By keycode()
     private void test()
     {
@@ -116,19 +145,5 @@ public class BossControl : NetworkBehaviour
             //animation.SetTrigger("isAttack");//Success
             Debug.Log("Boss Attack 1");
         }
-        /*
-        if (Input.GetKeyDown(KeyCode.Alpha2))
-        {
-            animation.SetTrigger("isAttack2");
-        }
-        if (Input.GetKeyDown(KeyCode.Alpha3))
-        {
-            animation.SetTrigger("isAttack3");
-        }
-        if (Input.GetKeyDown(KeyCode.Alpha4))
-        {
-            animation.SetTrigger("isAttack4");
-        }
-        */
     }
 }

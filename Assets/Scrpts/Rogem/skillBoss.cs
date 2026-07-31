@@ -26,6 +26,7 @@ public class skillBoss : NetworkBehaviour
     */
     public void laserSpawn()//Skill 1
     {
+        //Add cooldown for skill 
         //How to spawn 
         //#1
         GameObject obj = Instantiate(Object[0], bossControl.laserPoint[0].position, bossControl.laserPoint[0].rotation );

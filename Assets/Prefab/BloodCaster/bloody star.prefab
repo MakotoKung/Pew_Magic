@@ -103,11 +103,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2836e36774ca1c4bbbee976e17b649c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 255
+  _componentIndexCache: 0
   _addedNetworkObject: {fileID: -6704851588953411910}
-  _networkObjectCache: {fileID: 0}
+  _networkObjectCache: {fileID: -6704851588953411910}
   _componentConfiguration: 0
-  _synchronizeParent: 0
+  _synchronizeParent: 1
   _packing:
     Position: 1
     Rotation: 1
@@ -116,7 +116,7 @@ MonoBehaviour:
   _extrapolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  _clientAuthoritative: 1
+  _clientAuthoritative: 0
   _sendToOwner: 1
   _interval: 1
   _synchronizePosition: 1
@@ -152,7 +152,9 @@ MonoBehaviour:
   <ComponentIndex>k__BackingField: 0
   <PredictedSpawn>k__BackingField: {fileID: 0}
   <PredictedOwner>k__BackingField: {fileID: 0}
-  NetworkBehaviours: []
+  NetworkBehaviours:
+  - {fileID: 884852327422464326}
+  - {fileID: 6500127604450302567}
   InitializedParentNetworkBehaviour: {fileID: 0}
   InitializedNestedNetworkObjects: []
   RuntimeParentNetworkBehaviour: {fileID: 0}
@@ -177,15 +179,15 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 65535
+  <PrefabId>k__BackingField: 25
   <SpawnableCollectionId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 10036721234540406435
   <SceneId>k__BackingField: 0
   SerializedTransformProperties:
-    Position: {x: 0, y: 0, z: 0}
-    Rotation: {x: 0, y: 0, z: 0, w: 0}
-    Scale: {x: 0, y: 0, z: 0}
-    IsValid: 0
+    Position: {x: 2.14, y: 2.3821, z: -5.964}
+    Rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+    Scale: {x: 50, y: 50, z: 50}
+    IsValid: 1
 --- !u!114 &6500127604450302567
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -198,8 +200,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a669157d427a7f458658c12a1357496, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 255
+  _componentIndexCache: 1
   _addedNetworkObject: {fileID: -6704851588953411910}
-  _networkObjectCache: {fileID: 0}
+  _networkObjectCache: {fileID: -6704851588953411910}
   position: {x: 0, y: 0, z: 0}
   isSet: 0

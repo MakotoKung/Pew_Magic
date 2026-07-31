@@ -19,7 +19,7 @@ public class findPlayer : NetworkBehaviour
         findByDamage();
 
     }
-
+    //Don't forget This func go player with Damage only 
     private void findByDamage()
     {
         Debug.Log($"followPlayer called:");
@@ -28,10 +28,12 @@ public class findPlayer : NetworkBehaviour
         var maxDamagePlayer = dict.OrderByDescending(x => x.Value).FirstOrDefault().Key;
         Target = maxDamagePlayer;
         Debug.Log($"HighDamge : {dict.Values.Max()}");
-        
+        //Move Toward to player with max damage
         transform.position = Vector3.MoveTowards(
             transform.position,
             Target.transform.position,
             4.5f * Time.deltaTime);
     }
+
+    
 }
