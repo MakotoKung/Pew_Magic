@@ -3,6 +3,7 @@ using FishNet.Object;
 
 public class DropMeteor : NetworkBehaviour
 {
+    
     public float speed = 10f;
     public int damage;
 

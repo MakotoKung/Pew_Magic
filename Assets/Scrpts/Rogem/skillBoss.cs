@@ -8,6 +8,7 @@ public class skillBoss : NetworkBehaviour
     //This script is Spawn skill bosss only not control skill How to skill has move
     //1.laser,,3.MetorRain,4.Fireball follow player
     public List<GameObject> Object; //#0 = Laser
+    public List<GameObject> Effect;
     private BossControl bossControl;
     private float[] skillCooldown = new float[4];
     float skill1 = 20f;
@@ -108,7 +109,7 @@ public class skillBoss : NetworkBehaviour
     {
         if (skillCooldown[1] > 0f) return;
         int spawnCount = 16;
-        float radius = 20f;
+        float radius = 25f;
         int randomSeed = Random.Range(1, 5000);
 
 
@@ -126,7 +127,8 @@ public class skillBoss : NetworkBehaviour
             GameObject obj = Instantiate(Object[1], spawnPos, Quaternion.identity);
             ServerManager.Spawn(obj);
         }
-
+        GameObject effect = Instantiate(Effect[0], transform.position + new Vector3(0f, 45, 0f), Quaternion.identity);
+        ServerManager.Spawn(effect);
         skillCooldown[1] = skill2;
     }
     

@@ -224,6 +224,7 @@ MonoBehaviour:
   _componentIndexCache: 1
   _addedNetworkObject: {fileID: 3775401972209732285}
   _networkObjectCache: {fileID: 3775401972209732285}
+  Effect: {fileID: 2422762851467294111, guid: c81197ef976fcf648be498e432bb55f2, type: 3}
   speed: 10
   damage: 5
 --- !u!54 &4535797844094398851
