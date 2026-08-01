@@ -43,19 +43,22 @@ public class BossControl : NetworkBehaviour
             {
                 Debug.Log(pair.Key.name + " : " + pair.Value);
             }
-            //a little bug runtime over
+            //Flow of skill boss stateControl -> BossControl -> skillBoss
             if (!action) 
             {
                 switch (state )
                 {
                     case "Laser":
                         skillBoss.laserSpawn();
+                        setState(null);
                         break;
                     case "Meteor":
                         skillBoss.meteorSpawn();
-                        setAction(true);
+                        setState(null);
                         break;
                     case "Healing":
+                        break;
+                    default:
                         break;
                 }
             }
@@ -63,21 +66,6 @@ public class BossControl : NetworkBehaviour
 
         }
         test();
-    }
-
-    //Check everytimes is triggerExit
-    public void CheckPlayer(BoxCollider box)
-    {
-        if (_Player.Count <= 0)
-        {
-
-            animation.SetTrigger("idle");
-
-        }
-        else
-        {
-            //animation.SetTrigger("isAttack");
-        }
     }
 
     public void applyDamagePlayer(Player_Move player, int damage)

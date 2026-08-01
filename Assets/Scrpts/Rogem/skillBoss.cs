@@ -11,7 +11,7 @@ public class skillBoss : NetworkBehaviour
     private BossControl bossControl;
     private float[] skillCooldown = new float[4];
     float skill1 = 20f;
-    float skill2 = 35f;
+    float skill2 = 5f;
     float skill3 = 20f;
     bool spin = false;
     float spinTime = 10f;
@@ -40,7 +40,7 @@ public class skillBoss : NetworkBehaviour
 
         if (spin && spinTime > 0)
         {
-            transform.rotation = Quaternion.Euler(0f, transform.rotation.eulerAngles.y + 12.5f * Time.deltaTime, 0f);
+            transform.rotation = Quaternion.Euler(0f, transform.rotation.eulerAngles.y + 15f * Time.deltaTime, 0f);
             spinTime -= Time.deltaTime;
 
             if (spinTime <= 0)
@@ -50,6 +50,7 @@ public class skillBoss : NetworkBehaviour
                 bossControl.setAction(false);
             }
         }
+        
     }
 
     //Skill 1,2,3,4
@@ -105,9 +106,10 @@ public class skillBoss : NetworkBehaviour
     }
     public void meteorSpawn()//skill 3
     {
+        if(skillCooldown[1] > 0f) return;
         int spawnCount = 15;
         float radius = 20f;
-        int randomSeed = 112415;
+        int randomSeed = Random.Range(1,3000);
 
 
         Random.InitState(randomSeed); // ตั้งค่า seed
@@ -126,7 +128,8 @@ public class skillBoss : NetworkBehaviour
 
             //ToGround.cs have in meteor prefab, it will move to ground when spawn//
         }
-        bossControl.setAction(false);
+        
+        skillCooldown[1] = skill2;
     }
     private void hommingSpawn(Transform target)//Skill 4
     {
