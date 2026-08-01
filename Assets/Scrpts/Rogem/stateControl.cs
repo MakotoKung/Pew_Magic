@@ -7,11 +7,13 @@ using FishNet.Object;
 public class stateControl : NetworkBehaviour
 {
     private BossControl bossControl;
+    private skillBoss skillBoss;
     private List<Player_Move> _Player = new List<Player_Move>();
 
     void Start()
     {
         bossControl = GetComponent<BossControl>();
+        skillBoss = GetComponent<skillBoss>();
         _Player = bossControl.getPlayerList();
     }
 
@@ -23,7 +25,8 @@ public class stateControl : NetworkBehaviour
         if (bossControl.getAction() == false)
         {
             
-            calDistance();
+            calDistance(); //First laser cooldown =0 so call Meteor is phase 2
+            callMeteor();
         }
         berSerkMode();
 
@@ -45,8 +48,27 @@ public class stateControl : NetworkBehaviour
 
         }
     }
+    void callMeteor()
+    {
+        if (bossControl == null || _Player == null) return;
+        
+        float laserCooldown = skillBoss.getSkillCooldown(0);
+        if(laserCooldown > 0)
+        {
+            foreach(var p in _Player)
+            {
+                float distance = Vector3.Distance(transform.position, p.transform.position);
+                if (distance > 30)
+                {
+                    bossControl.setState("Meteor");
+                    
+                }
 
-    void berSerkMode()
+            }
+        }
+
+    }
+        void berSerkMode()
     {
         if(bossControl == null) return;
         if ((bossControl.getHp() / 100) <= 0.4f)

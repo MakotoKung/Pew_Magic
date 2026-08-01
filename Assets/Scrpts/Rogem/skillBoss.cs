@@ -1,5 +1,6 @@
-using UnityEngine;
+﻿using UnityEngine;
 using FishNet.Object;
+using FishNet.Connection;
 using System.Collections.Generic;
 
 public class skillBoss : NetworkBehaviour
@@ -34,14 +35,14 @@ public class skillBoss : NetworkBehaviour
             {
                 skillCooldown[cooldown] -= Time.deltaTime;
             }
-            
+
         }
 
-        if (spin && spinTime >0)
+        if (spin && spinTime > 0)
         {
             transform.rotation = Quaternion.Euler(0f, transform.rotation.eulerAngles.y + 12.5f * Time.deltaTime, 0f);
             spinTime -= Time.deltaTime;
-            
+
             if (spinTime <= 0)
             {
                 spin = false;
@@ -61,13 +62,17 @@ public class skillBoss : NetworkBehaviour
      Send transform position of player then Fireball move to player position because transform can update every frame;
      Call this send referecne ;
     */
+    public float getSkillCooldown(int index)//index is skill number 0,1,2,3
+    {
+        return skillCooldown[index];
+    }
     public void laserSpawn()//Skill 1
     {
         //Add cooldown for skill 
         //How to spawn 
         //#1
         if (skillCooldown[0] > 0f) return;
-        
+
         GameObject obj = Instantiate(Object[0], bossControl.laserPoint[0].position, bossControl.laserPoint[0].rotation);
         obj.transform.position = new Vector3(0f, -1.2f, 0f);
         obj.transform.rotation = Quaternion.Euler(180f, 0f, 0f);
@@ -98,13 +103,30 @@ public class skillBoss : NetworkBehaviour
 
 
     }
-    private void healingSpawn()//Skill 2
+    public void meteorSpawn()//skill 3
     {
+        int spawnCount = 15;
+        float radius = 20f;
+        int randomSeed = 112415;
 
-    }
-    private void meteorSpawn()//skill 3
-    {
 
+        Random.InitState(randomSeed); // ตั้งค่า seed
+        var playerList = bossControl.getPlayerList();
+        if (playerList == null) return;
+        for (int i = 0; i < spawnCount; i++)
+        {
+            // สุ่มตำแหน่งในวงกลม (บนพื้นราบ)
+            Vector2 randomCircle = Random.insideUnitCircle * radius;
+            int randomIndex = Random.Range(0, playerList.Count);
+            Vector3 spawnPos = playerList[randomIndex].transform.position + new Vector3(randomCircle.x, 45, randomCircle.y);
+
+
+            GameObject obj = Instantiate(Object[1], spawnPos, Quaternion.identity);
+            ServerManager.Spawn(obj);
+
+            //ToGround.cs have in meteor prefab, it will move to ground when spawn//
+        }
+        bossControl.setAction(false);
     }
     private void hommingSpawn(Transform target)//Skill 4
     {

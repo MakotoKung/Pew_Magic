@@ -50,9 +50,10 @@ public class BossControl : NetworkBehaviour
                 {
                     case "Laser":
                         skillBoss.laserSpawn();
-                        
                         break;
                     case "Meteor":
+                        skillBoss.meteorSpawn();
+                        setAction(true);
                         break;
                     case "Healing":
                         break;
@@ -149,9 +150,9 @@ public class BossControl : NetworkBehaviour
         //Can done Maybe because IsOwner not have in update()
         if (Input.GetKeyDown(KeyCode.L))
         {
-            skillBoss.laserSpawn();
+            skillBoss.meteorSpawn();
             //animation.SetTrigger("isAttack");//Success
-            Debug.Log("Boss Attack 1");
+            Debug.Log("Boss Attack 2");
         }
     }
 }
