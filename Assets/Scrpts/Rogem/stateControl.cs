@@ -24,11 +24,16 @@ public class stateControl : NetworkBehaviour
         //Debug.Log("stateControl.cs Player in range: " + _Player.Count);
         if (bossControl.getAction() == false)
         {
-            
+            callHomming();
             calDistance(); //First laser cooldown =0 so call Meteor is phase 2
             callMeteor();
+
         }
-        berSerkMode();
+        else
+        {
+            berSerkMode();
+
+        }
 
 
     }
@@ -38,9 +43,9 @@ public class stateControl : NetworkBehaviour
         if (_Player == null) return;
         foreach (var p in _Player)
         {
-            float distance  = Vector3.Distance(transform.position, p.transform.position);
+            float distance = Vector3.Distance(transform.position, p.transform.position);
             //Debug.Log($"POS: {distance}");
-            if(distance < 25)
+            if (distance < 25)
             {
                 bossControl.setState("Laser");
             }
@@ -51,31 +56,53 @@ public class stateControl : NetworkBehaviour
     void callMeteor()
     {
         if (bossControl == null || _Player == null) return;
-        
+
         float laserCooldown = skillBoss.getSkillCooldown(0);
-        if(laserCooldown > 0)
+        if (laserCooldown > 0)
         {
-            foreach(var p in _Player)
+            foreach (var p in _Player)
             {
                 float distance = Vector3.Distance(transform.position, p.transform.position);
                 if (distance > 30)
                 {
                     bossControl.setState("Meteor");
-                    
                 }
-
             }
         }
 
     }
-        void berSerkMode()
+    void callHomming()
     {
-        if(bossControl == null) return;
+        if (bossControl == null || _Player == null) return;
+        if ((bossControl.getHp() / 100) <= 0.8)
+        { 
+            if (_Player.Count == 1 && Vector3.Distance(transform.position, _Player[0].transform.position) > 35)
+            {
+                bossControl.setState("Homing");
+            }
+            else
+            {
+                for (int i = 0; i < _Player.Count; i++)
+                {
+                    float distance = Vector3.Distance(_Player[i].transform.position, _Player[i + 1].transform.position);
+                    if (distance < 15 || distance > 30)
+                    {
+                        bossControl.setState("Homing");
+                    }
+                }
+            }
+
+        }
+        
+    }
+    void berSerkMode()
+    {
+        if (bossControl == null) return;
         if ((bossControl.getHp() / 100) <= 0.4f)
         {
             bossControl.setState("Berserk");
         }
-        
+
 
     }
 }

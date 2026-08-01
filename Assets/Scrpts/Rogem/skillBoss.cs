@@ -12,7 +12,7 @@ public class skillBoss : NetworkBehaviour
     private float[] skillCooldown = new float[4];
     float skill1 = 20f;
     float skill2 = 5f;
-    float skill3 = 0f;
+    float skill3 = 5f;
     bool spin = false;
     float spinTime = 10f;
 
@@ -49,7 +49,7 @@ public class skillBoss : NetworkBehaviour
                 bossControl.setAction(false);
             }
         }
-
+        Debug.Log($"homing Skill {skillCooldown[2]} ");
     }
 
     //Skill 1,2,3,4
@@ -107,9 +107,9 @@ public class skillBoss : NetworkBehaviour
     public void meteorSpawn()//skill 3
     {
         if (skillCooldown[1] > 0f) return;
-        int spawnCount = 15;
+        int spawnCount = 16;
         float radius = 20f;
-        int randomSeed = Random.Range(1, 3000);
+        int randomSeed = Random.Range(1, 5000);
 
 
         Random.InitState(randomSeed); // ตั้งค่า seed
@@ -125,46 +125,13 @@ public class skillBoss : NetworkBehaviour
 
             GameObject obj = Instantiate(Object[1], spawnPos, Quaternion.identity);
             ServerManager.Spawn(obj);
-
-
         }
 
         skillCooldown[1] = skill2;
     }
-    /*
-    public void hommingSpawn()//Skill 4
-    {
-        //Use List of player to get target position and send to fireball
-        //By _Player[].transform.position this is pos of player reference(realtime pos) -> On obj prefab
-        var _Player = bossControl.getPlayerList();
-        List<int> randomPlayer = new List<int>();
-        if (skillCooldown[2] > 0f) return;
-        if (_Player == null || _Player.Count == 0) return;
-        int randomIndex = Random.Range(0, _Player.Count); //Random index for target player
-        if (_Player.Count >= 4) randomIndex = 4;
-        Vector3 spawnPos = bossControl.laserPoint[0].position + new Vector3(2f, 0f, 5f);
-        //Random Player lockon ;
-        while (randomPlayer.Count < randomIndex)
-        {
-            int rand = Random.Range(0, _Player.Count);
-            if (!randomPlayer.Contains(rand))
-            {
-                randomPlayer.Add(rand);
-            }
-        }
-        for (int i = 0; i < randomIndex; i++)
-        {
-            GameObject obj = Instantiate(Object[2], spawnPos, Quaternion.identity);
-            homming hommingScript = obj.GetComponent<homming>();
-            hommingScript.setTarget(_Player[randomPlayer[i]].transform.position);
-            ServerManager.Spawn(obj);
-        }
-    }
-    */
-     public void testSpawn()
+    
+     public void hommingSpawn()
      {
-
-
         var _Player = bossControl.getPlayerList();
         if (skillCooldown[2] > 0f) return;
         if (_Player == null || _Player.Count == 0) return;
@@ -204,5 +171,6 @@ public class skillBoss : NetworkBehaviour
             }
         }
         skillCooldown[2] = skill3;
+        //bossControl.setAction(true);
     }
 }

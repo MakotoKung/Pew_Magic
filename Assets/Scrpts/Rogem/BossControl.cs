@@ -46,7 +46,8 @@ public class BossControl : NetworkBehaviour
             //Flow of skill boss stateControl -> BossControl -> skillBoss
             if (!action) 
             {
-                switch (state )
+                Debug.Log($"state: {state}");
+                switch (state)
                 {
                     case "Laser":
                         skillBoss.laserSpawn();
@@ -56,7 +57,9 @@ public class BossControl : NetworkBehaviour
                         skillBoss.meteorSpawn();
                         setState(null);
                         break;
-                    case "Healing":
+                    case "Homing":
+                        skillBoss.hommingSpawn();
+
                         break;
                     default:
                         break;
@@ -138,7 +141,7 @@ public class BossControl : NetworkBehaviour
         //Can done Maybe because IsOwner not have in update()
         if (Input.GetKeyDown(KeyCode.L))
         {
-            skillBoss.testSpawn();
+            skillBoss.hommingSpawn();
             //animation.SetTrigger("isAttack");//Success
             Debug.Log("Boss Attack 2");
         }

@@ -14615,7 +14615,7 @@ MonoBehaviour:
   _componentIndexCache: 255
   _addedNetworkObject: {fileID: 5018628261987797237}
   _networkObjectCache: {fileID: 0}
-  damage: 30
+  damage: 40
 --- !u!114 &2961070019902829560
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14631,5 +14631,5 @@ MonoBehaviour:
   _componentIndexCache: 255
   _addedNetworkObject: {fileID: 5018628261987797237}
   _networkObjectCache: {fileID: 0}
-  lifetime: 10
-  Speed: 8
+  lifetime: 11
+  Speed: 8.5

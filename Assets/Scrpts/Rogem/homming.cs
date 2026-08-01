@@ -22,7 +22,7 @@ public class homming : NetworkBehaviour
         else
         {
             NetworkObject.Despawn();
-            //Debug.Log("homming.cs Update called"+target);
+            Debug.Log("homming.cs Update called"+target);
         }
     }
     public void setTarget(Player_Move newTarget)
