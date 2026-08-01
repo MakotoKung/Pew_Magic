@@ -12,7 +12,7 @@ public class skillBoss : NetworkBehaviour
     private float[] skillCooldown = new float[4];
     float skill1 = 20f;
     float skill2 = 5f;
-    float skill3 = 20f;
+    float skill3 = 0f;
     bool spin = false;
     float spinTime = 10f;
 
@@ -42,7 +42,6 @@ public class skillBoss : NetworkBehaviour
         {
             transform.rotation = Quaternion.Euler(0f, transform.rotation.eulerAngles.y + 15f * Time.deltaTime, 0f);
             spinTime -= Time.deltaTime;
-
             if (spinTime <= 0)
             {
                 spin = false;
@@ -50,7 +49,7 @@ public class skillBoss : NetworkBehaviour
                 bossControl.setAction(false);
             }
         }
-        
+
     }
 
     //Skill 1,2,3,4
@@ -67,6 +66,7 @@ public class skillBoss : NetworkBehaviour
     {
         return skillCooldown[index];
     }
+
     public void laserSpawn()//Skill 1
     {
         //Add cooldown for skill 
@@ -106,10 +106,10 @@ public class skillBoss : NetworkBehaviour
     }
     public void meteorSpawn()//skill 3
     {
-        if(skillCooldown[1] > 0f) return;
+        if (skillCooldown[1] > 0f) return;
         int spawnCount = 15;
         float radius = 20f;
-        int randomSeed = Random.Range(1,3000);
+        int randomSeed = Random.Range(1, 3000);
 
 
         Random.InitState(randomSeed); // ตั้งค่า seed
@@ -126,14 +126,83 @@ public class skillBoss : NetworkBehaviour
             GameObject obj = Instantiate(Object[1], spawnPos, Quaternion.identity);
             ServerManager.Spawn(obj);
 
-            //ToGround.cs have in meteor prefab, it will move to ground when spawn//
+
         }
-        
+
         skillCooldown[1] = skill2;
     }
-    private void hommingSpawn(Transform target)//Skill 4
+    /*
+    public void hommingSpawn()//Skill 4
     {
         //Use List of player to get target position and send to fireball
-        //By _Player[].transform.position this is pos of player reference(realtime pos)
+        //By _Player[].transform.position this is pos of player reference(realtime pos) -> On obj prefab
+        var _Player = bossControl.getPlayerList();
+        List<int> randomPlayer = new List<int>();
+        if (skillCooldown[2] > 0f) return;
+        if (_Player == null || _Player.Count == 0) return;
+        int randomIndex = Random.Range(0, _Player.Count); //Random index for target player
+        if (_Player.Count >= 4) randomIndex = 4;
+        Vector3 spawnPos = bossControl.laserPoint[0].position + new Vector3(2f, 0f, 5f);
+        //Random Player lockon ;
+        while (randomPlayer.Count < randomIndex)
+        {
+            int rand = Random.Range(0, _Player.Count);
+            if (!randomPlayer.Contains(rand))
+            {
+                randomPlayer.Add(rand);
+            }
+        }
+        for (int i = 0; i < randomIndex; i++)
+        {
+            GameObject obj = Instantiate(Object[2], spawnPos, Quaternion.identity);
+            homming hommingScript = obj.GetComponent<homming>();
+            hommingScript.setTarget(_Player[randomPlayer[i]].transform.position);
+            ServerManager.Spawn(obj);
+        }
+    }
+    */
+     public void testSpawn()
+     {
+
+
+        var _Player = bossControl.getPlayerList();
+        if (skillCooldown[2] > 0f) return;
+        if (_Player == null || _Player.Count == 0) return;
+
+        int maxSpawn = Mathf.Min(_Player.Count, 4); // จำกัดจำนวนสูงสุดที่ spawn ได้ (หรือปรับตามต้องการ)
+        int randomIndex = (_Player.Count == 1) ? 1 : Random.Range(1, maxSpawn + 1); // ถ้ามีคนเดียวให้เป็น 1, ถ้ามากกว่าสุ่ม 1 ถึง maxSpawn
+
+        List<int> randomPlayer = new List<int>();
+        Vector3 spawnPos = bossControl.laserPoint[0].position + new Vector3(2f, 0f, 5f);
+
+        // ถ้ามีผู้เล่นคนเดียว
+        if (_Player.Count == 1)
+        {
+            GameObject obj = Instantiate(Object[2], spawnPos, Quaternion.identity);
+            homming hommingScript = obj.GetComponent<homming>();
+            hommingScript.setTarget(_Player[0]);
+            ServerManager.Spawn(obj);
+        }
+        else
+        {
+            // สุ่ม index ไม่ซ้ำ
+            while (randomPlayer.Count < randomIndex)
+            {
+                int rand = Random.Range(0, _Player.Count);
+                if (!randomPlayer.Contains(rand))
+                {
+                    randomPlayer.Add(rand);
+                }
+            }
+            // Spawn และ lock เป้าแต่ละคน
+            for (int i = 0; i < randomPlayer.Count; i++)
+            {
+                GameObject obj = Instantiate(Object[2], spawnPos, Quaternion.identity);
+                homming hommingScript = obj.GetComponent<homming>();
+                hommingScript.setTarget(_Player[randomPlayer[i]]);
+                ServerManager.Spawn(obj);
+            }
+        }
+        skillCooldown[2] = skill3;
     }
 }

@@ -39,7 +39,7 @@ public class stateControl : NetworkBehaviour
         foreach (var p in _Player)
         {
             float distance  = Vector3.Distance(transform.position, p.transform.position);
-            Debug.Log($"POS: {distance}");
+            //Debug.Log($"POS: {distance}");
             if(distance < 25)
             {
                 bossControl.setState("Laser");

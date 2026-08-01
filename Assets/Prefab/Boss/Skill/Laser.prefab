@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 7644641517622238938}
   - component: {fileID: 3537630781661462101}
   - component: {fileID: 3812405786527457236}
-  - component: {fileID: 6158646913551887825}
   - component: {fileID: 7780904219351678113}
+  - component: {fileID: 6158646913551887825}
   m_Layer: 0
   m_Name: Laser
   m_TagString: Untagged
@@ -4884,7 +4884,7 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 24
+  <PrefabId>k__BackingField: 25
   <SpawnableCollectionId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 9358297974663808606
   <SceneId>k__BackingField: 0
@@ -4893,22 +4893,6 @@ MonoBehaviour:
     Rotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
     Scale: {x: 1, y: 1, z: 4}
     IsValid: 1
---- !u!114 &6158646913551887825
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1214137054739492917}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d828b5be8be100e449bad66f580fab57, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _componentIndexCache: 0
-  _addedNetworkObject: {fileID: 3812405786527457236}
-  _networkObjectCache: {fileID: 3812405786527457236}
-  lifeTime: 10
 --- !u!114 &7780904219351678113
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4931,12 +4915,12 @@ MonoBehaviour:
     Rotation: 1
     Scale: 0
   _interpolation: 2
-  _extrapolation: 2
+  _extrapolation: 5
   _enableTeleport: 0
   _teleportThreshold: 1
   _clientAuthoritative: 0
   _sendToOwner: 1
-  _interval: 1
+  _interval: 4
   _synchronizePosition: 1
   _positionSnapping:
     X: 0
@@ -4947,11 +4931,27 @@ MonoBehaviour:
     X: 0
     Y: 0
     Z: 0
-  _synchronizeScale: 1
+  _synchronizeScale: 0
   _scaleSnapping:
     X: 0
     Y: 0
     Z: 0
+--- !u!114 &6158646913551887825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1214137054739492917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d828b5be8be100e449bad66f580fab57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _componentIndexCache: 0
+  _addedNetworkObject: {fileID: 3812405786527457236}
+  _networkObjectCache: {fileID: 3812405786527457236}
+  lifeTime: 10
 --- !u!1 &2042810058893990604
 GameObject:
   m_ObjectHideFlags: 0

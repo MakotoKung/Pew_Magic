@@ -109,7 +109,6 @@ MonoBehaviour:
   <PredictedOwner>k__BackingField: {fileID: 0}
   NetworkBehaviours:
   - {fileID: -8303188996242087895}
-  - {fileID: 0}
   - {fileID: 588922310008685699}
   InitializedParentNetworkBehaviour: {fileID: 0}
   InitializedNestedNetworkObjects: []
@@ -165,13 +164,13 @@ MonoBehaviour:
     Position: 1
     Rotation: 1
     Scale: 0
-  _interpolation: 15
-  _extrapolation: 2
+  _interpolation: 5
+  _extrapolation: 10
   _enableTeleport: 0
   _teleportThreshold: 1
   _clientAuthoritative: 0
   _sendToOwner: 1
-  _interval: 15
+  _interval: 5
   _synchronizePosition: 1
   _positionSnapping:
     X: 0
@@ -222,7 +221,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e69333f67f379ac44a3ff9ba8a4f74ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 2
+  _componentIndexCache: 1
   _addedNetworkObject: {fileID: 3775401972209732285}
   _networkObjectCache: {fileID: 3775401972209732285}
   speed: 10

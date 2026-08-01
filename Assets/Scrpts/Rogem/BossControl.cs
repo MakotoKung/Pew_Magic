@@ -138,7 +138,7 @@ public class BossControl : NetworkBehaviour
         //Can done Maybe because IsOwner not have in update()
         if (Input.GetKeyDown(KeyCode.L))
         {
-            skillBoss.meteorSpawn();
+            skillBoss.testSpawn();
             //animation.SetTrigger("isAttack");//Success
             Debug.Log("Boss Attack 2");
         }
