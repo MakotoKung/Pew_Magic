@@ -20,14 +20,14 @@ public class damageEnter : NetworkBehaviour
         if (other.CompareTag("Player"))
         {
             player.HP.Value -= damage;
-
+            nob.Despawn();
 
         }
         if(other.CompareTag("Object"))
         {
             nob.Despawn();
         }
-        Debug.Log("tag enter: "+ other.tag);
+        
     }
 
 }

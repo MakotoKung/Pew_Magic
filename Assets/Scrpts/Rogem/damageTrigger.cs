@@ -39,7 +39,7 @@ public class damageTrigger : NetworkBehaviour
         if (player != null)
         {
             playerTimers.Remove(player);
-            Debug.Log(player.name + " left area");
+            //Debug.Log(player.name + " left area");
         }
     }
 }

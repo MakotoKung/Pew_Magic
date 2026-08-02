@@ -29,13 +29,7 @@ public class stateControl : NetworkBehaviour
             callMeteor();
 
         }
-        else
-        {
-            berSerkMode();
-
-        }
-
-
+        berSerkMode();
     }
     //When this is run once times can't run again
     void calDistance()
@@ -76,11 +70,11 @@ public class stateControl : NetworkBehaviour
         if (bossControl == null || _Player == null) return;
         if ((bossControl.getHp() / 100) <= 0.8)
         { 
-            if (_Player.Count == 1 && Vector3.Distance(transform.position, _Player[0].transform.position) > 35)
+            if (_Player.Count == 1 && Vector3.Distance(transform.position, _Player[0].transform.position) > 30)
             {
                 bossControl.setState("Homing");
             }
-            else
+            else if(_Player.Count > 1)
             {
                 for (int i = 0; i < _Player.Count; i++)
                 {
@@ -94,13 +88,16 @@ public class stateControl : NetworkBehaviour
 
         }
         
-    }
+    }//If callberserkMode change status permanantly
     void berSerkMode()
     {
         if (bossControl == null) return;
-        if ((bossControl.getHp() / 100) <= 0.4f)
+        if (bossControl.getHp()  <= 55)
         {
             bossControl.setState("Berserk");
+        }else
+        {
+            return;
         }
 
 

@@ -24,11 +24,9 @@ public class triggerPlayer : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             bossControl.AddPlayer(player);
-            //boxCollider.size = new Vector3(1.5f,1.05f,1.5f); //defualt 60,1.5,70
-            //CheckPlayer(boxCollider);
-            Debug.Log($"Player entered the trigger zone. {player.name}, Count:");
-            Debug.Log(other.transform.root.name);
-            //findPlayer.followPlayer();
+            Debug.Log($"Player entered trigger . {player.name}");
+            //Debug.Log(other.transform.root.name);
+            
 
         }
     }
@@ -36,13 +34,13 @@ public class triggerPlayer : MonoBehaviour
     private void OnTriggerExit(Collider other)
     {
         Player_Move player = other.GetComponent<Player_Move>();
+        
         if (other.CompareTag("Player"))
         {
             bossControl.RemovePlayer(player);
-            //CheckPlayer(boxCollider);
-            //boxCollider.size = new Vector3(1.2f, 1.05f, 1.2f); //defualt 1.2, 1.05, 1.2
-            Debug.Log($"Player exited the trigger zone. {player.name}");
-            Debug.Log(other.transform.root.name);
+            
+            Debug.Log($"Player exited trigger . {player.name}");
+            //Debug.Log(other.transform.root.name);
 
         }
     }

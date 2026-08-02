@@ -10,6 +10,7 @@ public class BossControl : NetworkBehaviour
     private Dictionary<Player_Move, int> damageTaken = new Dictionary<Player_Move, int>(); //<_player,damage>
     public Transform[] laserPoint;
     private skillBoss skillBoss;
+    private findPlayer findPlayer;
     /*laserPoint
      1.Frontside -z
      2.BackSide +z
@@ -25,6 +26,7 @@ public class BossControl : NetworkBehaviour
         animation = GetComponent<Animator>();
         nob = GetComponent<NetworkObject>();
         skillBoss = GetComponent<skillBoss>();
+        findPlayer = GetComponent<findPlayer>();
         //Set laserpoint a liitle forward
         action = false;
         hp = 100;
@@ -38,35 +40,41 @@ public class BossControl : NetworkBehaviour
         if (!IsServer) return;
         if (_Player.Count > 0)
         {
-            Debug.Log("Player in range: " + _Player[0].name);
+            //Debug.Log("Player in range: " + _Player[0].name);
             foreach (var pair in damageTaken)
             {
                 Debug.Log(pair.Key.name + " : " + pair.Value);
             }
             //Flow of skill boss stateControl -> BossControl -> skillBoss
+            Debug.Log($"state: {state} action: {action}");
             if (!action) 
             {
-                Debug.Log($"state: {state}");
+                
                 switch (state)
                 {
                     case "Laser":
                         skillBoss.laserSpawn();
-                        setState(null);
+                        
                         break;
                     case "Meteor":
                         skillBoss.meteorSpawn();
-                        setState(null);
+                        setAction(false);
                         break;
                     case "Homing":
                         skillBoss.hommingSpawn();
-
+                        setAction(false);
+                        break;
+                    case "Berserk":
+                        Debug.Log("Berserk Mode");
+                        skillBoss.berserkMode(20f,5.5f);
+                        //skillBoss.setSpinSpeed(20f);//Default 12.5f
+                        //findPlayer.setSpeed(5.5f);//Default 3.8f
+                        
                         break;
                     default:
                         break;
                 }
             }
-            
-
         }
         test();
     }

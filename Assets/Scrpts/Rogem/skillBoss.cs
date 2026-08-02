@@ -10,21 +10,24 @@ public class skillBoss : NetworkBehaviour
     public List<GameObject> Object; //#0 = Laser
     public List<GameObject> Effect;
     private BossControl bossControl;
+    private findPlayer findPlayer;
     private float[] skillCooldown = new float[4];
     float skill1 = 20f;
     float skill2 = 5f;
-    float skill3 = 5f;
+    float skill3 = 20f;
     bool spin = false;
     float spinTime = 10f;
+    float spinSpeed = 15f;
 
     private void Awake()
     {
         bossControl = GetComponent<BossControl>();
+        findPlayer = GetComponent<findPlayer>();
 
-        skillCooldown[0] = skill1;
-        skillCooldown[1] = skill2;
-        skillCooldown[2] = skill3;
         skillCooldown[0] = 0f;
+        skillCooldown[1] = 0f;
+        skillCooldown[2] = 0f;
+        skillCooldown[3] = 0f;
     }
 
     private void Update()
@@ -41,7 +44,7 @@ public class skillBoss : NetworkBehaviour
 
         if (spin && spinTime > 0)
         {
-            transform.rotation = Quaternion.Euler(0f, transform.rotation.eulerAngles.y + 15f * Time.deltaTime, 0f);
+            transform.rotation = Quaternion.Euler(0f, transform.rotation.eulerAngles.y + spinSpeed * Time.deltaTime, 0f);
             spinTime -= Time.deltaTime;
             if (spinTime <= 0)
             {
@@ -50,7 +53,7 @@ public class skillBoss : NetworkBehaviour
                 bossControl.setAction(false);
             }
         }
-        Debug.Log($"homing Skill {skillCooldown[2]} ");
+        
     }
 
     //Skill 1,2,3,4
@@ -66,6 +69,10 @@ public class skillBoss : NetworkBehaviour
     public float getSkillCooldown(int index)//index is skill number 0,1,2,3
     {
         return skillCooldown[index];
+    }
+    public void setSpinSpeed(float newSpeed)
+    {
+        spinSpeed = newSpeed;
     }
 
     public void laserSpawn()//Skill 1
@@ -98,18 +105,21 @@ public class skillBoss : NetworkBehaviour
         ServerManager.Spawn(obj2);
         ServerManager.Spawn(obj3);
         ServerManager.Spawn(obj4);
+        
 
         skillCooldown[0] = skill1;
         spin = true;
         bossControl.setAction(true);
 
 
+
     }
     public void meteorSpawn()//skill 3
     {
+        bossControl.setAction(true);
         if (skillCooldown[1] > 0f) return;
-        int spawnCount = 16;
-        float radius = 25f;
+        int spawnCount = 18;
+        float radius = 15f;
         int randomSeed = Random.Range(1, 5000);
 
 
@@ -129,11 +139,13 @@ public class skillBoss : NetworkBehaviour
         }
         GameObject effect = Instantiate(Effect[0], transform.position + new Vector3(0f, 45, 0f), Quaternion.identity);
         ServerManager.Spawn(effect);
+        
         skillCooldown[1] = skill2;
     }
     
      public void hommingSpawn()
      {
+        bossControl.setAction(true);
         var _Player = bossControl.getPlayerList();
         if (skillCooldown[2] > 0f) return;
         if (_Player == null || _Player.Count == 0) return;
@@ -151,6 +163,7 @@ public class skillBoss : NetworkBehaviour
             homming hommingScript = obj.GetComponent<homming>();
             hommingScript.setTarget(_Player[0]);
             ServerManager.Spawn(obj);
+            
         }
         else
         {
@@ -170,9 +183,17 @@ public class skillBoss : NetworkBehaviour
                 homming hommingScript = obj.GetComponent<homming>();
                 hommingScript.setTarget(_Player[randomPlayer[i]]);
                 ServerManager.Spawn(obj);
+                
             }
+            
         }
         skillCooldown[2] = skill3;
-        //bossControl.setAction(true);
+        
+    }
+
+    public void berserkMode(float spinSpeed, float speed)
+    {
+        setSpinSpeed(spinSpeed);
+        findPlayer.setSpeed(speed); 
     }
 }
