@@ -23,7 +23,8 @@ public class findPlayer : NetworkBehaviour
         
 
     }
-    //Don't forget This func go player with Damage only 
+    //Don't forget This func go player with Damage only
+    [Server]
     private void findByDamage()
     {
         Debug.Log($"followPlayer called: ");

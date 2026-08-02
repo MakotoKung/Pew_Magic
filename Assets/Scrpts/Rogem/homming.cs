@@ -25,6 +25,7 @@ public class homming : NetworkBehaviour
             Debug.Log("homming.cs Update called"+target);
         }
     }
+    [Server]
     public void setTarget(Player_Move newTarget)
     {
         target = newTarget;

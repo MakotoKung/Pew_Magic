@@ -85,7 +85,7 @@ public class BossControl : NetworkBehaviour
         }
         test();
     }
-
+    [Server]
     public void applyDamagePlayer(Player_Move player, int damage)
     {
         if (player != null && _Player.Count > 0)
@@ -108,7 +108,7 @@ public class BossControl : NetworkBehaviour
 
         Debug.Log($"Boss_hp: {hp}");
     }
-
+    [Server]
     public void AddPlayer(Player_Move player)
     {
         if (!_Player.Contains(player))
@@ -116,6 +116,7 @@ public class BossControl : NetworkBehaviour
             _Player.Add(player);
         }
     }
+    [Server]
     public void RemovePlayer(Player_Move player)
     {
         if (_Player.Contains(player))
@@ -123,29 +124,32 @@ public class BossControl : NetworkBehaviour
             _Player.Remove(player);
         }
     }
-
+    [Server]
     public Dictionary<Player_Move,int> getDamageTaken()
     {
         return damageTaken;
     }
-
+    [Server]
     public List<Player_Move> getPlayerList()
     {
         return _Player;
     }
+    [Server]
     public void setState(string newState)
     {
         state = newState;
     }
+    [Server]
     public void setAction(bool newAction)
     {
         action = newAction;
     }
+    [Server]
     public bool getAction()
     {
         return action;
     }
-
+    [Server]
     public int  getHp()
     {
         return hp;
@@ -156,7 +160,8 @@ public class BossControl : NetworkBehaviour
         //Can done Maybe because IsOwner not have in update()
         if (Input.GetKeyDown(KeyCode.L))
         {
-            skillBoss.hommingSpawn();
+            GameObject obj = Instantiate(skillBoss.Object[0], transform.position + new Vector3(0f,20f,0f), Quaternion.identity);
+            ServerManager.Spawn(obj); //canSpawn & sync
             //animation.SetTrigger("isAttack");//Success
             Debug.Log("Boss Attack 2");
         }

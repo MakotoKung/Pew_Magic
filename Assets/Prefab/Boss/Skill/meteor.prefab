@@ -134,7 +134,7 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 16
+  <PrefabId>k__BackingField: 17
   <SpawnableCollectionId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 7092279906063178270
   <SceneId>k__BackingField: 0
@@ -164,13 +164,13 @@ MonoBehaviour:
     Position: 1
     Rotation: 1
     Scale: 0
-  _interpolation: 5
-  _extrapolation: 10
+  _interpolation: 2
+  _extrapolation: 1
   _enableTeleport: 0
   _teleportThreshold: 1
   _clientAuthoritative: 0
   _sendToOwner: 1
-  _interval: 5
+  _interval: 1
   _synchronizePosition: 1
   _positionSnapping:
     X: 0
@@ -224,7 +224,6 @@ MonoBehaviour:
   _componentIndexCache: 1
   _addedNetworkObject: {fileID: 3775401972209732285}
   _networkObjectCache: {fileID: 3775401972209732285}
-  Effect: {fileID: 2422762851467294111, guid: c81197ef976fcf648be498e432bb55f2, type: 3}
   speed: 10
   damage: 5
 --- !u!54 &4535797844094398851

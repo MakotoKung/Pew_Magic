@@ -55,7 +55,7 @@ public class skillBoss : NetworkBehaviour
                 bossControl.setAction(false);
             }
         }
-        
+
     }
 
     //Skill 1,2,3,4
@@ -76,46 +76,72 @@ public class skillBoss : NetworkBehaviour
     {
         speed = newSpeed;
     }
-
+    [Server]
     public void laserSpawn()//Skill 1
     {
         //Add cooldown for skill 
         //How to spawn 
         //#1
         if (skillCooldown[0] > 0f) return;
-
-        GameObject obj = Instantiate(Object[0], bossControl.laserPoint[0].position, bossControl.laserPoint[0].rotation);
-        obj.transform.position = new Vector3(0f, -1.2f, 0f);
-        obj.transform.rotation = Quaternion.Euler(180f, 0f, 0f);
-        obj.transform.SetParent(bossControl.laserPoint[0], false); //Suscess
+        Vector3[] pos = new Vector3[4];
+        GameObject obj = Instantiate(Object[0], bossControl.laserPoint[0].position , bossControl.laserPoint[0].rotation);
+        
+        obj.transform.SetParent(bossControl.laserPoint[0]);
+        ServerManager.Spawn(obj);
+        
+        //obj.transform.rotation = Quaternion.Euler(180f, 0f, 0f);
+        //obj.transform.SetParent(bossControl.laserPoint[0]); //Suscess
+       
         //#2
+        /*
         GameObject obj2 = Instantiate(Object[0], bossControl.laserPoint[1].position, bossControl.laserPoint[1].rotation);
         obj2.transform.position = new Vector3(0f, 0.6f, 0f);
         obj2.transform.rotation = Quaternion.Euler(0f, 0f, 0f);
-        obj2.transform.SetParent(bossControl.laserPoint[1], false);
+        //obj2.transform.SetParent(bossControl.laserPoint[1]);
+        pos[1] = obj2.transform.position;
         //#3
         GameObject obj3 = Instantiate(Object[0], bossControl.laserPoint[2].position, bossControl.laserPoint[2].rotation);
         obj3.transform.position = new Vector3(0f, 0.6f, 0f);
         obj3.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
-        obj3.transform.SetParent(bossControl.laserPoint[2], false);
+        //obj3.transform.SetParent(bossControl.laserPoint[2]);
+        pos[2] = obj3.transform.position;
         //#4
         GameObject obj4 = Instantiate(Object[0], bossControl.laserPoint[3].position, bossControl.laserPoint[3].rotation);
         obj4.transform.position = new Vector3(0f, 0.6f, 0f);
         obj4.transform.rotation = Quaternion.Euler(0f, 0f, 0f);
-        obj4.transform.SetParent(bossControl.laserPoint[3], false);
-        ServerManager.Spawn(obj);
-        ServerManager.Spawn(obj2);
-        ServerManager.Spawn(obj3);
-        ServerManager.Spawn(obj4);
-        
+        //obj4.transform.SetParent(bossControl.laserPoint[3]);
+        pos[3] = obj4.transform.position;
+        */
+        //ServerManager.Spawn(obj);
+        //ServerManager.Spawn(obj2);
+        //ServerManager.Spawn(obj3);
+        //ServerManager.Spawn(obj4);
 
+        
+        
+        //SyncLaser(new GameObject[] { obj, obj2, obj3, obj4 }, pos);
+        
         skillCooldown[0] = skill1;
         spin = true;
         bossControl.setAction(true);
 
-
-
     }
+    [ObserversRpc(BufferLast = true)]
+    public void SyncLaser(GameObject[] obj, Vector3[] pos)
+    {
+        for(int i = 0; i < 4; i++)
+        {
+            obj[i].transform.position = pos[i];
+            
+        }
+        
+        obj[0].transform.SetParent(bossControl.laserPoint[0]);
+        obj[1].transform.SetParent(bossControl.laserPoint[1]);
+        obj[2].transform.SetParent(bossControl.laserPoint[2]);
+        obj[3].transform.SetParent(bossControl.laserPoint[3]);
+        
+    }
+    [Server]
     public void meteorSpawn()//skill 3
     {
         bossControl.setAction(true);
@@ -144,7 +170,7 @@ public class skillBoss : NetworkBehaviour
         
         skillCooldown[1] = skill2;
     }
-    
+    [Server]
      public void hommingSpawn()
      {
         bossControl.setAction(true);

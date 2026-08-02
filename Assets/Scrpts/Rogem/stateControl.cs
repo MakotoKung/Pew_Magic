@@ -32,6 +32,7 @@ public class stateControl : NetworkBehaviour
         //berSerkMode();
     }
     //When this is run once times can't run again
+    [Server]
     void calDistance()
     {
         if (_Player == null) return;
@@ -47,6 +48,7 @@ public class stateControl : NetworkBehaviour
 
         }
     }
+    [Server]
     void callMeteor()
     {
         if (bossControl == null || _Player == null) return;
@@ -65,6 +67,7 @@ public class stateControl : NetworkBehaviour
         }
 
     }
+    [Server]
     void callHomming()
     {
         if (bossControl == null || _Player == null) return;
