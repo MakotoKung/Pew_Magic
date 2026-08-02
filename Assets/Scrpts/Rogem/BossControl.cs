@@ -11,6 +11,7 @@ public class BossControl : NetworkBehaviour
     public Transform[] laserPoint;
     private skillBoss skillBoss;
     private findPlayer findPlayer;
+    private bool Berserk = false;
     /*laserPoint
      1.Frontside -z
      2.BackSide +z
@@ -41,6 +42,7 @@ public class BossControl : NetworkBehaviour
         if (_Player.Count > 0)
         {
             //Debug.Log("Player in range: " + _Player[0].name);
+            Debug.Log($"Follow:{findPlayer.speed}, spinSpeed:{skillBoss.speed}");
             foreach (var pair in damageTaken)
             {
                 Debug.Log(pair.Key.name + " : " + pair.Value);
@@ -74,6 +76,11 @@ public class BossControl : NetworkBehaviour
                     default:
                         break;
                 }
+            }
+            if(getHp() <=55 && !Berserk)
+            {
+                skillBoss.berserkMode(40f, 8f);
+                Berserk = true;
             }
         }
         test();

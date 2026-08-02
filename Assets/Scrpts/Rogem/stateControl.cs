@@ -29,7 +29,7 @@ public class stateControl : NetworkBehaviour
             callMeteor();
 
         }
-        berSerkMode();
+        //berSerkMode();
     }
     //When this is run once times can't run again
     void calDistance()
@@ -95,9 +95,6 @@ public class stateControl : NetworkBehaviour
         if (bossControl.getHp()  <= 55)
         {
             bossControl.setState("Berserk");
-        }else
-        {
-            return;
         }
 
 

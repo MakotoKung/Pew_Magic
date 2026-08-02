@@ -4906,6 +4906,7 @@ GameObject:
   - component: {fileID: 7379828729453193060}
   - component: {fileID: 1607172356575294866}
   - component: {fileID: -238713212223800196}
+  - component: {fileID: 2211266122058167020}
   m_Layer: 0
   m_Name: vfx_MeteorRain_USE
   m_TagString: Untagged
@@ -9751,6 +9752,7 @@ MonoBehaviour:
   <PredictedOwner>k__BackingField: {fileID: 0}
   NetworkBehaviours:
   - {fileID: 1607172356575294866}
+  - {fileID: 2211266122058167020}
   InitializedParentNetworkBehaviour: {fileID: 0}
   InitializedNestedNetworkObjects: []
   RuntimeParentNetworkBehaviour: {fileID: 0}
@@ -9924,3 +9926,19 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &2211266122058167020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2422762851467294111}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d828b5be8be100e449bad66f580fab57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _componentIndexCache: 1
+  _addedNetworkObject: {fileID: 7379828729453193060}
+  _networkObjectCache: {fileID: 7379828729453193060}
+  lifeTime: 4

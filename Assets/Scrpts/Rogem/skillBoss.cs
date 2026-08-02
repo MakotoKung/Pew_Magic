@@ -17,13 +17,14 @@ public class skillBoss : NetworkBehaviour
     float skill3 = 20f;
     bool spin = false;
     float spinTime = 10f;
-    float spinSpeed = 15f;
+    float spinSpeed;
+    public float speed = 15f;
 
     private void Awake()
     {
         bossControl = GetComponent<BossControl>();
         findPlayer = GetComponent<findPlayer>();
-
+        spinSpeed = speed;
         skillCooldown[0] = 0f;
         skillCooldown[1] = 0f;
         skillCooldown[2] = 0f;
@@ -46,6 +47,7 @@ public class skillBoss : NetworkBehaviour
         {
             transform.rotation = Quaternion.Euler(0f, transform.rotation.eulerAngles.y + spinSpeed * Time.deltaTime, 0f);
             spinTime -= Time.deltaTime;
+            Debug.Log($"SpinSpeed: {spinSpeed}");
             if (spinTime <= 0)
             {
                 spin = false;
@@ -70,9 +72,9 @@ public class skillBoss : NetworkBehaviour
     {
         return skillCooldown[index];
     }
-    public void setSpinSpeed(float newSpeed)
+    public void setSpeed(float newSpeed)
     {
-        spinSpeed = newSpeed;
+        speed = newSpeed;
     }
 
     public void laserSpawn()//Skill 1
@@ -119,8 +121,8 @@ public class skillBoss : NetworkBehaviour
         bossControl.setAction(true);
         if (skillCooldown[1] > 0f) return;
         int spawnCount = 18;
-        float radius = 15f;
-        int randomSeed = Random.Range(1, 5000);
+        float radius = 12f;
+        int randomSeed = Random.Range(1, 1000);
 
 
         Random.InitState(randomSeed); // ตั้งค่า seed
@@ -193,7 +195,7 @@ public class skillBoss : NetworkBehaviour
 
     public void berserkMode(float spinSpeed, float speed)
     {
-        setSpinSpeed(spinSpeed);
+        setSpeed(spinSpeed);
         findPlayer.setSpeed(speed); 
     }
 }

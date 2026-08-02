@@ -8,22 +8,25 @@ public class findPlayer : NetworkBehaviour
     private BossControl bossControl;
     private Player_Move Target;
     private Vector3 dic;
-    private float speed = 3.8f;
+    private float Movespeed;
+    public float speed = 3.8f;
     private void Start()
     {
         bossControl = GetComponent<BossControl>();
+        Movespeed = speed;
     }
 
     private void Update()
     {
         if (!IsServer) return;
         findByDamage();
+        
 
     }
     //Don't forget This func go player with Damage only 
     private void findByDamage()
     {
-        Debug.Log($"followPlayer called:");
+        Debug.Log($"followPlayer called: ");
         if (bossControl == null) return;
         var dict = bossControl.getDamageTaken();
         var maxDamagePlayer = dict.OrderByDescending(x => x.Value).FirstOrDefault().Key;
@@ -32,7 +35,8 @@ public class findPlayer : NetworkBehaviour
         transform.position = Vector3.MoveTowards(
             transform.position,
             Target.transform.position,
-            speed * Time.deltaTime);
+            Movespeed * Time.deltaTime);
+        
     }
 
     public void setSpeed(float newSpeed)
