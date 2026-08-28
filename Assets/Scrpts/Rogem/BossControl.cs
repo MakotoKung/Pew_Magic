@@ -30,7 +30,7 @@ public class BossControl : NetworkBehaviour
         findPlayer = GetComponent<findPlayer>();
         //Set laserpoint a liitle forward
         action = false;
-        hp = 100;
+        hp = 1000;
 
     }
 

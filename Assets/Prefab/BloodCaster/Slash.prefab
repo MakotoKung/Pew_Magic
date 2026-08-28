@@ -129,7 +129,7 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 19
+  <PrefabId>k__BackingField: 21
   <SpawnableCollectionId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 8603465312137378183
   <SceneId>k__BackingField: 0
@@ -165,7 +165,7 @@ MonoBehaviour:
   _teleportThreshold: 1
   _clientAuthoritative: 0
   _sendToOwner: 1
-  _interval: 11
+  _interval: 3
   _synchronizePosition: 1
   _positionSnapping:
     X: 0

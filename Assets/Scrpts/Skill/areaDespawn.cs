@@ -48,19 +48,27 @@ public class areaDespawn : NetworkBehaviour
     {
         Debug.Log("Hit : " + other.name + " Tag : " + other.tag);
         Player_Move player = other.GetComponent<Player_Move>();
+        BossControl bossControl = other.GetComponent<BossControl>();
         if (skillSO == null) return;
         if (other.CompareTag("Object"))
         {
             Debug.Log($"damage: {skillSO.damage}");
         }
         if(player == null) return;
+        if (bossControl == null) return;
 
         if (!playerTimers.ContainsKey(player))
         {
             playerTimers.Add(player, 0f);
         }
         playerTimers[player] += Time.deltaTime;
-
+        if (other.CompareTag("Enemy"))
+        {
+            if (skillSO.damage > 0)
+            {
+                bossControl.applyDamagePlayer(player, skillSO.damage);
+            }
+        }
         if (other.CompareTag("Player"))
         {
 

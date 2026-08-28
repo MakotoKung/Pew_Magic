@@ -189,7 +189,6 @@ public class Player_Move : NetworkBehaviour
         {
             skill.castSkill(1, transform.position + transform.forward * 4.3f);
             
-
         }
         if (Input.GetKeyDown(KeyCode.Alpha3))
         {
@@ -259,7 +258,7 @@ public class Player_Move : NetworkBehaviour
                     //Debug.Log(scriptClass.classScriptableObject.skill[skillID].Type);
                     break;
                 case 2:
-                    
+                    blooddashInput();
                     break;
             }
 
@@ -268,25 +267,45 @@ public class Player_Move : NetworkBehaviour
         {
             shootHitScan();
 
-        }
+        }/*
         else if (scriptClass.classScriptableObject.skill[skillID].Type == 2)
         {
+            BloodDash bd = GetComponentInChildren<BloodDash>();
+            if (bd.isSet) return;
             blooddashInput();
-        }
+            Debug.Log("Action BloodDash");//This condition to bloodDashInput
+        }*/
     }
-
+    //first position not set on Client 
+    //Client Can't Debug.Log();
     [ServerRpc]
     public void blooddashInput()
     {
-        //&& BloodDash.getPosition() != null
         BloodDash bd = GetComponentInChildren<BloodDash>();
+        if(bd == null) { return; }
         bd.SetPosition(transform.position);
-        point = transform.position;
-        handHold = false;
+        blooddashClient(bd);
+           
+      
+        
+         //Done for Host Clinet can't push parent to null
+        
+        /*
+        Debug.Log("BloodDash Input Func");
+        BloodDash bd = GetComponentInChildren<BloodDash>();
+        bd.SetPosition(this.transform.position);
+        point = this.transform.position;
         bd.transform.SetParent(null);
-
+        SethandHold(false);
+        blooddashClient(bd,this.transform.position);
+        */
     }
-    
+    [ObserversRpc]
+    void blooddashClient(BloodDash bd)
+    {
+        point = bd.getPosition();
+        
+    }
     void ProcessMovementInput(float x, float z, bool y)
     {
         Vector3 move = transform.right * x + transform.forward * z;
@@ -415,7 +434,7 @@ public class Player_Move : NetworkBehaviour
         p.TrueFired();
 
     }
-    
+    [ServerRpc]
     void shootHitScan() 
     {
         Projectile p = GetComponentInChildren<Projectile>();
