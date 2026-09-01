@@ -1,5 +1,6 @@
 using UnityEngine;
 using FishNet.Object;
+using FishNet.Object.Synchronizing;
 
 public class BloodDash : NetworkBehaviour
 {
@@ -36,8 +37,9 @@ public class BloodDash : NetworkBehaviour
     [ObserversRpc]
     public void rpcSetPosition(Vector3 pos)
     {
-            position = pos;
-            transform.SetParent(null);
+        position = pos;
+        transform.position = pos;
+        transform.SetParent(null);
         
         
     }
@@ -45,13 +47,10 @@ public class BloodDash : NetworkBehaviour
 
     public  void SetPosition(Vector3 pos)
     {
+        transform.position = pos;
+        rpcSetPosition(pos);
         
-        if (IsServer)
-        {
-            rpcSetPosition(pos);
-            position = pos;
-        }
-        
+
     }
     
     

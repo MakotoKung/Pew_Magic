@@ -208,7 +208,7 @@ public class Skill : NetworkBehaviour
             GameObject obj = Instantiate(classSO.skill[id].Prefab, pos, transform.rotation);
             obj.transform.SetParent(transform);
             ServerManager.Spawn(obj);
-            CastSkillToClient(obj, pos);
+            CastSkillToClient(obj, pos,id);
         } 
         
         player.HP.Value -= classSO.skill[id].manaCost;
@@ -222,12 +222,13 @@ public class Skill : NetworkBehaviour
     }
 
     [ObserversRpc(BufferLast = true)]
-    public void CastSkillToClient(GameObject obj, Vector3 pos)
+    public void CastSkillToClient(GameObject obj, Vector3 pos, int id)
     {
         obj.transform.SetParent(transform);
         obj.transform.position = pos;
         player.handHold = true;
-        
+        player.skillID = id;
+
 
         //activateSkill(obj);
     }

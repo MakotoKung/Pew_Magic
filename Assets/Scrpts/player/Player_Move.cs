@@ -44,7 +44,7 @@ public class Player_Move : NetworkBehaviour
     [SerializeField] private RectTransform staminaBar; //อยากเข้าถึงก็ใช้ [SerializeField] ลากใส่ได้เลยเข้าถึงได้ง่ายกว่า
     //Ex. Stamina.color = Color.green; //เปลี่ยนสีของ Stamina เป็นสีเขียว
     public float maxStamina = 120;
-    public readonly SyncVar<Vector3> point = new();
+    public Vector3 point;
     public controlStatus controlStatus;
 
 
@@ -191,7 +191,7 @@ public class Player_Move : NetworkBehaviour
             if (scriptClass.classScriptableObject.name == "BloodCaster")
             {
                 handHold = false;
-                point.Value = transform.position;
+                point = transform.position;
             }
 
         }
@@ -230,9 +230,9 @@ public class Player_Move : NetworkBehaviour
         if (Input.GetKeyDown(KeyCode.Q))
         {
             handHold = false;
-            if (point.Value == null) { return; }
-            Debug.Log("point is " + point.Value);
-            transform.position = point.Value;
+            if (point == null) { return; }
+            Debug.Log("point is " + point);
+            transform.position = point;
 
         }
         if (Input.GetKeyDown(KeyCode.F) && scriptClass.classScriptableObject.name == "BloodCaster")
@@ -250,11 +250,12 @@ public class Player_Move : NetworkBehaviour
         if (handHold && Input.GetKeyDown(KeyCode.Mouse0))
         {
             Debug.Log("Name" + _playerName.Value + "Player handHold" + handHold);
+            Debug.Log("skillID = " + skillID + "skillType = " + scriptClass.classScriptableObject.skill[skillID].Type);
             switch (scriptClass.classScriptableObject.skill[skillID].Type)
             {
                 case 0:
                     //shootHitScan();
-                    Debug.Log("Shoot Linear");
+                    //Debug.Log("Shoot Linear");
 
                     break;
                 case 1:
@@ -273,10 +274,10 @@ public class Player_Move : NetworkBehaviour
             shootHitScan();
 
         }
-        else if (scriptClass.classScriptableObject.skill[skillID].Type == 2)
+        else if (handHold && scriptClass.classScriptableObject.skill[skillID].Type == 2)
         {
-            BloodDash bd = GetComponentInChildren<BloodDash>();
-            bd.transform.SetParent(null);
+            blooddashInput();
+            Debug.Log("bloodDash fewfew");
         }
     }
     //first position not set on Client 
@@ -285,8 +286,9 @@ public class Player_Move : NetworkBehaviour
     public void blooddashInput()
     {
         BloodDash bd = GetComponentInChildren<BloodDash>();
-        if(bd == null) { return;}
-        bd.SetPosition(this.transform.position);
+        if(bd == null) { Debug.Log("bd Error");  return;}
+        bd.transform.SetParent(null);
+        //bd.SetPosition(this.transform.position);
         handHold = false;
         blooddashClient(bd,transform.position);
 
@@ -306,7 +308,9 @@ public class Player_Move : NetworkBehaviour
     [ObserversRpc]
     void blooddashClient(BloodDash bd, Vector3 p)
     {
-        point.Value = p;
+        //bd.SetPosition(p);
+        point = p;
+        bd.transform.SetParent(null);
         handHold = false;
         Debug.Log("handHold = false");
 
