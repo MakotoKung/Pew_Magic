@@ -44,7 +44,7 @@ public class Player_Move : NetworkBehaviour
     [SerializeField] private RectTransform staminaBar; //อยากเข้าถึงก็ใช้ [SerializeField] ลากใส่ได้เลยเข้าถึงได้ง่ายกว่า
     //Ex. Stamina.color = Color.green; //เปลี่ยนสีของ Stamina เป็นสีเขียว
     public float maxStamina = 120;
-    private Vector3 point;
+    public readonly SyncVar<Vector3> point = new();
     public controlStatus controlStatus;
 
 
@@ -112,7 +112,7 @@ public class Player_Move : NetworkBehaviour
             }
         }
         */
-
+        Debug.Log("handHold = " + handHold + "Player" + this);
 
 
         if (!IsOwner)
@@ -188,7 +188,12 @@ public class Player_Move : NetworkBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha2))
         {
             skill.castSkill(1, transform.position + transform.forward * 4.3f);
-            
+            if (scriptClass.classScriptableObject.name == "BloodCaster")
+            {
+                handHold = false;
+                point.Value = transform.position;
+            }
+
         }
         if (Input.GetKeyDown(KeyCode.Alpha3))
         {
@@ -225,9 +230,9 @@ public class Player_Move : NetworkBehaviour
         if (Input.GetKeyDown(KeyCode.Q))
         {
             handHold = false;
-            if (point == null) { return; }
-            Debug.Log("point is " + point);
-            transform.position = point;
+            if (point.Value == null) { return; }
+            Debug.Log("point is " + point.Value);
+            transform.position = point.Value;
 
         }
         if (Input.GetKeyDown(KeyCode.F) && scriptClass.classScriptableObject.name == "BloodCaster")
@@ -267,14 +272,12 @@ public class Player_Move : NetworkBehaviour
         {
             shootHitScan();
 
-        }/*
+        }
         else if (scriptClass.classScriptableObject.skill[skillID].Type == 2)
         {
             BloodDash bd = GetComponentInChildren<BloodDash>();
-            if (bd.isSet) return;
-            blooddashInput();
-            Debug.Log("Action BloodDash");//This condition to bloodDashInput
-        }*/
+            bd.transform.SetParent(null);
+        }
     }
     //first position not set on Client 
     //Client Can't Debug.Log();
@@ -282,14 +285,14 @@ public class Player_Move : NetworkBehaviour
     public void blooddashInput()
     {
         BloodDash bd = GetComponentInChildren<BloodDash>();
-        if(bd == null) { return; }
-        bd.SetPosition(transform.position);
-        blooddashClient(bd);
-           
-      
-        
-         //Done for Host Clinet can't push parent to null
-        
+        if(bd == null) { return;}
+        bd.SetPosition(this.transform.position);
+        handHold = false;
+        blooddashClient(bd,transform.position);
+
+
+        //Done for Host Clinet can't push parent to null
+
         /*
         Debug.Log("BloodDash Input Func");
         BloodDash bd = GetComponentInChildren<BloodDash>();
@@ -301,10 +304,12 @@ public class Player_Move : NetworkBehaviour
         */
     }
     [ObserversRpc]
-    void blooddashClient(BloodDash bd)
+    void blooddashClient(BloodDash bd, Vector3 p)
     {
-        point = bd.getPosition();
-        
+        point.Value = p;
+        handHold = false;
+        Debug.Log("handHold = false");
+
     }
     void ProcessMovementInput(float x, float z, bool y)
     {

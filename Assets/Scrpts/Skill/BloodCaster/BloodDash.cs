@@ -11,8 +11,7 @@ public class BloodDash : NetworkBehaviour
     public override void OnStartClient()
     {
         base.OnStartClient();
-        Debug.Log(this.transform.localScale);
-        
+
 
     }
     private void Update()
@@ -20,8 +19,7 @@ public class BloodDash : NetworkBehaviour
         if (!IsServer) return;
         if (position != null)
         {
-            Debug.Log("BloodDash position: " + position);
-            Debug.Log("BloodDash transform.position: " + transform.position);
+            
         }
         if (timer > 15f)
         {
@@ -31,24 +29,29 @@ public class BloodDash : NetworkBehaviour
             
         }
         timer += Time.deltaTime;
+        
+
     }
 
     [ObserversRpc]
     public void rpcSetPosition(Vector3 pos)
     {
+            position = pos;
+            transform.SetParent(null);
         
-        transform.position = pos;
-        position = pos;
-        transform.SetParent(null);
+        
     }
 
 
     public  void SetPosition(Vector3 pos)
     {
-        if (IsServer )
+        
+        if (IsServer)
         {
             rpcSetPosition(pos);
+            position = pos;
         }
+        
     }
     
     

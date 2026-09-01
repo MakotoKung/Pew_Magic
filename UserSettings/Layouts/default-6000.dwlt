@@ -343,9 +343,9 @@ MonoBehaviour:
   m_LockTracker:
     m_IsLocked: 0
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 827}
-    m_SelectedIDs: f6e50000
-    m_LastClickedID: 58870
+    scrollPos: {x: 0, y: 859}
+    m_SelectedIDs: 2cce0000
+    m_LastClickedID: 52780
     m_ExpandedIDs: 0000000004ce000006ce000008ce00000ace00000cce00000ece000010ce000012ce000014ce000016ce000018ce00001ace00001cce00001ece000020ce000022ce000024ce000026ce000028ce00002ace00002cce00002ece000030ce000032ce000034ce000036ce000038ce00003ace00003cce00003ece0000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -401,9 +401,9 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
   m_ListAreaState:
-    m_SelectedInstanceIDs: 58070000
-    m_LastClickedInstanceID: 1880
-    m_HadKeyboardFocusLastEvent: 1
+    m_SelectedInstanceIDs: 
+    m_LastClickedInstanceID: 0
+    m_HadKeyboardFocusLastEvent: 0
     m_ExpandedInstanceIDs: c6230000000000000061010074ee000054ef00005cef0000a4ce0000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -474,7 +474,7 @@ MonoBehaviour:
       scrollPos: {x: 0, y: 0}
       m_SelectedIDs: 
       m_LastClickedID: 0
-      m_ExpandedIDs: 6094ffffdcbcfffff4bcfffff4c1ffffa0c2ffffdecdffff1cf7ffff
+      m_ExpandedIDs: ea31ffff0232fffffe36ffffa637ffff3c6affff3ea2ffff4aa5ffff4accffff62ccffff66d1ffff16d2ffff20fbffff
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -994,9 +994,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 90.43785, y: 2.140203, z: 45.142845}
+    m_Target: {x: 84.07546, y: 14.94187, z: 12.68151}
     speed: 2
-    m_Value: {x: 90.43785, y: 2.140203, z: 45.142845}
+    m_Value: {x: 84.07546, y: 14.94187, z: 12.68151}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1042,13 +1042,13 @@ MonoBehaviour:
     m_GridAxis: 1
     m_gridOpacity: 0.5
   m_Rotation:
-    m_Target: {x: -0.015221184, y: -0.66926175, z: 0.014952904, w: -0.7434216}
+    m_Target: {x: 0.045886014, y: -0.83898443, z: -0.06993237, w: -0.53865755}
     speed: 2
-    m_Value: {x: 0.015221183, y: 0.6692617, z: -0.014952903, w: 0.74342155}
+    m_Value: {x: -0.045886017, y: 0.8389845, z: 0.06993237, w: 0.53865755}
   m_Size:
-    m_Target: 30.563091
+    m_Target: 29.187752
     speed: 2
-    m_Value: 30.563091
+    m_Value: 29.187752
   m_Ortho:
     m_Target: 0
     speed: 2

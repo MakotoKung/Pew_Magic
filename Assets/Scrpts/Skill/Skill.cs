@@ -227,6 +227,7 @@ public class Skill : NetworkBehaviour
         obj.transform.SetParent(transform);
         obj.transform.position = pos;
         player.handHold = true;
+        
 
         //activateSkill(obj);
     }
