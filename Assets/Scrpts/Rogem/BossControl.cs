@@ -83,7 +83,7 @@ public class BossControl : NetworkBehaviour
                 Berserk = true;
             }
         }
-        test();
+        //test();
     }
     [Server]
     public void applyDamagePlayer(Player_Move player, int damage)
